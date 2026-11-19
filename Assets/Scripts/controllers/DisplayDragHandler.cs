@@ -7,7 +7,7 @@ public class DisplayDragHandler : MonoBehaviour, IBeginDragHandler, IDragHandler
     [SerializeField] private GameObject itemPrefab;
     [SerializeField] private string audioName;
     public GameObject basketPanel;
-    private BagController basketController;
+    private BagController bagController;
     private GameObject newItem;
     private CanvasGroup canvasGroup;
     private ItemDragHandler itemDragHandler;
@@ -16,8 +16,7 @@ public class DisplayDragHandler : MonoBehaviour, IBeginDragHandler, IDragHandler
 
     private void Start()
     {
-        basketController = FindAnyObjectByType<BagController>();
-        
+        bagController = FindAnyObjectByType<BagController>();
     }
 
     public void OnBeginDrag(PointerEventData eventData)
@@ -32,7 +31,7 @@ public class DisplayDragHandler : MonoBehaviour, IBeginDragHandler, IDragHandler
         }
 
         // basket is full
-        if (basketController.GetNumOfOccupiedSlots() == 9)
+        if (bagController.GetNumOfOccupiedSlots() == 9)
         {
             isDragging = false;
             Debug.Log("The basket is full, put back an item first before adding again.");

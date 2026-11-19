@@ -6,13 +6,13 @@ public class ItemDragHandler : MonoBehaviour, IBeginDragHandler, IDragHandler, I
 {
     private Transform originalParent; // slot
     private CanvasGroup canvasGroup;
-    private BagController basketController;
+    private BagController bagController;
     private bool freshItem;     // dragged from display
     private Item itemComponent;
     void Start()
     {
         canvasGroup = GetComponent<CanvasGroup>();
-        basketController = FindAnyObjectByType<BagController>();
+        bagController = FindAnyObjectByType<BagController>();
         itemComponent = gameObject.GetComponent<Item>();
     }
 
@@ -67,12 +67,12 @@ public class ItemDragHandler : MonoBehaviour, IBeginDragHandler, IDragHandler, I
             {
                 if (dropSlot.currentItem != null)
                 {
-                    int itemSlotID = basketController.GetFirstEmptySlotID();   
-                    dropSlot = basketController.GetSlotWithID(itemSlotID);  
+                    int itemSlotID = bagController.GetFirstEmptySlotID();   
+                    dropSlot = bagController.GetSlotWithID(itemSlotID);  
                 }
                 transform.SetParent(dropSlot.transform);
                 dropSlot.currentItem = gameObject;
-                basketController.AddToBag(gameObject, dropSlot.slotID);
+                bagController.AddToBag(gameObject, dropSlot.slotID);
                 itemComponent.PlacedInBasket();
 
                 GetComponent<RectTransform>().anchoredPosition = Vector2.zero;
@@ -122,7 +122,7 @@ public class ItemDragHandler : MonoBehaviour, IBeginDragHandler, IDragHandler, I
                     originalSlot.currentItem = dropSlot.currentItem;
                     dropSlot.currentItem = gameObject;
 
-                    basketController.SwapInBag(originalSlot.slotID, dropSlot.slotID);
+                    bagController.SwapInBag(originalSlot.slotID, dropSlot.slotID);
                     // basketController.MoveInBasket(gameObject, dropSlot.slotID);
                 }
                 else
@@ -130,8 +130,8 @@ public class ItemDragHandler : MonoBehaviour, IBeginDragHandler, IDragHandler, I
                     originalSlot.currentItem = null;
                     dropSlot.currentItem = gameObject;
 
-                    basketController.EmptySlot(originalSlot.slotID);    // remove from items
-                    basketController.MoveInBag(gameObject, dropSlot.slotID);
+                    bagController.EmptySlot(originalSlot.slotID);    // remove from items
+                    bagController.MoveInBag(gameObject, dropSlot.slotID);
                 }
 
                 // move item to drop slot

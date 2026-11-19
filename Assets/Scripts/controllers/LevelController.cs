@@ -45,7 +45,7 @@ public class LevelController : MonoBehaviour
         OtherScreensController.Instance.HideScreen();
         currentLevel = levels[currentLevelIndex];
 
-        AllowAnnotation(currentLevel.levelType);
+        // AllowAnnotation(currentLevel.levelType);
 
         levels[currentLevelIndex].StartLevel();
     }
@@ -58,7 +58,7 @@ public class LevelController : MonoBehaviour
         {
             OtherScreensController.Instance.HideScreen();
             currentLevel = levels[currentLevelIndex];
-            AllowAnnotation(currentLevel.levelType);
+            // AllowAnnotation(currentLevel.levelType);
             levels[currentLevelIndex].StartLevel();
         }
         else
@@ -75,8 +75,8 @@ public class LevelController : MonoBehaviour
         {
             PlayerData.Instance.playerPuzzleLevels = Difficulty.Test;
             // PlayerData.Instance.UpdatePlayerInfo();
-            Pencil.Instance.gameObject.SetActive(false);
-            Eraser.Instance.gameObject.SetActive(false);
+            // Pencil.Instance.gameObject.SetActive(false);
+            // Eraser.Instance.gameObject.SetActive(false);
             notetakingSpace.SetActive(false);
             resetBilihinButton.SetActive(false);
             resetBilinButton.SetActive(false);

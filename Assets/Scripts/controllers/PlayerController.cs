@@ -12,11 +12,11 @@ public class PlayerController : MonoBehaviour
     public GameObject notesPanel;
     public bool choosingDialogueOption;
 
-    private void Start()
-    {
-        Pencil.Instance.DeactivatePencil();
-        Eraser.Instance.DeactivateEraser();
-    }
+    // private void Start()
+    // {
+    //     Pencil.Instance.DeactivatePencil();
+    //     Eraser.Instance.DeactivateEraser();
+    // }
 
     private void Awake()
     {
@@ -33,21 +33,21 @@ public class PlayerController : MonoBehaviour
 
         if (!rayHit.collider) return;
 
-        if(rayHit.collider.gameObject.name == "Pencil" && LevelController.Instance.currentLevel.levelType != LevelType.PreTest && !choosingDialogueOption) {
-            // Debug.Log("pencil");
-            Pencil.Instance.ActivatePencil();
-            Eraser.Instance.canActivate = false;
-            // eraser.DeactivateEraser();
-        }
-        else if(rayHit.collider.gameObject.name == "Eraser" && LevelController.Instance.currentLevel.levelType != LevelType.PreTest && !choosingDialogueOption)
-        {
-            if (!Pencil.Instance.isActive)
-            {
-                Eraser.Instance.canActivate = true;
-            }
-            Eraser.Instance.ActivateEraser();
-            // pencil.DeactivatePencil();
-        }
+        // if(rayHit.collider.gameObject.name == "Pencil" && LevelController.Instance.currentLevel.levelType != LevelType.PreTest && !choosingDialogueOption) {
+        //     // Debug.Log("pencil");
+        //     Pencil.Instance.ActivatePencil();
+        //     Eraser.Instance.canActivate = false;
+        //     // eraser.DeactivateEraser();
+        // }
+        // else if(rayHit.collider.gameObject.name == "Eraser" && LevelController.Instance.currentLevel.levelType != LevelType.PreTest && !choosingDialogueOption)
+        // {
+        //     if (!Pencil.Instance.isActive)
+        //     {
+        //         Eraser.Instance.canActivate = true;
+        //     }
+        //     Eraser.Instance.ActivateEraser();
+        //     // pencil.DeactivatePencil();
+        // }
         else if(rayHit.collider.gameObject.CompareTag("PlasticBag"))
         {
             if (PauseController.IsGamePaused) return;

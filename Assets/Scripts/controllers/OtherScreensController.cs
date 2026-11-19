@@ -42,8 +42,8 @@ public class OtherScreensController : MonoBehaviour
     public GameObject[] paperTileSets;
     public GameObject displayPaper;
     public GameObject paperElements;
-    public GameObject clearNotepadButton;
-    public GameObject bilihinContainer;
+    // public GameObject clearNotepadButton;
+    // public GameObject bilihinContainer;
 
 
     public Transform paperContentWindow;    
@@ -71,8 +71,8 @@ public class OtherScreensController : MonoBehaviour
     public void ShowTransitionDialogue(bool show)
     {
         SoundFXController.Play("TransitionToEnd");
-        Pencil.Instance.DeactivatePencil();
-        Eraser.Instance.DeactivateEraser();
+        // Pencil.Instance.DeactivatePencil();
+        // Eraser.Instance.DeactivateEraser();
         if (show)
         {
             ChooseTransitionText();
@@ -168,7 +168,7 @@ public class OtherScreensController : MonoBehaviour
 
     public void OpenStore()
     {
-        if (Eraser.Instance.isActive) return;
+        // if (Eraser.Instance.isActive) return;
 
         if (!hasReadPaper)
         {
@@ -186,13 +186,13 @@ public class OtherScreensController : MonoBehaviour
 
     public void ReadPaper()
     {
-        if (Eraser.Instance.isActive) return;
+        // if (Eraser.Instance.isActive) return;
         
         SoundFXController.Play("ReadPaper");
         displayPaper.SetActive(false);
 
-        bilihinContainer.SetActive(false);
-        clearNotepadButton.SetActive(false);
+        // bilihinContainer.SetActive(false);
+        // clearNotepadButton.SetActive(false);
 
         paperTileSets[index].SetActive(true);
         paperElements.SetActive(true);
@@ -207,11 +207,11 @@ public class OtherScreensController : MonoBehaviour
         paperTileSets[index].SetActive(false);
         paperElements.SetActive(false);
 
-        if (LevelController.Instance.currentLevel.levelType != LevelType.PreTest)
-        {
-            bilihinContainer.SetActive(true);
-            clearNotepadButton.SetActive(true);
-        }
+        // if (LevelController.Instance.currentLevel.levelType != LevelType.PreTest)
+        // {
+        //     bilihinContainer.SetActive(true);
+        //     clearNotepadButton.SetActive(true);
+        // }
 
         reminderText.text = "I-click ang cover para buksan ang store!";
     }

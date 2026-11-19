@@ -251,17 +251,17 @@ public class Customer : MonoBehaviour, IInteractable
         ChangeCustomerState(CustomerState.Idle);
         
         PlayerController.Instance.choosingDialogueOption = true;
-        Eraser.Instance.canActivate = false;    // can't use the eraser
+        // Eraser.Instance.canActivate = false;    // can't use the eraser
 
-        // disable tools when choices are active
-        if (Eraser.Instance.isActive)
-        {
-            Eraser.Instance.DeactivateEraser();
-        }
-        else if (Pencil.Instance.isActive)
-        {
-            Pencil.Instance.DeactivatePencil();
-        }
+        // // disable tools when choices are active
+        // if (Eraser.Instance.isActive)
+        // {
+        //     Eraser.Instance.DeactivateEraser();
+        // }
+        // else if (Pencil.Instance.isActive)
+        // {
+        //     Pencil.Instance.DeactivatePencil();
+        // }
 
         for(int i=0; i<choice.choices.Length; i++)
         {
@@ -273,7 +273,7 @@ public class Customer : MonoBehaviour, IInteractable
 
     void ChooseOption(int nextIndex)
     {
-        Eraser.Instance.canActivate = true;     // once done choosing, player can use the eraser again
+        // Eraser.Instance.canActivate = true;     // once done choosing, player can use the eraser again
         PlayerController.Instance.choosingDialogueOption = false;
         dialogueIndex = nextIndex;
         dialogueController.ClearChoices();

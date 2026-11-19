@@ -18,6 +18,7 @@ TagManager:
   - Shampoo
   - Alcohol
   - ExitWP
+  - Counter Area
   layers:
   - Default
   - TransparentFX
