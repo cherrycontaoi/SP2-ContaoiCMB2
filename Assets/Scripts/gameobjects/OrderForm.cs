@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -15,11 +16,14 @@ public class OrderForm : MonoBehaviour
     public Transform itemsContainer;
     public TMP_Text totalAmount;
 
+    public GameObject notEnoughMoneyPanel;
+    public GameObject confirmationPanel;
+
     public float totalAmountToPay;
     public bool isActive;
 
     // to be passed to the inventory controller
-    public Dictionary<int, int> supplierOrder = new Dictionary<int, int>(); // <ID, qty>
+    public Dictionary<int, int> itemsToDeliver = new Dictionary<int, int>(); // <ID, qty>
 
     private void Awake()
     {
@@ -37,17 +41,35 @@ public class OrderForm : MonoBehaviour
 
     public void OnBuyClick()
     {
+        // add validation -> does the player have enough money to buy
+        if (totalAmountToPay > GameStats.Instance.playerMoney)
+        {
+            StartCoroutine(ShowNotEnoughMoneyPanel());
+            return;
+        }
+
+        confirmationPanel.SetActive(true);
+        
+    }
+
+    public void OnCancelClick()
+    {
+        orderForm.SetActive(false);
+        isActive = false;
+    }
+
+    public void OnConfirmPurchaseClick()
+    {
         OrderFormItem[] formFields = orderForm.GetComponentsInChildren<OrderFormItem>();
         OrderFormLockedItem[] lockedFormFields = orderForm.GetComponentsInChildren<OrderFormLockedItem>();
 
-        
         foreach(OrderFormItem formField in formFields)
         {
             int qty = int.Parse(formField.quantity.text);
             if (qty > 0)
             {
                 // add checker: if key already exists in the dictionary, just update the qty
-                supplierOrder.Add(formField.itemID, qty);   
+                itemsToDeliver.Add(formField.itemID, qty);   
                 
             }  
         }
@@ -56,26 +78,26 @@ public class OrderForm : MonoBehaviour
         {
             if (lockedFormField.unlockItem.isOn)
             {
-                supplierOrder.Add(lockedFormField.itemID, 3);   // add 3 initially
+                itemsToDeliver.Add(lockedFormField.itemID, 3);   // add 3 initially
                 // InventoryController.Instance.UnlockDisplay(lockedFormField.itemID); // unlock the display
             }
         }
 
-        // add validation -> does the player have enough money to buy
-
-        foreach(KeyValuePair<int, int> order in supplierOrder)
+        foreach(KeyValuePair<int, int> order in itemsToDeliver)
         {
             Debug.Log($"ID: {order.Key}, Qty: {order.Value}");
         }
         
         GameStats.Instance.hasDelivery = true;
+        GameStats.Instance.Withdraw(totalAmountToPay);
+        InventoryController.Instance.ConfirmDelivery(itemsToDeliver);
+        confirmationPanel.SetActive(false);
         CloseOrderForm();
     }
 
-    public void OnCancelClick()
+    public void OnBackClick()
     {
-        orderForm.SetActive(false);
-        isActive = false;
+        confirmationPanel.SetActive(false);
     }
 
     public void OpenOrderForm()
@@ -146,6 +168,15 @@ public class OrderForm : MonoBehaviour
                 totalAmountToPay += price;
             }
         }
+    }
+
+    private IEnumerator ShowNotEnoughMoneyPanel()
+    {
+        notEnoughMoneyPanel.SetActive(true);
+
+        yield return new WaitForSeconds(3f);
+
+        notEnoughMoneyPanel.SetActive(false);
     }
     
 }

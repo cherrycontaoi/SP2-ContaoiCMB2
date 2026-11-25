@@ -7,6 +7,7 @@ public class InventoryController : MonoBehaviour
 
     public Display[] displays;
     public int displaysCount;
+    public Dictionary<int, int> itemsToDeliver = new Dictionary<int, int>(); // <ID, qty>
     void Start()
     {
         displays = GetComponentsInChildren<Display>();
@@ -80,14 +81,26 @@ public class InventoryController : MonoBehaviour
         return null;
     }
 
-    // to happen at the start of each level (if player bought stuff)
-    public void AddDeliveredItems(Dictionary<int, int> delivery)
+    public void ConfirmDelivery(Dictionary<int, int> delivery)
     {
-        foreach(KeyValuePair<int, int> item in delivery)
+        // itemsToDeliver.Clear();
+
+        foreach (KeyValuePair<int, int> item in delivery)
+        {
+            itemsToDeliver.Add(item.Key, item.Value);
+        }
+    }
+
+    // to happen at the start of each level (if player bought stuff)
+    public void AddDeliveredItems()
+    {
+        foreach(KeyValuePair<int, int> item in itemsToDeliver)
         {
             Display display = GetDisplay(item.Key);
             display.IncreaseStock(item.Value);
         }
+
+        itemsToDeliver.Clear();
     }
 
     

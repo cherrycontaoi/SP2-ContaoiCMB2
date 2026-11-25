@@ -7,6 +7,7 @@ public class GameStats : MonoBehaviour
     public bool hasDelivery;
     public bool hasLoan;
     public bool remainingLoanToPay;
+    public float playerMoney = 500; // initial value
 
 
     private void Awake()
@@ -25,4 +26,13 @@ public class GameStats : MonoBehaviour
         hasDelivery = true;
     }
 
+    public void Deposit(float amountToAdd)
+    {
+        playerMoney += amountToAdd;
+    }
+
+    public void Withdraw(float amountToDeduct)
+    {
+        playerMoney -= amountToDeduct;
+    }
 }
