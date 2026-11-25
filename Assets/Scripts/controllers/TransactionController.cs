@@ -46,7 +46,6 @@ public class TransactionController : MonoBehaviour
 
     public void Checkout()
     {
-        // scoreChecker.CheckItems();
 
         itemsInBasket = bagController.GetActualItemsInBag();
         customerOrder = customer.order.GetItems();
@@ -56,31 +55,6 @@ public class TransactionController : MonoBehaviour
 
         List<GameObject> itemsToCheck = new List<GameObject>(customerOrder);
 
-        // Debug.Log("The items in the basket are:");
-
-        // foreach(GameObject item in itemsInBasket)
-        // {
-        //     Debug.Log(item.name);
-        // }
-
-        // Debug.Log("The orders of the customer are:");
-        // foreach(GameObject item in customerOrder)
-        // {
-        //     Debug.Log(item.name);
-        // }
-
-        // if (itemsInBasket.Count != customerOrder.Length)
-        // {
-        //     Debug.Log("The number of items in the basket doesn't match with the customer's order!");
-        //     customer.orderErrors["notSameCount"] = true;
-        //     scoreChecker.DeductScore(5);
-        //     // customer.ChangeCustomerState(CustomerState.NeutralExpression);
-        //     // counterDisplayController.DisplayPlasticBag(customerOrder.Length);
-        //     // CompleteTransaction();
-        //     // return;
-        // }
-
-        // if (RulesTracker.Instance.activeRulesInLevel[Rule.ContentRules]) CheckIfSame(itemsInBasket, customerOrder);
         CheckIfSame(itemsInBasket, customerOrder);
 
         // compare by name, check if the orders match with the basket content
@@ -103,22 +77,8 @@ public class TransactionController : MonoBehaviour
             }
         }
 
-        // if (RulesTracker.Instance.activeRulesInLevel[Rule.ProperPlasticBag]) ApplyPlasticBagRule();
+        InventoryController.Instance.DeductCustomerOrderFromStock(itemsInBasket);
         CounterDisplayController.Instance.DisplayPlasticBag(customerOrder.Length);
-
-        // if (itemsToCheck.Count == 0)
-        // {
-        //     Debug.Log("Order matches with the basket content!");
-        //     customer.ChangeCustomerState(CustomerState.HappyExpression);
-        // }
-        // else
-        // {
-        //     Debug.Log("Oops, order doesn't match.");
-        //     customer.ChangeCustomerState(CustomerState.NeutralExpression);
-        // }
-        
-        // customer.GetComponent<Order>().ResetItemMatchings();
-        // customer.order.ResetItemMatchings();
         CompleteTransaction();
     }
 
@@ -152,21 +112,6 @@ public class TransactionController : MonoBehaviour
 
     private void CompleteTransaction()
     {
-
-        // playerScore = scoreChecker.GetPlayerScore();
-        // Debug.Log("The player's score for this level: " + playerScore);
-        // if (playerScore < 100)
-        // {
-        //     Debug.Log("There are some mistakes on the customer's order");
-        //     finalExpression = CustomerState.NeutralExpression;
-        // }
-
-        // else
-        // {
-        //     Debug.Log("Customer is happy!");
-        //     finalExpression = CustomerState.HappyExpression;
-        // }
-
         // just make customer happy when walking away
         finalExpression = CustomerState.HappyExpression;
 
@@ -175,22 +120,6 @@ public class TransactionController : MonoBehaviour
         // scoreChecker.ResetScore();
 
         StartCoroutine(ByeCustomer());
-
-        // if (SceneManager.GetActiveScene().name != "TutorialScene")
-        // {
-        //     if (LevelController.Instance.currentLevel.levelType == LevelType.PreTest)
-        //     {
-        //         PlayerData.Instance.AddPreTestScore(playerScore);
-        //     }
-        //     else if (LevelController.Instance.currentLevel.levelType == LevelType.PostTest)
-        //     {
-        //         PlayerData.Instance.AddPostTestScore(playerScore);
-        //     }
-        //     else
-        //     {
-        //         PlayerData.Instance.AddFinishedTransaction(playerScore);   
-        //     }
-        // }
         
     }
 
@@ -202,48 +131,9 @@ public class TransactionController : MonoBehaviour
         // Destroy(customer.gameObject);
     }
 
-    // private void ApplyPlasticBagRule()
-    // {
-
-    //     string playerChosenBag = CounterDisplayController.Instance.GetUserChosenPB();
-    //     string correctPlasticBag;
-
-    //     if (customerOrder.Length <= 3)
-    //     {
-    //         correctPlasticBag = "PBGreen";
-    //     }
-    //     else if (customerOrder.Length > 3 && customerOrder.Length <= 6)
-    //     {
-    //         correctPlasticBag = "PBYellow";
-    //     }
-    //     else
-    //     {
-    //         correctPlasticBag = "PBOrange";
-    //     }
-
-    //     if (correctPlasticBag != playerChosenBag)
-    //     {
-    //         Debug.Log("The correct plastic bag to use is "+ correctPlasticBag + ", not " + playerChosenBag);
-    //         customer.orderErrors["wrongPlasticBag"] = true;
-    //         scoreChecker.DeductScore(5);
-    //     }
-    // }
-
     public CustomerState GetFinalExpression()
     {
         return finalExpression;
     }
-
-    // public void ResetTransactionScore()
-    // {
-    //     playerScore = 0;
-    // }
-
-    // public int GetPlayerScore()
-    // {
-    //     return playerScore;
-    // }
-
-
 
 }

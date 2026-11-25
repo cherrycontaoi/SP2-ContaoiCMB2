@@ -139,6 +139,16 @@ public class InventoryController : MonoBehaviour
         deliveryBox.SetActive(true);
     }
 
+    public void DeductCustomerOrderFromStock(List<GameObject> itemsBought)
+    {
+        foreach(GameObject item in itemsBought)
+        {
+            int ID = item.GetComponent<Item>().itemID;
+            Display display = GetDisplay(ID);
+            display.DecreaseStock();
+        }
+    }
+
     
 
 }
