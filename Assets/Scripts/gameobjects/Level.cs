@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Data;
@@ -9,6 +10,7 @@ public class Level : MonoBehaviour
     // public List<int> levelScores = new List<int>();
     // public int levelScore;
     public bool isDone;                         // player is done with the level
+    public Customer rogerPrefab;
     public Customer[] customers;                // customers to appear in the level (3)
     public Dialogue[] smallTalkDialogues;       // smallTalk[i] -> customer[i]
     public bool[] buyingCustomers;              // if array[i] = true, customer[i] will buy
@@ -83,8 +85,21 @@ public class Level : MonoBehaviour
         //     PlayerData.Instance.UpdatePlayerInfo();
         // }
 
+        if (GameStats.Instance.hasDelivery)
+        {
+            AddRogerToCustomers();
+        }
+
         StartCoroutine(RunCustomers());
         
+    }
+
+    private void AddRogerToCustomers()
+    {
+        Customer[] newCustomers = new Customer[customers.Length+1];
+        newCustomers[0] = rogerPrefab;
+        Array.Copy(customers, 0, newCustomers, 1, customers.Length);
+        customers = newCustomers;
     }
 
     private IEnumerator RunCustomers()

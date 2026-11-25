@@ -112,6 +112,8 @@ public class WaypointMover : MonoBehaviour
         hasStoppedAtStore = true;
 
         // modify to cater to creditor (Lucy) and supplier (Roger), not just customer
+
+        
         customer.StartCustomer();
         // yield return new WaitForSeconds(waitTime);
 
@@ -122,6 +124,11 @@ public class WaypointMover : MonoBehaviour
         }
 
         // done buying
+        if (customer.deliveryGuy)
+        {
+            // set active delivery graphics
+            InventoryController.Instance.ActivateDeliveryBox();
+        }
         // StartCoroutine(DarkenSprite(true));
 
         currentWaypointIndex++;

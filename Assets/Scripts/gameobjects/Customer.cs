@@ -30,7 +30,9 @@ public class Customer : MonoBehaviour, IInteractable
     private bool isTyping, isDialogueActive, isEndingDialogue;
 
     // hasSmallTalk -> hindi bibili agad, willBuy -> bibili (generate order)
-    public bool hasSmallTalk, willBuy, willBuyAfterSmallTalk, currentlyBuying;       
+    public bool hasSmallTalk, willBuy, willBuyAfterSmallTalk, currentlyBuying;     
+
+    public bool deliveryGuy;  
 
     public Dictionary<string, bool> orderErrors = new Dictionary<string, bool>()
     {

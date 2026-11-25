@@ -5,9 +5,13 @@ public class InventoryController : MonoBehaviour
 {
     public static InventoryController Instance { get; private set; } // Singleton
 
+    public GameObject deliveryBox;
+
     public Display[] displays;
     public int displaysCount;
     public Dictionary<int, int> itemsToDeliver = new Dictionary<int, int>(); // <ID, qty>
+
+    public bool beerIsUnlocked, ginIsUnlocked;
     void Start()
     {
         displays = GetComponentsInChildren<Display>();
@@ -64,6 +68,14 @@ public class InventoryController : MonoBehaviour
             if (display.ID == displayID)
             {
                 display.displayType = DisplayType.Unlocked;
+                if (display.ID == 3)
+                {
+                    beerIsUnlocked = true;
+                }
+                else
+                {
+                    ginIsUnlocked = true;
+                }
                 // display.stock = 3;  // initialize to 3
             }
         }
@@ -99,8 +111,13 @@ public class InventoryController : MonoBehaviour
             Display display = GetDisplay(item.Key);
             display.IncreaseStock(item.Value);
         }
-
+        GameStats.Instance.hasDelivery = false;
         itemsToDeliver.Clear();
+    }
+
+    public void ActivateDeliveryBox()
+    {
+        deliveryBox.SetActive(true);
     }
 
     
