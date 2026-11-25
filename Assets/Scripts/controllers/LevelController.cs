@@ -24,6 +24,11 @@ public class LevelController : MonoBehaviour
     {
         currentLevelIndex = PlayerData.Instance.lastFinishedLevel+1;    // move to the next level
 
+        if (currentLevelIndex == 0)
+        {
+            InventoryController.Instance.InitializeDisplays();
+        }
+
         if (currentLevelIndex < levels.Length)
         {
             StartCurrentLevel();
@@ -69,25 +74,25 @@ public class LevelController : MonoBehaviour
         }
     }
 
-    private void AllowAnnotation(LevelType levelType)
-    {
-        if (levelType == LevelType.PreTest)
-        {
-            PlayerData.Instance.playerPuzzleLevels = Difficulty.Test;
-            // PlayerData.Instance.UpdatePlayerInfo();
-            // Pencil.Instance.gameObject.SetActive(false);
-            // Eraser.Instance.gameObject.SetActive(false);
-            notetakingSpace.SetActive(false);
-            resetBilihinButton.SetActive(false);
-            resetBilinButton.SetActive(false);
-        }
-        else
-        {
-            Pencil.Instance.gameObject.SetActive(true);
-            Eraser.Instance.gameObject.SetActive(true);
-            notetakingSpace.SetActive(true);
-            resetBilihinButton.SetActive(true);
-            resetBilinButton.SetActive(true);
-        }
-    }
+    // private void AllowAnnotation(LevelType levelType)
+    // {
+    //     if (levelType == LevelType.PreTest)
+    //     {
+    //         PlayerData.Instance.playerPuzzleLevels = Difficulty.Test;
+    //         // PlayerData.Instance.UpdatePlayerInfo();
+    //         // Pencil.Instance.gameObject.SetActive(false);
+    //         // Eraser.Instance.gameObject.SetActive(false);
+    //         notetakingSpace.SetActive(false);
+    //         resetBilihinButton.SetActive(false);
+    //         resetBilinButton.SetActive(false);
+    //     }
+    //     else
+    //     {
+    //         Pencil.Instance.gameObject.SetActive(true);
+    //         Eraser.Instance.gameObject.SetActive(true);
+    //         notetakingSpace.SetActive(true);
+    //         resetBilihinButton.SetActive(true);
+    //         resetBilinButton.SetActive(true);
+    //     }
+    // }
 }

@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 879662201206522860}
   - component: {fileID: 3262087200872043374}
   - component: {fileID: 523511469923049039}
+  - component: {fileID: 7804651900351223284}
   m_Layer: 0
   m_Name: Display
   m_TagString: Untagged
@@ -110,6 +111,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   itemPrefab: {fileID: 6167300788023394328, guid: e3734cc5896dd476a9fd601ee6b774c7, type: 3}
+  audioName: 
   basketPanel: {fileID: 0}
 --- !u!61 &523511469923049039
 BoxCollider2D:
@@ -157,3 +159,16 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1.125, y: 0.8125}
   m_EdgeRadius: 0
+--- !u!114 &7804651900351223284
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5318886184345922172}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee67eea9b61664cd7b817d7875c31a1b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  stock: 0

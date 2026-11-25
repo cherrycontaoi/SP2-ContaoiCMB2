@@ -21,10 +21,10 @@ public class ResultSceneHandler : MonoBehaviour
     {
         saveLocation = Path.Combine(Application.persistentDataPath, "saveData.json");
 
-        if (File.Exists(saveLocation))
-        {
-            playerScores = JsonUtility.FromJson<SaveData>(File.ReadAllText(saveLocation)).completedLevelScores;
-        }
+        // if (File.Exists(saveLocation))
+        // {
+        //     playerScores = JsonUtility.FromJson<SaveData>(File.ReadAllText(saveLocation)).completedLevelScores;
+        // }
 
         preTestScores = playerScores.GetRange(0,9);
         trainingScores = playerScores.GetRange(9,9);

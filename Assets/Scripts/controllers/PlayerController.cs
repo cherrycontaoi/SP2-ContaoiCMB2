@@ -52,13 +52,15 @@ public class PlayerController : MonoBehaviour
         {
             if (PauseController.IsGamePaused) return;
             CounterDisplayController.Instance.ChoosePlasticBag(rayHit.collider.gameObject.name);
+            Debug.Log(rayHit.collider.gameObject.name);
         }
+
     }
 
     public void OnInteract(InputAction.CallbackContext context)
     {        
         RectTransform dialogueRectTransform = dialoguePanel.GetComponent<RectTransform>();
-        RectTransform noteRectTransform = notesPanel.GetComponent<RectTransform>();
+        // RectTransform noteRectTransform = notesPanel.GetComponent<RectTransform>();
 
         Customer customer = FindAnyObjectByType<Customer>();
 
@@ -70,10 +72,11 @@ public class PlayerController : MonoBehaviour
             bool isDialoguePanelActive = RectTransformUtility.RectangleContainsScreenPoint(dialogueRectTransform, mousePosition, null);
 
             // if clicked on the create note panel (which can overlap with dialogue box)
-            bool isNotePanelActive = notesPanel.activeInHierarchy && RectTransformUtility.RectangleContainsScreenPoint(noteRectTransform, mousePosition, null);
+            // bool isNotePanelActive = notesPanel.activeInHierarchy && RectTransformUtility.RectangleContainsScreenPoint(noteRectTransform, mousePosition, null);
 
             // prevents dialogue from moving on if note panel is on top of it and player clicked
-            if (isDialoguePanelActive && !isNotePanelActive && customer != null && dialoguePanel.activeInHierarchy)
+            // if (isDialoguePanelActive && !isNotePanelActive && customer != null && dialoguePanel.activeInHierarchy)
+            if (isDialoguePanelActive && customer != null && dialoguePanel.activeInHierarchy)
             {
                 customer.Interact();   
             }

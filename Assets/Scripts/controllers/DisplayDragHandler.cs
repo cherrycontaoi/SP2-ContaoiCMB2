@@ -4,9 +4,10 @@ using UnityEngine.EventSystems;
 
 public class DisplayDragHandler : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
 {
-    [SerializeField] private GameObject itemPrefab;
+    [SerializeField] public GameObject itemPrefab;
     [SerializeField] private string audioName;
     public GameObject basketPanel;
+    private Display display;
     private BagController bagController;
     private GameObject newItem;
     private CanvasGroup canvasGroup;
@@ -17,11 +18,13 @@ public class DisplayDragHandler : MonoBehaviour, IBeginDragHandler, IDragHandler
     private void Start()
     {
         bagController = FindAnyObjectByType<BagController>();
+        display = GetComponent<Display>();
     }
 
     public void OnBeginDrag(PointerEventData eventData)
     {
-        if (PauseController.IsGamePaused) return;
+        if (PauseController.IsGamePaused || display.stock == 0) return;
+
         // no plastic bag yet
         if (!CounterDisplayController.Instance.CanUserStartDragging())
         {

@@ -31,21 +31,21 @@ public class SaveController : MonoBehaviour
     {
         SaveData saveData = new SaveData
         {
-            difficulty = PlayerData.Instance.playerPuzzleLevels,
+            // difficulty = PlayerData.Instance.playerPuzzleLevels,
             lastFinishedLevel = PlayerData.Instance.lastFinishedLevel,
-            completedLevelScores = PlayerData.Instance.completedLevelScores,
+            // completedLevelScores = PlayerData.Instance.completedLevelScores,
 
-            averageScore = PlayerData.Instance.averageScoreInCompletedAll,
-            totalScore = PlayerData.Instance.totalScoreInCompletedLevels,
-            transactionsCompleted = PlayerData.Instance.totalTransactionsInCompletedLevels,
+            // averageScore = PlayerData.Instance.averageScoreInCompletedAll,
+            // totalScore = PlayerData.Instance.totalScoreInCompletedLevels,
+            // transactionsCompleted = PlayerData.Instance.totalTransactionsInCompletedLevels,
 
-            preTestAverageScore = PlayerData.Instance.averageScoreInCompletedPre,
-            preTestTotalScore = PlayerData.Instance.totalScoreInCompletedPreLevels,
-            preTestCompleted = PlayerData.Instance.totalCompletedPreTransactions,
+            // preTestAverageScore = PlayerData.Instance.averageScoreInCompletedPre,
+            // preTestTotalScore = PlayerData.Instance.totalScoreInCompletedPreLevels,
+            // preTestCompleted = PlayerData.Instance.totalCompletedPreTransactions,
 
-            postTestAverageScore = PlayerData.Instance.averageScoreInCompletedPost,
-            postTestTotalScore = PlayerData.Instance.totalScoreInCompletedPostLevels,            
-            postTestCompleted = PlayerData.Instance.totalCompletedPostTransactions,
+            // postTestAverageScore = PlayerData.Instance.averageScoreInCompletedPost,
+            // postTestTotalScore = PlayerData.Instance.totalScoreInCompletedPostLevels,            
+            // postTestCompleted = PlayerData.Instance.totalCompletedPostTransactions,
 
         };
 
@@ -58,37 +58,37 @@ public class SaveController : MonoBehaviour
         {
             SaveData saveData = JsonUtility.FromJson<SaveData>(File.ReadAllText(saveLocation));
 
-            PlayerData.Instance.playerPuzzleLevels = saveData.difficulty;
+            // PlayerData.Instance.playerPuzzleLevels = saveData.difficulty;
             PlayerData.Instance.lastFinishedLevel = saveData.lastFinishedLevel;
-            PlayerData.Instance.completedLevelScores = saveData.completedLevelScores;
+            // PlayerData.Instance.completedLevelScores = saveData.completedLevelScores;
 
-            PlayerData.Instance.averageScoreInCompletedAll = saveData.averageScore;
-            PlayerData.Instance.totalScoreInCompletedLevels = saveData.totalScore;
-            PlayerData.Instance.totalTransactionsInCompletedLevels = saveData.transactionsCompleted;
+            // PlayerData.Instance.averageScoreInCompletedAll = saveData.averageScore;
+            // PlayerData.Instance.totalScoreInCompletedLevels = saveData.totalScore;
+            // PlayerData.Instance.totalTransactionsInCompletedLevels = saveData.transactionsCompleted;
             
-            PlayerData.Instance.averageScoreInCompletedPre = saveData.preTestAverageScore;
-            PlayerData.Instance.totalScoreInCompletedPreLevels = saveData.preTestTotalScore;
-            PlayerData.Instance.totalCompletedPreTransactions = saveData.preTestCompleted;
+            // PlayerData.Instance.averageScoreInCompletedPre = saveData.preTestAverageScore;
+            // PlayerData.Instance.totalScoreInCompletedPreLevels = saveData.preTestTotalScore;
+            // PlayerData.Instance.totalCompletedPreTransactions = saveData.preTestCompleted;
 
-            PlayerData.Instance.averageScoreInCompletedPost = saveData.postTestAverageScore;            
-            PlayerData.Instance.totalScoreInCompletedPostLevels = saveData.postTestTotalScore;            
-            PlayerData.Instance.totalCompletedPostTransactions = saveData.postTestCompleted;
+            // PlayerData.Instance.averageScoreInCompletedPost = saveData.postTestAverageScore;            
+            // PlayerData.Instance.totalScoreInCompletedPostLevels = saveData.postTestTotalScore;            
+            // PlayerData.Instance.totalCompletedPostTransactions = saveData.postTestCompleted;
 
 
 
-            PlayerData.Instance.averageScore = PlayerData.Instance.averageScoreInCompletedAll;
-            PlayerData.Instance.totalScore = PlayerData.Instance.totalScoreInCompletedLevels;
-            PlayerData.Instance.transactionsCompleted = PlayerData.Instance.totalTransactionsInCompletedLevels;
+            // PlayerData.Instance.averageScore = PlayerData.Instance.averageScoreInCompletedAll;
+            // PlayerData.Instance.totalScore = PlayerData.Instance.totalScoreInCompletedLevels;
+            // PlayerData.Instance.transactionsCompleted = PlayerData.Instance.totalTransactionsInCompletedLevels;
 
-            PlayerData.Instance.preTestAverageScore = PlayerData.Instance.averageScoreInCompletedPre;
-            PlayerData.Instance.preTestTotalScore = PlayerData.Instance.totalScoreInCompletedPreLevels;
-            PlayerData.Instance.preTestCompleted = PlayerData.Instance.totalCompletedPreTransactions;
+            // PlayerData.Instance.preTestAverageScore = PlayerData.Instance.averageScoreInCompletedPre;
+            // PlayerData.Instance.preTestTotalScore = PlayerData.Instance.totalScoreInCompletedPreLevels;
+            // PlayerData.Instance.preTestCompleted = PlayerData.Instance.totalCompletedPreTransactions;
 
-            PlayerData.Instance.postTestAverageScore = PlayerData.Instance.averageScoreInCompletedPost;
-            PlayerData.Instance.postTestTotalScore = PlayerData.Instance.totalScoreInCompletedPostLevels;
-            PlayerData.Instance.postTestCompleted = PlayerData.Instance.totalCompletedPostTransactions;
+            // PlayerData.Instance.postTestAverageScore = PlayerData.Instance.averageScoreInCompletedPost;
+            // PlayerData.Instance.postTestTotalScore = PlayerData.Instance.totalScoreInCompletedPostLevels;
+            // PlayerData.Instance.postTestCompleted = PlayerData.Instance.totalCompletedPostTransactions;
 
-            PlayerData.Instance.UpdatePlayerInfo();
+            // PlayerData.Instance.UpdatePlayerInfo();
         }
         else
         {

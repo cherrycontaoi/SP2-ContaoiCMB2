@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -7,25 +8,29 @@ using UnityEngine.UI;
 public class Item : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
 {
     [SerializeField] private GameObject gameController;
-    [SerializeField] private List<GameObject> matchingObjects;   // should be neighbor
-    [SerializeField] private ItemType itemType;
     [SerializeField] private string soundName;
     private BagController bagController;
+
     private bool isInBasket;
     private bool isBeingDragged;
     private float holdDownStartTime;
     private float holdDownTime;
+
     [SerializeField] public string displayName;    // name in dialogue
     [SerializeField] public string supplementaryNameInfo;
+    [SerializeField] public int itemID;
     [SerializeField] private int slotID;
-    [SerializeField] private bool isGlassBottle;
     
+    // vars for removing the item from the bag
     public GameObject holdObject;
     public Image holdIndicator;
     public bool isHolding = false;
     private float holdDuration = 1f;
 
-    public bool isMatched;
+    public float wholesalePrice;
+    public float profit;    // profit is ~20% of the wholesalePrice, though it's fixed for other items
+    public float sellingPrice;
+    public float priceToUnlock;
     
 
     private void Start()
@@ -48,7 +53,7 @@ public class Item : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
         }
     }
 
-
+    // for removing item from the bag
     public void OnPointerDown(PointerEventData eventData)
     {
         if (PauseController.IsGamePaused) return;
@@ -63,7 +68,7 @@ public class Item : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
             holdIndicator.gameObject.SetActive(true);
             holdIndicator.transform.position = gameObject.transform.position;
         }
-    }
+    } 
     public void OnPointerUp(PointerEventData eventData)
     {
         if (PauseController.IsGamePaused) return;
@@ -105,16 +110,6 @@ public class Item : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
         isBeingDragged = false;
     }
 
-    public void Unmatch()
-    {
-        isMatched = false;
-    }
-
-    public void Match()
-    {
-        isMatched = true;
-    }
-
     public int GetSlotID()
     {
         return slotID;
@@ -125,44 +120,4 @@ public class Item : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
         slotID = ID;
     }
 
-    public ItemType GetItemType()
-    {
-        return itemType;
-    }
-
-    public bool IsItGlassBottle()
-    {
-        return isGlassBottle;
-    }
-
-    public void AddMatchingObject(GameObject matchingObject)
-    {
-        matchingObjects.Add(matchingObject);
-    }
-
-    public List<string> GetMatchingItemNames()
-    {
-        List<string> matchingItemNames = new List<string>();
-
-        foreach (GameObject item in matchingObjects)
-        {
-            matchingItemNames.Add(item.name);
-        }
-
-        return matchingItemNames;
-    }
-
-    public void ResetMatchingObjects()
-    {
-        matchingObjects.Clear();
-    }
-
-
-}
-
-public enum ItemType
-{
-    PartOfPair,        // items with adjacency rules
-    Constricted,      // has individual rules
-    Free          // no constraint at all
 }

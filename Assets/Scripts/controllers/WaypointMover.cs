@@ -23,7 +23,7 @@ public class WaypointMover : MonoBehaviour
     {
         customer = GetComponent<Customer>();
         customerSprite = GetComponent<SpriteRenderer>();
-        customerSprite.color = Color.black;
+        // customerSprite.color = Color.black;
         waypointParent = GameObject.Find("WaypointParent").transform;
         
         ActivateAllWaypoints();
@@ -96,7 +96,7 @@ public class WaypointMover : MonoBehaviour
 
             if (!hasStoppedAtStore)
             {
-                StartCoroutine(DarkenSprite(false));
+                // StartCoroutine(DarkenSprite(false));
                 StartCoroutine(WaitAtWaypoint());
             }
             // StartCoroutine(DarkenSprite(false));
@@ -111,6 +111,7 @@ public class WaypointMover : MonoBehaviour
 
         hasStoppedAtStore = true;
 
+        // modify to cater to creditor (Lucy) and supplier (Roger), not just customer
         customer.StartCustomer();
         // yield return new WaitForSeconds(waitTime);
 
@@ -121,7 +122,7 @@ public class WaypointMover : MonoBehaviour
         }
 
         // done buying
-        StartCoroutine(DarkenSprite(true));
+        // StartCoroutine(DarkenSprite(true));
 
         currentWaypointIndex++;
 
@@ -129,23 +130,23 @@ public class WaypointMover : MonoBehaviour
     
     // handles the fading in and fading out of the customer while walking/waiting
     // when walking, customer's sprite is black
-    private IEnumerator DarkenSprite(bool turnBlack)
-    {
-        Color targetColor = turnBlack ? Color.black : Color.white;
-        Color color = customerSprite.color;
+    // private IEnumerator DarkenSprite(bool turnBlack)
+    // {
+    //     Color targetColor = turnBlack ? Color.black : Color.white;
+    //     Color color = customerSprite.color;
 
-        while (Vector3.Distance(new Vector3(color.r, color.g, color.b), 
-                                new Vector3(targetColor.r, targetColor.g, targetColor.b)) > 0.01f)
-        {
-            color = Color.Lerp(color, targetColor, Time.deltaTime * 2f);
-            color.a = 1f;
-            customerSprite.color = color;
-            yield return null;
-        }        
+    //     while (Vector3.Distance(new Vector3(color.r, color.g, color.b), 
+    //                             new Vector3(targetColor.r, targetColor.g, targetColor.b)) > 0.01f)
+    //     {
+    //         color = Color.Lerp(color, targetColor, Time.deltaTime * 2f);
+    //         color.a = 1f;
+    //         customerSprite.color = color;
+    //         yield return null;
+    //     }        
 
-        targetColor.a = 1f;
-        customerSprite.color = targetColor;
-    }
+    //     targetColor.a = 1f;
+    //     customerSprite.color = targetColor;
+    // }
 
 
     private void ActivateAllWaypoints()

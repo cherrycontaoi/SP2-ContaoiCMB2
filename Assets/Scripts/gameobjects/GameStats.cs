@@ -1,0 +1,28 @@
+using UnityEngine;
+
+public class GameStats : MonoBehaviour
+{
+    public static GameStats Instance { get; private set; }
+
+    public bool hasDelivery;
+    public bool hasLoan;
+    public bool remainingLoanToPay;
+
+
+    private void Awake()
+    {
+        if (Instance == null) Instance = this;
+        else Destroy(gameObject);   // make only 1 instance
+    }
+
+    public void PlayerTookLoan()
+    {
+        hasLoan = true;
+    }
+
+    public void PlayerHasDelivery()
+    {
+        hasDelivery = true;
+    }
+
+}

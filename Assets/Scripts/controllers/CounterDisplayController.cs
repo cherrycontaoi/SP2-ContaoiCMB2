@@ -15,8 +15,8 @@ public class CounterDisplayController : MonoBehaviour
     [SerializeField] private BagController bagController;
 
     [SerializeField] private GameObject money;
-    [SerializeField] private Sprite[] easyMoneySprites = new Sprite[3];
-    [SerializeField] private Sprite[] mediumMoneySprites = new Sprite[3];
+    // [SerializeField] private Sprite[] easyMoneySprites = new Sprite[3];
+    // [SerializeField] private Sprite[] mediumMoneySprites = new Sprite[3];
     [SerializeField] private Sprite[] hardMoneySprites = new Sprite[3];
     
     private bool moneyOnCounter = false;
@@ -44,24 +44,26 @@ public class CounterDisplayController : MonoBehaviour
     public void DisplayMoney()
     {
         int index = Random.Range(0,3);
-        switch (PlayerData.Instance.playerPuzzleLevels)
-        {
-            case Difficulty.Easy:
-                money.GetComponent<SpriteRenderer>().sprite = easyMoneySprites[index];
-                break;
+        // switch (PlayerData.Instance.playerPuzzleLevels)
+        // {
+        //     case Difficulty.Easy:
+        //         money.GetComponent<SpriteRenderer>().sprite = easyMoneySprites[index];
+        //         break;
 
-            case Difficulty.Medium:
-                money.GetComponent<SpriteRenderer>().sprite = mediumMoneySprites[index];
-                break;
+        //     case Difficulty.Medium:
+        //         money.GetComponent<SpriteRenderer>().sprite = mediumMoneySprites[index];
+        //         break;
 
-            case Difficulty.Hard:
-                money.GetComponent<SpriteRenderer>().sprite = hardMoneySprites[index];
-                break;
+        //     case Difficulty.Hard:
+        //         money.GetComponent<SpriteRenderer>().sprite = hardMoneySprites[index];
+        //         break;
             
-            case Difficulty.Test:
-                money.GetComponent<SpriteRenderer>().sprite = hardMoneySprites[index];
-                break;
-        }
+        //     case Difficulty.Test:
+        //         money.GetComponent<SpriteRenderer>().sprite = hardMoneySprites[index];
+        //         break;
+        // }
+
+        money.GetComponent<SpriteRenderer>().sprite = hardMoneySprites[index];
 
         money.SetActive(true);
         moneyOnCounter = true;

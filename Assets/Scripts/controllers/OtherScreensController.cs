@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
 using TMPro;
 using UnityEngine;
@@ -46,10 +45,10 @@ public class OtherScreensController : MonoBehaviour
     // public GameObject bilihinContainer;
 
 
-    public Transform paperContentWindow;    
-    public GameObject paperText;
-    public GameObject paperImage;
-    private bool hasReadPaper;
+    // public Transform paperContentWindow;    
+    // public GameObject paperText;
+    // public GameObject paperImage;
+    // private bool hasReadPaper;
     public bool storeIsOpen;
     private int index;
 
@@ -142,15 +141,15 @@ public class OtherScreensController : MonoBehaviour
     public void ShowStartAnimation()
     {
         index = Random.Range(0, paperSprites.Length);
-        displayPaper.GetComponent<Image>().sprite = paperSprites[index];
+        // displayPaper.GetComponent<Image>().sprite = paperSprites[index];
         
-        hasReadPaper = false;
+        // hasReadPaper = false;
         storeIsOpen = false;
 
-        displayPaper.SetActive(true);
+        // displayPaper.SetActive(true);
         blockageTileset.SetActive(true);
-        clickReminder.SetActive(true);
-        paperElements.SetActive(false);
+        // clickReminder.SetActive(true);
+        // paperElements.SetActive(false);
 
         startPanel.SetActive(true);
     }
@@ -161,8 +160,8 @@ public class OtherScreensController : MonoBehaviour
 
         blockageTileset.SetActive(true);
         storeTakip.SetActive(true);
-        clickReminder.SetActive(true);
-        paperElements.SetActive(false);
+        // clickReminder.SetActive(true);
+        // paperElements.SetActive(false);
         PauseController.SetPause(true);
     }
 
@@ -170,97 +169,97 @@ public class OtherScreensController : MonoBehaviour
     {
         // if (Eraser.Instance.isActive) return;
 
-        if (!hasReadPaper)
-        {
-            reminderText.text = "Wait! Baka may mga bilin.";
-            return;
-        }
+        // if (!hasReadPaper)
+        // {
+        //     reminderText.text = "Wait! Baka may mga bilin.";
+        //     return;
+        // }
 
         SoundFXController.Play("OpenStore");
         storeIsOpen = true;
         blockageTileset.SetActive(false);
         storeTakip.SetActive(false);
-        clickReminder.SetActive(false);
+        // clickReminder.SetActive(false);
         PauseController.SetPause(false);
     }
 
-    public void ReadPaper()
-    {
-        // if (Eraser.Instance.isActive) return;
+    // public void ReadPaper()
+    // {
+    //     // if (Eraser.Instance.isActive) return;
         
-        SoundFXController.Play("ReadPaper");
-        displayPaper.SetActive(false);
+    //     SoundFXController.Play("ReadPaper");
+    //     displayPaper.SetActive(false);
 
-        // bilihinContainer.SetActive(false);
-        // clearNotepadButton.SetActive(false);
+    //     // bilihinContainer.SetActive(false);
+    //     // clearNotepadButton.SetActive(false);
 
-        paperTileSets[index].SetActive(true);
-        paperElements.SetActive(true);
+    //     paperTileSets[index].SetActive(true);
+    //     paperElements.SetActive(true);
         
-    }
+    // }
     
-    public void ClosePaper()
-    {
-        SoundFXController.Play("Paper");
-        hasReadPaper = true;
+    // public void ClosePaper()
+    // {
+    //     SoundFXController.Play("Paper");
+    //     hasReadPaper = true;
 
-        paperTileSets[index].SetActive(false);
-        paperElements.SetActive(false);
+    //     paperTileSets[index].SetActive(false);
+    //     paperElements.SetActive(false);
 
-        // if (LevelController.Instance.currentLevel.levelType != LevelType.PreTest)
-        // {
-        //     bilihinContainer.SetActive(true);
-        //     clearNotepadButton.SetActive(true);
-        // }
+    //     // if (LevelController.Instance.currentLevel.levelType != LevelType.PreTest)
+    //     // {
+    //     //     bilihinContainer.SetActive(true);
+    //     //     clearNotepadButton.SetActive(true);
+    //     // }
 
-        reminderText.text = "I-click ang cover para buksan ang store!";
-    }
+    //     reminderText.text = "I-click ang cover para buksan ang store!";
+    // }
 
-    public void SetInstructions(string filename)
-    {
+    // public void SetInstructions(string filename)
+    // {
 
-        foreach (Transform child in paperContentWindow)
-        {
-            Destroy(child.gameObject);    
-        }
+    //     foreach (Transform child in paperContentWindow)
+    //     {
+    //         Destroy(child.gameObject);    
+    //     }
 
-        TextAsset file = Resources.Load<TextAsset>("Instructions/" + filename);
+    //     TextAsset file = Resources.Load<TextAsset>("Instructions/" + filename);
 
-        if (file == null)
-        {
-            Debug.LogError("Couldn't load instruction file with name: " +filename);
-            return;
-        }
+    //     if (file == null)
+    //     {
+    //         Debug.LogError("Couldn't load instruction file with name: " +filename);
+    //         return;
+    //     }
 
-        List<string> fileLines = file.text
-        .Split(new[] { "\r\n", "\n", "\r" }, System.StringSplitOptions.None)
-        .ToList();
+    //     List<string> fileLines = file.text
+    //     .Split(new[] { "\r\n", "\n", "\r" }, System.StringSplitOptions.None)
+    //     .ToList();
 
-        foreach (string line in fileLines)
-        {
-            if (line.StartsWith("img_src="))
-            {
-                string imgPath = line.Replace("img_src=", "").Trim();
+    //     foreach (string line in fileLines)
+    //     {
+    //         if (line.StartsWith("img_src="))
+    //         {
+    //             string imgPath = line.Replace("img_src=", "").Trim();
 
-                Sprite instructionPhoto = Resources.Load<Sprite>(imgPath);
+    //             Sprite instructionPhoto = Resources.Load<Sprite>(imgPath);
 
-                if (instructionPhoto == null)
-                {
-                    Debug.LogError("Could not load instruction image: " + imgPath);
-                    continue;
-                }
+    //             if (instructionPhoto == null)
+    //             {
+    //                 Debug.LogError("Could not load instruction image: " + imgPath);
+    //                 continue;
+    //             }
 
-                GameObject newPaperPhoto = Instantiate(paperImage, paperContentWindow);
+    //             GameObject newPaperPhoto = Instantiate(paperImage, paperContentWindow);
 
-                newPaperPhoto.GetComponentInChildren<Image>().sprite = instructionPhoto;
-            }
-            else
-            {
-                GameObject newPaperText = Instantiate(paperText, paperContentWindow);
-                newPaperText.GetComponentInChildren<TMP_Text>().text = line;
-            }
-        }
-    }
+    //             newPaperPhoto.GetComponentInChildren<Image>().sprite = instructionPhoto;
+    //         }
+    //         else
+    //         {
+    //             GameObject newPaperText = Instantiate(paperText, paperContentWindow);
+    //             newPaperText.GetComponentInChildren<TMP_Text>().text = line;
+    //         }
+    //     }
+    // }
 
     //     string readFromFilePath = "Assets/Resources/Instructions/" + filename;
 
