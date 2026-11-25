@@ -61,6 +61,25 @@ public class InventoryController : MonoBehaviour
         return 0;
     }
 
+    public bool DoesItHaveStock(int displayID)
+    {
+        foreach(Display display in displays)
+        {
+            if (display.ID == displayID)
+            {
+                if (display.stock > 0)
+                {
+                    return true;
+                }
+                else
+                {
+                    return false;
+                }
+            }
+        }
+        return false;
+    }
+
     public void UnlockDisplay(int displayID)
     {
         foreach(Display display in displays)
