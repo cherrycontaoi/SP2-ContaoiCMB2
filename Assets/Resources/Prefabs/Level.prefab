@@ -44,11 +44,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e797175296cd5409baf6f23591b1ab78, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  levelScore: 0
   isDone: 0
   customers: []
   smallTalkDialogues: []
   buyingCustomers: 
-  instructionsFileName: 
-  levelType: 0
-  activeRulesArr: 00000000000000000000
+  rogerPrefab: {fileID: 4919274474112658422, guid: c6396a1cd1f8b4b9ba6cff808b1ad89d, type: 3}
+  rogerDialogue: {fileID: 11400000, guid: 8ad5f9d8cda034b13b3250f0a5edac2c, type: 2}

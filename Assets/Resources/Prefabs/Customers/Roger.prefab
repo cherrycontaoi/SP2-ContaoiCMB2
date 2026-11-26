@@ -29,6 +29,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 11400000, guid: 8ad5f9d8cda034b13b3250f0a5edac2c, type: 2}
     - target: {fileID: 5994252669407058662, guid: 9bdfe029e255b41499e1c54ddf2a1aec, type: 3}
+      propertyPath: expressions.Array.size
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 5994252669407058662, guid: 9bdfe029e255b41499e1c54ddf2a1aec, type: 3}
       propertyPath: 'expressions.Array.data[0]'
       value: 
       objectReference: {fileID: -568404522717983277, guid: 3d42c95d56d3a40bb8cf686e96fa79d6, type: 3}
@@ -38,6 +42,10 @@ PrefabInstance:
       objectReference: {fileID: -4253501029572411325, guid: 3d42c95d56d3a40bb8cf686e96fa79d6, type: 3}
     - target: {fileID: 5994252669407058662, guid: 9bdfe029e255b41499e1c54ddf2a1aec, type: 3}
       propertyPath: 'expressions.Array.data[2]'
+      value: 
+      objectReference: {fileID: -4253501029572411325, guid: 3d42c95d56d3a40bb8cf686e96fa79d6, type: 3}
+    - target: {fileID: 5994252669407058662, guid: 9bdfe029e255b41499e1c54ddf2a1aec, type: 3}
+      propertyPath: 'expressions.Array.data[3]'
       value: 
       objectReference: {fileID: -4253501029572411325, guid: 3d42c95d56d3a40bb8cf686e96fa79d6, type: 3}
     - target: {fileID: 6447284107448530617, guid: 9bdfe029e255b41499e1c54ddf2a1aec, type: 3}

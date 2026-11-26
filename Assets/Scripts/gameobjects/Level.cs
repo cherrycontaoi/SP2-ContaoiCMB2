@@ -7,29 +7,14 @@ using UnityEngine.SceneManagement;
 
 public class Level : MonoBehaviour
 {
-    // public List<int> levelScores = new List<int>();
-    // public int levelScore;
     public bool isDone;                         // player is done with the level
-    public Customer rogerPrefab;
     public Customer[] customers;                // customers to appear in the level (3)
     public Dialogue[] smallTalkDialogues;       // smallTalk[i] -> customer[i]
     public bool[] buyingCustomers;              // if array[i] = true, customer[i] will buy
-    // public string[] instructionsFileNames = new string[3];
-    // public LevelType levelType;
-    // public Dictionary<Rule, bool> activeRules = new Dictionary<Rule, bool>
-    // {
-    //     { Rule.ItlogLast, false},
-    //     { Rule.ItlogAndBottle, false },
-    //     { Rule.ItlogInCornerSlot, false },
-    //     { Rule.CannedFirst, false },
-    //     { Rule.GlassBottles, false },
-    //     { Rule.DetergentProduce, false },
-    //     { Rule.TooMuchUmami, false },
-    //     { Rule.ProperPlasticBag, false },
-    //     { Rule.Pairings, false },
-    //     { Rule.ContentRules, false },
-    // };
-    // public bool[] activeRulesArr = new bool[10];
+
+    public Customer rogerPrefab;
+    public Dialogue rogerDialogue;
+
 
     public void StartLevel()
     {   
@@ -100,6 +85,16 @@ public class Level : MonoBehaviour
         newCustomers[0] = rogerPrefab;
         Array.Copy(customers, 0, newCustomers, 1, customers.Length);
         customers = newCustomers;
+
+        Dialogue[] newSmallTalkDialogues = new Dialogue[smallTalkDialogues.Length+1];
+        newSmallTalkDialogues[0] = rogerDialogue;
+        Array.Copy(smallTalkDialogues, 0, newSmallTalkDialogues, 1, smallTalkDialogues.Length);
+        smallTalkDialogues = newSmallTalkDialogues;
+
+        bool[] newBuyingCustomers = new bool[buyingCustomers.Length+1];
+        newBuyingCustomers[0] = false;
+        Array.Copy(buyingCustomers, 0, newBuyingCustomers, 1, buyingCustomers.Length);
+        buyingCustomers = newBuyingCustomers;
     }
 
     private IEnumerator RunCustomers()
