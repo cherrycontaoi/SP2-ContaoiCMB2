@@ -10,12 +10,6 @@ public class MoneyDisplayDragHandler : MonoBehaviour, IBeginDragHandler, IDragHa
     private MoneyDragHandler moneyDragHandler;
     private Money moneyComponent;
 
-
-    void Start()
-    {
-        
-    }
-
     public void OnBeginDrag(PointerEventData eventData)
     {
         if (PauseController.IsGamePaused) return;
@@ -23,6 +17,7 @@ public class MoneyDisplayDragHandler : MonoBehaviour, IBeginDragHandler, IDragHa
         newMoney = Instantiate(moneyPrefab, counterArea.transform);
         newMoney.transform.position = eventData.position;
         newMoney.name = moneyPrefab.name;
+        newMoney.GetComponent<Money>().moneyDisplay = gameObject;
 
         canvasGroup = newMoney.GetComponent<CanvasGroup>();
         moneyDragHandler = newMoney.GetComponent<MoneyDragHandler>();
@@ -45,6 +40,7 @@ public class MoneyDisplayDragHandler : MonoBehaviour, IBeginDragHandler, IDragHa
         canvasGroup.blocksRaycasts = true;
         canvasGroup.alpha = 1f;
 
+        moneyDragHandler.freshMoney = true;
         moneyDragHandler.OnEndDrag(eventData);
 
         // reset

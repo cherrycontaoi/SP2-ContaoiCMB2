@@ -5,15 +5,20 @@ public class MoneyDragHandler : MonoBehaviour, IBeginDragHandler, IDragHandler, 
 {
     public GameObject counterAreaPanel;
     private Transform originalParent;
+    private Vector3 originalPosition;
     private RectTransform counterArea;
+    private RectTransform moneyDisplayArea;
     private CanvasGroup canvasGroup;
     private Money moneyComponent;
+    public bool freshMoney;
 
     void Start()
     {
         canvasGroup = GetComponent<CanvasGroup>();
         moneyComponent = GetComponent<Money>();
+        
         counterArea = GameObject.FindGameObjectWithTag("Counter Area").GetComponent<RectTransform>();
+        moneyDisplayArea = moneyComponent.moneyDisplay.GetComponent<RectTransform>();
     }
 
     // to add: player can't drag if dialogue is active
@@ -23,8 +28,12 @@ public class MoneyDragHandler : MonoBehaviour, IBeginDragHandler, IDragHandler, 
     {
         if (PauseController.IsGamePaused) return;
 
-        originalParent = transform.parent;  // save original parent
+        originalParent = transform.parent;  // save original parent 
+        originalPosition = GetComponent<RectTransform>().anchoredPosition;   
+        
+        freshMoney = false;       
 
+        GetComponent<RectTransform>().localScale = new Vector3(0.5f, 0.5f, 1f);
         transform.SetParent(transform.root);
 
         canvasGroup.blocksRaycasts = false;
@@ -41,6 +50,7 @@ public class MoneyDragHandler : MonoBehaviour, IBeginDragHandler, IDragHandler, 
     {
         if (PauseController.IsGamePaused) return;
 
+        
         canvasGroup.blocksRaycasts = true;
         canvasGroup.alpha = 1f;
 
@@ -48,20 +58,39 @@ public class MoneyDragHandler : MonoBehaviour, IBeginDragHandler, IDragHandler, 
             counterArea, eventData.position, null
         );
 
-        if (droppedInCounterArea)
+        bool droppedInMoneyDisplay = RectTransformUtility.RectangleContainsScreenPoint(
+            moneyDisplayArea, eventData.position, GetComponentInParent<Canvas>().worldCamera
+        );
+
+        if (freshMoney)
         {
-            transform.SetParent(counterArea);
-            GetComponent<RectTransform>().localScale = new Vector3(0.2f, 0.2f, 1.0f);
+            if (droppedInCounterArea)
+            {
+                transform.SetParent(counterArea);
+                GetComponent<RectTransform>().localScale = new Vector3(0.2f, 0.2f, 1.0f);
+            }
+            else
+            {
+                Destroy(gameObject);
+            }
         }
         else
         {
-            Destroy(gameObject);
+            if (droppedInCounterArea)
+            {
+                transform.SetParent(counterArea);
+                GetComponent<RectTransform>().localScale = new Vector3(0.2f, 0.2f, 1.0f);
+            }
+            else if (droppedInMoneyDisplay) // dropped back into the money display tray
+            {
+                Destroy(gameObject);
+            }
+            else
+            {
+                transform.SetParent(originalParent); // snap back to original parent
+                GetComponent<RectTransform>().anchoredPosition = originalPosition;
+                GetComponent<RectTransform>().localScale = new Vector3(0.2f, 0.2f, 1.0f);
+            }
         }
-
-        
     }
-
-
-
-    
 }
