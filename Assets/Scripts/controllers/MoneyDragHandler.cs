@@ -4,18 +4,23 @@ using UnityEngine.EventSystems;
 public class MoneyDragHandler : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
 {
     public GameObject counterAreaPanel;
+    private Customer customer; 
     private Transform originalParent;
     private Vector3 originalPosition;
     private RectTransform counterArea;
     private RectTransform moneyDisplayArea;
+    private Camera mainCamera;
     private CanvasGroup canvasGroup;
     private Money moneyComponent;
     public bool freshMoney;
 
     void Start()
     {
+        mainCamera = Camera.main;
         canvasGroup = GetComponent<CanvasGroup>();
         moneyComponent = GetComponent<Money>();
+
+        customer = FindAnyObjectByType<Customer>();
         
         counterArea = GameObject.FindGameObjectWithTag("Counter Area").GetComponent<RectTransform>();
         moneyDisplayArea = moneyComponent.moneyDisplay.GetComponent<RectTransform>();
@@ -49,7 +54,6 @@ public class MoneyDragHandler : MonoBehaviour, IBeginDragHandler, IDragHandler, 
     public void OnEndDrag(PointerEventData eventData)
     {
         if (PauseController.IsGamePaused) return;
-
         
         canvasGroup.blocksRaycasts = true;
         canvasGroup.alpha = 1f;
@@ -59,38 +63,70 @@ public class MoneyDragHandler : MonoBehaviour, IBeginDragHandler, IDragHandler, 
         );
 
         bool droppedInMoneyDisplay = RectTransformUtility.RectangleContainsScreenPoint(
-            moneyDisplayArea, eventData.position, GetComponentInParent<Canvas>().worldCamera
+            moneyDisplayArea, eventData.position, mainCamera
         );
 
-        if (freshMoney)
+        bool givenToCustomer = false;
+
+        // for giving change 
+        Vector2 worldPosition = mainCamera.ScreenToWorldPoint(eventData.position);
+        RaycastHit2D hit = Physics2D.Raycast(worldPosition, Vector2.zero);
+
+        if (hit.collider != null)
         {
-            if (droppedInCounterArea)
+            Debug.Log("Raycast hit: " + hit.collider.name);
+            if (hit.transform == customer.transform)
             {
-                transform.SetParent(counterArea);
-                GetComponent<RectTransform>().localScale = new Vector3(0.2f, 0.2f, 1.0f);
+                if (!CounterDisplayController.Instance.IsItTooMuch(moneyComponent.value))
+                {
+                    givenToCustomer = true;
+                }
+                else
+                {
+                    Debug.Log("Too much");
+                }
             }
-            else
-            {
-                Destroy(gameObject);
-            }
+        }
+
+        if (givenToCustomer && CounterDisplayController.Instance.customerIsWaitingForChange)
+        {
+            Debug.Log("Money given to customer: " + moneyComponent.value);
+            CounterDisplayController.Instance.AddGivenChange(moneyComponent.value);
+            Destroy(gameObject);
         }
         else
         {
-            if (droppedInCounterArea)
+            if (freshMoney)
             {
-                transform.SetParent(counterArea);
-                GetComponent<RectTransform>().localScale = new Vector3(0.2f, 0.2f, 1.0f);
-            }
-            else if (droppedInMoneyDisplay) // dropped back into the money display tray
-            {
-                Destroy(gameObject);
+                if (droppedInCounterArea)
+                {
+                    transform.SetParent(counterArea);
+                    GetComponent<RectTransform>().localScale = new Vector3(0.2f, 0.2f, 1.0f);
+                }
+                else
+                {
+                    Destroy(gameObject);
+                }
             }
             else
             {
-                transform.SetParent(originalParent); // snap back to original parent
-                GetComponent<RectTransform>().anchoredPosition = originalPosition;
-                GetComponent<RectTransform>().localScale = new Vector3(0.2f, 0.2f, 1.0f);
+                if (droppedInCounterArea)
+                {
+                    transform.SetParent(counterArea);
+                    GetComponent<RectTransform>().localScale = new Vector3(0.2f, 0.2f, 1.0f);
+                }
+                else if (droppedInMoneyDisplay) // dropped back into the money display tray
+                {
+                    Destroy(gameObject);
+                }
+                else
+                {
+                    transform.SetParent(originalParent); // snap back to original parent
+                    GetComponent<RectTransform>().anchoredPosition = originalPosition;
+                    GetComponent<RectTransform>().localScale = new Vector3(0.2f, 0.2f, 1.0f);
+                }
             }
         }
+
     }
 }

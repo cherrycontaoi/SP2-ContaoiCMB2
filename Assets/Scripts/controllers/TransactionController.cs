@@ -1,20 +1,24 @@
 using System.Collections;
 using System.Collections.Generic;
-using Unity.VectorGraphics;
 using UnityEngine;
-using UnityEngine.SceneManagement;
-using UnityEngine.SocialPlatforms.Impl;
 
 public class TransactionController : MonoBehaviour
 {
     public static TransactionController Instance { get; private set; } // Singleton
     public Customer customer;
-    private int playerScore;
     private BagController bagController;
     // private ScoreChecker scoreChecker;
     private List<GameObject> itemsInBasket = new List<GameObject>();
     private GameObject[] customerOrder;
     private CustomerState finalExpression;
+
+    public float actualTotalPrice;
+
+    // items not in order but included in the bag -> return (sobra)
+    private List<GameObject> itemsNotInOrder = new List<GameObject>();
+    // items in order not included in the bag -> deduct from price to pay (kulang)
+    private List<GameObject> itemsNotInBag = new List<GameObject>();
+    private List<GameObject> correctItems = new List<GameObject>();
     
     // TO DO IN TRANSACTION CONTROLLER
     // - remove every rule checking
@@ -46,68 +50,78 @@ public class TransactionController : MonoBehaviour
 
     public void Checkout()
     {
-
         itemsInBasket = bagController.GetActualItemsInBag();
         customerOrder = customer.order.GetItems();
 
-        // Debug.Log("Customer ordered " + customerOrder.Length + " items");
-        // Debug.Log("The basket has " + itemsInBasket.Length + " items");
+        CheckItems(itemsInBasket, customerOrder);
+        GetActualPriceToPay();
 
-        List<GameObject> itemsToCheck = new List<GameObject>(customerOrder);
-
-        CheckIfSame(itemsInBasket, customerOrder);
-
-        // compare by name, check if the orders match with the basket content
-        foreach(GameObject item in itemsInBasket)
-        {
-            GameObject matchedItem = null;
-
-            foreach(GameObject toCheck in itemsToCheck)
-            {
-                if (toCheck.name == item.name)
-                {
-                    matchedItem = toCheck;
-                    break;
-                }
-            }
-
-            if (matchedItem != null)
-            {
-                itemsToCheck.Remove(matchedItem);
-            }
-        }
-
-        InventoryController.Instance.DeductCustomerOrderFromStock(itemsInBasket);
-        CounterDisplayController.Instance.DisplayPlasticBag(customerOrder.Length);
+        InventoryController.Instance.DeductCustomerOrderFromStock(correctItems);
+        CounterDisplayController.Instance.DisplayPlasticBag();
         CompleteTransaction();
     }
 
     // instead of deducting score, just put back in the inventory, don't deduct..
     // checking dialogue should handle it
     // "ay bat may ganto, di ako bumili nito. balik ko nalang at sayang."
-    private void CheckIfSame(List<GameObject> basketItems, GameObject[] orders)
+
+    private void CheckItems(List<GameObject> bagItems,GameObject[] orderItems)
     {
-        List<string> basketCopy = new List<string>();
+        itemsNotInBag.Clear();
+        itemsNotInOrder.Clear();
+        correctItems.Clear();
 
-        foreach(GameObject basketItem in basketItems)
+        List<string> bagItemNames = new List<string>();
+
+        foreach(GameObject bagItem in bagItems)
         {
-            basketCopy.Add(basketItem.name);
+            bagItemNames.Add(bagItem.name);
         }
 
-        foreach (GameObject orderItem in orders)
+        // check
+        foreach(GameObject orderItem in orderItems)
         {
-            if (basketCopy.Contains(orderItem.name))
+            if (bagItemNames.Contains(orderItem.name))
             {
-                basketCopy.Remove(orderItem.name);
+                bagItemNames.Remove(orderItem.name);
+                correctItems.Add(orderItem);
             }
-            // else
-            // {
-            //     // customer.orderErrors["notSameCount"] = true;    
-            //     // scoreChecker.DeductScore(10);   // 10 per item not in the bag
-            // }
+            else
+            {   // kulang
+                itemsNotInBag.Add(orderItem);
+            }
+        }
+        
+        // sobra
+        if (bagItemNames.Count > 0)
+        {
+            foreach(string itemName in bagItemNames)
+            {
+                foreach(GameObject item in bagItems)
+                {
+                    if (itemName == item.name)
+                    {
+                        itemsNotInOrder.Add(item); 
+                    }
+                }
+            }
         }
 
-        // if (basketCopy.Count != 0) scoreChecker.DeductScore(5); // may item sa bag na di order
+    }
+
+    private void GetActualPriceToPay()
+    {
+        float orderTotalPrice = customer.order.totalPrice;
+        float pricesToDeduct = 0;   // price ng kulang (wala sa bag)
+        if(itemsNotInBag.Count > 0)
+        {
+            foreach(GameObject item in itemsNotInBag)
+            {
+                pricesToDeduct += item.GetComponent<Item>().sellingPrice;
+            }
+        }
+
+        actualTotalPrice = orderTotalPrice - pricesToDeduct;
     }
 
     private void CompleteTransaction()
@@ -128,7 +142,7 @@ public class TransactionController : MonoBehaviour
         yield return StartCoroutine(CounterDisplayController.Instance.WaitAndClearCoroutine());
 
         customer.StartEndingDialogue();
-        // Destroy(customer.gameObject);
+        // Destroy(customer.gameObject);i
     }
 
     public CustomerState GetFinalExpression()

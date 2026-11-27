@@ -1,10 +1,21 @@
 using System.Collections;
+using System.Collections.Generic;
+using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class CounterDisplayController : MonoBehaviour
 {
 
     public static CounterDisplayController Instance { get; private set; }
+
+    public GameObject transactionInfoPanel;
+    public TMP_Text amountGiven;
+    public TMP_Text changeGiven;
+    public TMP_Text total;
+    
+    public GameObject counterArea;
+    private RectTransform counterRectTransform;
 
     [SerializeField] private GameObject plasticBag;
     [SerializeField] private Sprite[] plasticBagSprites = new Sprite[3];
@@ -14,10 +25,10 @@ public class CounterDisplayController : MonoBehaviour
     [SerializeField] private GameObject plasticBagOrange;
     [SerializeField] private BagController bagController;
 
-    [SerializeField] private GameObject money;
-    // [SerializeField] private Sprite[] easyMoneySprites = new Sprite[3];
-    // [SerializeField] private Sprite[] mediumMoneySprites = new Sprite[3];
-    [SerializeField] private Sprite[] hardMoneySprites = new Sprite[3];
+    private int[] moneyDenominations = {500, 100, 50, 20, 10, 5, 1};
+    private int[] countPerDenomination = new int[7];    // generate these sa counter
+    [SerializeField] GameObject[] moneyPrefabs;
+    [SerializeField] GameObject[] moneyDisplays;
     
     private bool moneyOnCounter = false;
     private bool alreadyInBag;
@@ -26,12 +37,18 @@ public class CounterDisplayController : MonoBehaviour
     // private int noOfOrders;
     private SpriteRenderer bagImage;
 
+    private float customerBudget;
+    [SerializeField]private float givenChange;
+    [SerializeField]private float customerChange;
+
     public bool customerIsChecking; // customer has the bag already
+    public bool customerIsWaitingForChange;
 
     private void Start()
     {
         bagController = GetComponent<BagController>();
         bagImage = plasticBag.GetComponent<SpriteRenderer>();
+        counterRectTransform = counterArea.GetComponent<RectTransform>();
         userCanStartDragging = false;
     }
 
@@ -41,46 +58,110 @@ public class CounterDisplayController : MonoBehaviour
         else Destroy(gameObject);   // make only 1 instance
     }
 
+    void Update()
+    {
+        changeGiven.text = givenChange.ToString();
+    }
+
     public void DisplayMoney()
     {
-        int index = Random.Range(0,3);
-        // switch (PlayerData.Instance.playerPuzzleLevels)
-        // {
-        //     case Difficulty.Easy:
-        //         money.GetComponent<SpriteRenderer>().sprite = easyMoneySprites[index];
-        //         break;
+        Customer customer = FindAnyObjectByType<Customer>();
 
-        //     case Difficulty.Medium:
-        //         money.GetComponent<SpriteRenderer>().sprite = mediumMoneySprites[index];
-        //         break;
+        customerBudget = customer.budget;
+        givenChange = 0;
 
-        //     case Difficulty.Hard:
-        //         money.GetComponent<SpriteRenderer>().sprite = hardMoneySprites[index];
-        //         break;
-            
-        //     case Difficulty.Test:
-        //         money.GetComponent<SpriteRenderer>().sprite = hardMoneySprites[index];
-        //         break;
-        // }
+        GetMoneyDenominations();
 
-        money.GetComponent<SpriteRenderer>().sprite = hardMoneySprites[index];
+        transactionInfoPanel.SetActive(true);
+        amountGiven.text = customerBudget.ToString();
+        total.text = TransactionController.Instance.actualTotalPrice.ToString();
 
-        money.SetActive(true);
-        moneyOnCounter = true;
+        DisplayCustomerPayment();
+        
+        customerChange = customerBudget - TransactionController.Instance.actualTotalPrice;
+
+        StartCoroutine(WaitForChange(customer));
     }
-    
-    public void GetMoney()
+
+    private IEnumerator WaitForChange(Customer customer)
     {
-        if (!moneyOnCounter) return;
+        customer.waypointMover.isWaitingForChange = true;
+        customerIsWaitingForChange = true;
 
-        SoundFXController.Play("GetMoney");
-        moneyOnCounter = false;
-        money.SetActive(false);
+        while (givenChange != customerChange)
+        {
+            yield return null;
+        }
 
-        Debug.Log("Payment is collected!");
+        yield return new WaitForSeconds(0.5f);
+
+        customer.waypointMover.isWaitingForChange = false;
+        customerIsWaitingForChange = false;
+        transactionInfoPanel.SetActive(false);
     }
     
-    public void DisplayPlasticBag(int noOfOrders)
+    // checks if given money will be too much
+    public bool IsItTooMuch(float amount)
+    {
+        if ((givenChange + amount) > customerChange)
+        {
+            return true;
+        }
+        else
+        {
+            return false;
+        }
+    }
+
+    public void AddGivenChange(float amount)
+    {
+        givenChange += amount;
+    }
+
+    private void GetMoneyDenominations()
+    {
+        int budget = (int) customerBudget;
+        
+        for(int i=0; i<moneyDenominations.Length; i++)
+        {
+            countPerDenomination[i] = budget / moneyDenominations[i];
+            budget %= moneyDenominations[i];
+
+            // Debug.Log(budget);
+            Debug.Log($"{moneyDenominations[i]}: {countPerDenomination[i]}");
+        }
+    }
+
+
+
+    private void DisplayCustomerPayment()
+    {
+        for(int i=0; i<countPerDenomination.Length; i++)    // denom
+        {
+            for (int j=0; j<countPerDenomination[i]; j++)   // count per denom
+            {
+                GameObject newMoney = Instantiate(moneyPrefabs[i], counterArea.transform);
+                newMoney.name = moneyPrefabs[i].name;
+                newMoney.GetComponent<Money>().moneyDisplay = moneyDisplays[i];
+                newMoney.GetComponent<MoneyDragHandler>().freshMoney = true;
+
+                RectTransform newMoneyRectTransform = newMoney.GetComponent<RectTransform>();   
+
+                newMoneyRectTransform.localRotation = Quaternion.Euler(0f, 0f, Random.Range(0f, 360f));     // rotate
+                newMoneyRectTransform.localScale = new Vector3(0.2f, 0.2f, 1f);
+
+                // randomize position
+                newMoneyRectTransform.anchoredPosition = new Vector2(
+                    Random.Range(counterRectTransform.rect.xMin, counterRectTransform.rect.xMax),
+                    Random.Range(counterRectTransform.rect.yMin, counterRectTransform.rect.yMax)
+                );
+                
+            }
+        }
+    }
+    
+    
+    public void DisplayPlasticBag()
     {        
         SoundFXController.Play("Plastic");
         alreadyInBag = true;

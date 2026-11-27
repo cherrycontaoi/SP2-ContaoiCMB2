@@ -11,6 +11,7 @@ public class Order : MonoBehaviour
 
     // public OrderType orderType;
     public GameObject optionalItem;
+    public float totalPrice;
   
     public void GenerateOrder()
     {
@@ -25,6 +26,7 @@ public class Order : MonoBehaviour
         totalItemsToBuy = Random.Range(7,10);
         CreateOrder();
         
+        
         itemsToBuy = new GameObject[totalItemsToBuy];
 
         // populate gameobject[]
@@ -32,6 +34,8 @@ public class Order : MonoBehaviour
         {
             itemsToBuy[i] = listToBuy[i];
         }
+
+        GetTotalPrice();
 
         foreach(GameObject item in itemsToBuy)
         {
@@ -164,6 +168,17 @@ public class Order : MonoBehaviour
 
         return shuffledList;
     }   
+
+    public void GetTotalPrice()
+    {
+        foreach(GameObject item in itemsToBuy)
+        {
+            Item itemComponent = item.GetComponent<Item>();
+            totalPrice += itemComponent.sellingPrice;
+        }
+
+        Debug.Log("total price: " + totalPrice);
+    }
 
 
 }

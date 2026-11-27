@@ -23,7 +23,6 @@ public class InventoryController : MonoBehaviour
         if (Instance == null) Instance = this;
         else Destroy(gameObject);   // make only 1 instance
     }
-
     public void InitializeDisplays()
     {
         foreach(Display display in displays)
@@ -129,6 +128,11 @@ public class InventoryController : MonoBehaviour
         {
             Display display = GetDisplay(item.Key);
             display.IncreaseStock(item.Value);
+
+            if (display.ID == 3 || display.ID == 14)
+            {
+                display.displayType = DisplayType.Unlocked;
+            }
         }
         GameStats.Instance.hasDelivery = false;
         itemsToDeliver.Clear();

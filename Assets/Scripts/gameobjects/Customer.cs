@@ -13,12 +13,13 @@ public class Customer : MonoBehaviour, IInteractable
     [SerializeField] private string customerName;
     private SpriteRenderer customerSpriteRenderer;
     private CustomerState customerState = CustomerState.Idle;
-    [SerializeField] public Order order;
+    public Order order;
+    public float budget;
     public bool isDone;
 
     // Dialogue stuff
     // public List<Dialogue> dialogueData;
-    private WaypointMover waypointMover;
+    public WaypointMover waypointMover;
     private Coroutine typingCoroutine;
     private Coroutine talkingCoroutine;
     private DialogueController dialogueController;
@@ -71,7 +72,6 @@ public class Customer : MonoBehaviour, IInteractable
 
     public void StartCustomer()
     {
-
         ShowCustomer();
 
         if (willBuy)
@@ -79,6 +79,8 @@ public class Customer : MonoBehaviour, IInteractable
             order = Instantiate(orderPrefab, transform);
             order.GenerateOrder();      // create order;
 
+            SetCustomerBudget();
+            
             orderDialogue = DialogueBuilder.BuildOrderDialogue(order, hasSmallTalk);
             // SaveNewDialogue(orderDialogue);        // for tracking purposes maybe, jic
 
@@ -132,10 +134,17 @@ public class Customer : MonoBehaviour, IInteractable
         }
     }
 
+    // round up to nearest tenth (buo ang pera)
+    private void SetCustomerBudget()
+    {
+        float roundedUp = Mathf.Ceil(order.totalPrice / 10) * 10;
+        budget = roundedUp;
+    }
+
     private IEnumerator StartTalking()
     {
         // delay 2 secs
-        yield return new WaitForSeconds(2f);
+        yield return new WaitForSeconds(0.5f);
 
         talkingCoroutine = null;
 
@@ -215,7 +224,7 @@ public class Customer : MonoBehaviour, IInteractable
         }
     }
 
-    IEnumerator TypeLine()
+    private IEnumerator TypeLine()
     {
         isTyping = true;
         dialogueController.SetDialogueText("");
@@ -248,22 +257,12 @@ public class Customer : MonoBehaviour, IInteractable
         
     }
 
-    void DisplayChoices(DialogueChoice choice)
+    private void DisplayChoices(DialogueChoice choice)
     {
         ChangeCustomerState(CustomerState.Idle);
         
         PlayerController.Instance.choosingDialogueOption = true;
-        // Eraser.Instance.canActivate = false;    // can't use the eraser
 
-        // // disable tools when choices are active
-        // if (Eraser.Instance.isActive)
-        // {
-        //     Eraser.Instance.DeactivateEraser();
-        // }
-        // else if (Pencil.Instance.isActive)
-        // {
-        //     Pencil.Instance.DeactivatePencil();
-        // }
 
         for(int i=0; i<choice.choices.Length; i++)
         {
@@ -273,9 +272,8 @@ public class Customer : MonoBehaviour, IInteractable
         
     }
 
-    void ChooseOption(int nextIndex)
+    private void ChooseOption(int nextIndex)
     {
-        // Eraser.Instance.canActivate = true;     // once done choosing, player can use the eraser again
         PlayerController.Instance.choosingDialogueOption = false;
         dialogueIndex = nextIndex;
         dialogueController.ClearChoices();
@@ -283,7 +281,7 @@ public class Customer : MonoBehaviour, IInteractable
         DisplayCurrentLine();
     }
 
-    void DisplayCurrentLine()
+    private void DisplayCurrentLine()
     {
         if(typingCoroutine != null)
         {
@@ -313,17 +311,17 @@ public class Customer : MonoBehaviour, IInteractable
 
         if (isEndingDialogue)
         {
-            CounterDisplayController.Instance.DisplayMoney();
             isEndingDialogue = false;
             dialogueData = null;
             isDone = true;
             waypointMover.isBuying = false;
+            CounterDisplayController.Instance.DisplayMoney();
             
-            if (orderDialogue != null && endingDialogue != null)
-                {
-                    SaveNewDialogue(orderDialogue);
-                    SaveNewDialogue(endingDialogue);
-            }
+            // if (orderDialogue != null && endingDialogue != null)
+            //     {
+            //         SaveNewDialogue(orderDialogue);
+            //         SaveNewDialogue(endingDialogue);
+            // }
 
             return;
         }
@@ -351,6 +349,7 @@ public class Customer : MonoBehaviour, IInteractable
                 ChangeCustomerState(CustomerState.Idle);
                 isDone = true;
                 waypointMover.isBuying = false;
+                waypointMover.isWaitingForChange = false;
             }
         }
     }
@@ -369,72 +368,6 @@ public class Customer : MonoBehaviour, IInteractable
         }
         // StartTalking();
     }
-
-
-    private void SaveNewDialogue(Dialogue dialogue)
-    {
-    
-        // for unity_editor onlyyyy
-        // string filename;
-        // string path = "Assets/Resources/Dialogues/" + customerName + "/";
-
-        // if (dialogue.dialogueType == DialogueType.Buying)
-        // {
-        //     filename = "Order";
-        // }
-        // else    // end dialogue
-        // {
-        //     filename = "EndDialogue";
-        // }
-
-        // string filePath = path + filename + ".asset";
-
-        // int orderCount = 1;
-        
-        // // if there is already an existing file named Order.asset
-        // // name the others like this: Order (n).asset
-        // while (AssetDatabase.LoadAssetAtPath<Dialogue>(filePath) != null)
-        // {
-        //     filePath = path + filename + " (" + orderCount + ").asset";
-        //     orderCount++;
-        // }
-
-        // AssetDatabase.CreateAsset(dialogue, filePath);
-        // AssetDatabase.SaveAssets();
-    
-
-        string filename;
-
-        if (dialogue.dialogueType == DialogueType.Buying)
-        {
-            filename = "Order";
-        }
-        else
-        {
-            filename = "EndDialogue";
-        }
-
-        string directoryPath = Path.Combine(Application.persistentDataPath, "Dialogues", customerName);
-        Directory.CreateDirectory(directoryPath);
-
-        string filePath = Path.Combine(directoryPath, filename + ".json");
-
-        int count = 1;
-
-        // if there is already an existing file named Order.asset
-        // name the others like this: Order (n).asset
-        while (File.Exists(filePath))
-        {
-            filePath = Path.Combine(directoryPath, filename + " (" + count + ").json");
-            count++;
-        }
-
-        string json = JsonUtility.ToJson(dialogue, true);
-        File.WriteAllText(filePath, json);
-
-    }
-
-
 
     public void ChangeCustomerState(CustomerState newCustomerState)
     {

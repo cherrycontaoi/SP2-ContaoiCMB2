@@ -8,7 +8,7 @@ public class WaypointMover : MonoBehaviour
     public float moveSpeed = 6f;
     // public float waitTime = 2f;
     public bool loopWaypoints = false;
-    public bool isBuying;
+    public bool isBuying, isWaitingForChange;
     public bool hasExited, hasStoppedAtStore;
 
     public Customer customer;
@@ -47,7 +47,7 @@ public class WaypointMover : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if(PauseController.IsGamePaused || isBuying)
+        if(PauseController.IsGamePaused || isBuying || isWaitingForChange)
         {
             StopFootsteps();
             return;
@@ -84,7 +84,7 @@ public class WaypointMover : MonoBehaviour
         // sin to make wave pattern for moving the sprite (like walking)
         transform.position += new Vector3(0f, Mathf.Sin(Time.time * 8f) * 0.001f, 0f);
 
-        if (Vector2.Distance(transform.position, target.position) < 0.001f)
+        if (Vector2.Distance(transform.position, target.position) < 0.05f)
         {
             StopFootsteps();
             // wait at waypoint
@@ -110,15 +110,12 @@ public class WaypointMover : MonoBehaviour
         isBuying = true;
 
         hasStoppedAtStore = true;
-
-        // modify to cater to creditor (Lucy) and supplier (Roger), not just customer
-
         
         customer.StartCustomer();
         // yield return new WaitForSeconds(waitTime);
 
         // // turn into
-        while (isBuying)
+        while (isBuying || isWaitingForChange)
         {
             yield return null;
         }

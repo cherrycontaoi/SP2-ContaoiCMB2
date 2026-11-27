@@ -164,7 +164,7 @@ public class Level : MonoBehaviour
             Destroy(customer.gameObject);
             
             // wait for 5 seconds before next customer appears
-            yield return new WaitForSeconds(2f);
+            yield return new WaitForSeconds(0f);
 
         }
 
