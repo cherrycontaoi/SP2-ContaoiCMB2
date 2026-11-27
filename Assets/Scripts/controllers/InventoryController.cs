@@ -81,21 +81,13 @@ public class InventoryController : MonoBehaviour
 
     public void UnlockDisplay(int displayID)
     {
-        foreach(Display display in displays)
+        if (displayID == 3)
         {
-            if (display.ID == displayID)
-            {
-                display.displayType = DisplayType.Unlocked;
-                if (display.ID == 3)
-                {
-                    beerIsUnlocked = true;
-                }
-                else
-                {
-                    ginIsUnlocked = true;
-                }
-                // display.stock = 3;  // initialize to 3
-            }
+            beerIsUnlocked = true;
+        }
+        else
+        {
+            ginIsUnlocked = true;
         }
     }
 
@@ -132,6 +124,7 @@ public class InventoryController : MonoBehaviour
             if (display.ID == 3 || display.ID == 14)
             {
                 display.displayType = DisplayType.Unlocked;
+                UnlockDisplay(display.ID);
             }
         }
         GameStats.Instance.hasDelivery = false;
