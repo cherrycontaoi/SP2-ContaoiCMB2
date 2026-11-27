@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 
 public class GameStats : MonoBehaviour
@@ -9,6 +10,12 @@ public class GameStats : MonoBehaviour
     public bool remainingLoanToPay;
     public float playerMoney = 500; // initial value
 
+    public TMP_Text moneyText;
+
+    private void Update()
+    {
+        moneyText.text = playerMoney.ToString();
+    }
 
     private void Awake()
     {
@@ -35,4 +42,5 @@ public class GameStats : MonoBehaviour
     {
         playerMoney -= amountToDeduct;
     }
+
 }

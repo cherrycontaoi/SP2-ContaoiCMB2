@@ -95,6 +95,7 @@ public class CounterDisplayController : MonoBehaviour
 
         yield return new WaitForSeconds(0.5f);
 
+        TransactionController.Instance.AddProfit();
         customer.waypointMover.isWaitingForChange = false;
         customerIsWaitingForChange = false;
         transactionInfoPanel.SetActive(false);

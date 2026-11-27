@@ -137,6 +137,19 @@ public class TransactionController : MonoBehaviour
         
     }
 
+    public void AddProfit()
+    {
+        float totalProfit = 0;
+
+        foreach(GameObject item in correctItems)
+        {
+            Item itemComponent = item.GetComponent<Item>();
+            totalProfit += itemComponent.profit;
+        }
+
+        GameStats.Instance.Deposit(totalProfit);
+    }
+
     private IEnumerator ByeCustomer()
     {
         yield return StartCoroutine(CounterDisplayController.Instance.WaitAndClearCoroutine());
