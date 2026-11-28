@@ -12,6 +12,7 @@ public class LevelController : MonoBehaviour
     public GameObject resetBilinButton;
     public GameObject resetBilihinButton;
     public GameObject createNewGamePanel;
+    public GameObject guidesUI;
     public int currentLevelIndex;
 
     void Awake()
@@ -47,6 +48,15 @@ public class LevelController : MonoBehaviour
 
     private void StartCurrentLevel()
     {
+        if (currentLevelIndex == 0)
+        {
+            GameStats.Instance.TurnOnGuides();
+        }
+        else
+        {
+            GameStats.Instance.TurnOffGuides();
+        }
+        Calculator.Instance.ResetCalculator();
         OtherScreensController.Instance.HideScreen();
         currentLevel = levels[currentLevelIndex];
 
@@ -58,6 +68,16 @@ public class LevelController : MonoBehaviour
     public void StartNextLevel()
     {
         currentLevelIndex++;
+
+        if (currentLevelIndex == 0)
+        {
+            GameStats.Instance.TurnOnGuides();
+        }
+        else
+        {
+            GameStats.Instance.TurnOffGuides();
+        }
+        Calculator.Instance.ResetCalculator();
 
         if (currentLevelIndex < levels.Length)
         {

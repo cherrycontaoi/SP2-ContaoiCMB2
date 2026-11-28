@@ -7,6 +7,7 @@ public class BagController : MonoBehaviour
 
     [SerializeField] private GameObject bagPanel;
     [SerializeField] private GameObject givePanel;
+    [SerializeField] private GameObject bagGuide;
     [SerializeField] private GameObject slotPrefab;
     [SerializeField] private int slotCount;
     [SerializeField] public GameObject[] bagSlots = new GameObject[9];
@@ -20,6 +21,7 @@ public class BagController : MonoBehaviour
     void Start()
     {
         bagPanel.SetActive(false);       // don't show yet pag di pa nakapili ng bag 
+        bagGuide.SetActive(true);
 
         // initialize bagQueue slots
         for(int i=0; i<slotCount; i++)
@@ -40,10 +42,12 @@ public class BagController : MonoBehaviour
         if (numOfItemsInBag >= 1)
         {
             givePanel.SetActive(true);
+            bagGuide.SetActive(false);
         }
         else
         {
             givePanel.SetActive(false);
+            bagGuide.SetActive(true);
         }
     }
 
@@ -141,6 +145,7 @@ public class BagController : MonoBehaviour
     public void ResetBag()
     {
         bagPanel.SetActive(false);
+        bagGuide.SetActive(true);
         Slot[] slots = bagPanel.GetComponentsInChildren<Slot>();
         
         for(int i=0; i<slotCount; i++)

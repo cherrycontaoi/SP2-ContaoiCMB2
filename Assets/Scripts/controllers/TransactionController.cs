@@ -19,6 +19,8 @@ public class TransactionController : MonoBehaviour
     // items in order not included in the bag -> deduct from price to pay (kulang)
     private List<GameObject> itemsNotInBag = new List<GameObject>();
     private List<GameObject> correctItems = new List<GameObject>();
+
+    public bool maySobra, mayKulang;
     
     // TO DO IN TRANSACTION CONTROLLER
     // - remove every rule checking
@@ -50,6 +52,7 @@ public class TransactionController : MonoBehaviour
 
     public void Checkout()
     {
+        mayKulang = maySobra = false;
         itemsInBasket = bagController.GetActualItemsInBag();
         customerOrder = customer.order.GetItems();
 
@@ -107,6 +110,16 @@ public class TransactionController : MonoBehaviour
             }
         }
 
+        if (itemsNotInBag.Count > 0) 
+        {
+            mayKulang = true;
+        }
+        
+        if (itemsNotInOrder.Count > 0)
+        {
+            maySobra = true;
+        }
+
     }
 
     private void GetActualPriceToPay()
@@ -148,6 +161,7 @@ public class TransactionController : MonoBehaviour
         }
 
         GameStats.Instance.Deposit(totalProfit);
+        SoundFXController.Play("GetMoney");
     }
 
     private IEnumerator ByeCustomer()

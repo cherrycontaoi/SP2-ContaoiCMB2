@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class Calculator : MonoBehaviour
 {
+    public static Calculator Instance { get; private set; }
     public TMP_Text screenText;
 
     private int operand1;
@@ -12,6 +13,12 @@ public class Calculator : MonoBehaviour
     private bool isNewOperand = true;
     private bool operationIsActive = false;
     private bool error = false;
+
+    private void Awake()
+    {
+        if (Instance == null) Instance = this;
+        else Destroy(gameObject);   // make only 1 instance
+    }
 
     public void OnNumberButtonClick(string number)
     {
@@ -111,5 +118,16 @@ public class Calculator : MonoBehaviour
                     break;
                 }
         }
+    }
+
+    public void ResetCalculator()
+    {
+        screenText.text = "";
+
+        operand1 = 0;
+        operationToPerform = "";
+        
+        isNewOperand = true;
+        operationIsActive = false;
     }
 }

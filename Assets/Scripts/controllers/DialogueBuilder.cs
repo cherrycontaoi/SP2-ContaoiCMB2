@@ -19,29 +19,29 @@ public class DialogueBuilder : MonoBehaviour
         "Ano nga ba 'yun... Ah, pabili ako."
     };
 
-    public static string[] errorFeedbackLines = new string[]
-    {
-        "Nasaan yung kasama ng...",
-        "Ah! Nandito pala.",
+    // public static string[] errorFeedbackLines = new string[]
+    // {
+    //     "Nasaan yung kasama ng...",
+    //     "Ah! Nandito pala.",
 
-        "Baka mabasag yung itlog.",
+    //     "Baka mabasag yung itlog.",
 
-        "Akala ko nasa ilalim yung de lata.",
+    //     "Akala ko nasa ilalim yung de lata.",
 
-        "Hala, baka madaganan ng bote yung itlog.",
+    //     "Hala, baka madaganan ng bote yung itlog.",
 
-        "Nasa bungad yung itlog? Sana hindi mabasag...",
+    //     "Nasa bungad yung itlog? Sana hindi mabasag...",
 
-        "Sana hindi mabasag yung bote.",
+    //     "Sana hindi mabasag yung bote.",
         
-        "Baka mabutas yung sabong pang-laba ah.",
+    //     "Baka mabutas yung sabong pang-laba ah.",
 
-        "Ay, dalawang seasoning pala ang nasabi ko.",
+    //     "Ay, dalawang seasoning pala ang nasabi ko.",
         
-        "Kumpleto naman yung laman ng plastic bag, diba?",
+    //     "Kumpleto naman yung laman ng plastic bag, diba?",
 
-        "Ay, akin 'to?"
-    };
+    //     "Ay, akin 'to?"
+    // };
 
     public static string[] perfectScoreResponses = new string[]
     {
@@ -159,64 +159,72 @@ public class DialogueBuilder : MonoBehaviour
         //     Debug.Log(error.Key + " = " + error.Value);
         // }
 
-        // Fill lines
-        foreach(string errorKey in errors.Keys)
-        {
+        // // Fill lines
+        // foreach(string errorKey in errors.Keys)
+        // {
 
-            if (!errors[errorKey]) continue;    // if value is false
+        //     if (!errors[errorKey]) continue;    // if value is false
 
-            switch (errorKey)
-            {
-                case "noMatchingItem":
-                    endDialogue.lines.Add(errorFeedbackLines[0]);
-                    endDialogue.lines.Add(errorFeedbackLines[1]);
-                    break;
+        //     switch (errorKey)
+        //     {
+        //         case "noMatchingItem":
+        //             endDialogue.lines.Add(errorFeedbackLines[0]);
+        //             endDialogue.lines.Add(errorFeedbackLines[1]);
+        //             break;
 
-                case "itlogNotLast":
-                    endDialogue.lines.Add(errorFeedbackLines[2]);
-                    break;
+        //         case "itlogNotLast":
+        //             endDialogue.lines.Add(errorFeedbackLines[2]);
+        //             break;
                 
-                case "cannedNotFirst":
-                    endDialogue.lines.Add(errorFeedbackLines[3]);
-                    break;
+        //         case "cannedNotFirst":
+        //             endDialogue.lines.Add(errorFeedbackLines[3]);
+        //             break;
 
-                case "itlogAndBottle":
-                    endDialogue.lines.Add(errorFeedbackLines[4]);
-                    break;
+        //         case "itlogAndBottle":
+        //             endDialogue.lines.Add(errorFeedbackLines[4]);
+        //             break;
 
-                case "itlogAtCorner":
-                    endDialogue.lines.Add(errorFeedbackLines[5]);
-                    break;
+        //         case "itlogAtCorner":
+        //             endDialogue.lines.Add(errorFeedbackLines[5]);
+        //             break;
                 
-                case "bottleAndBottle":
-                    endDialogue.lines.Add(errorFeedbackLines[6]);
-                    break;
+        //         case "bottleAndBottle":
+        //             endDialogue.lines.Add(errorFeedbackLines[6]);
+        //             break;
                 
-                case "detergentAndProduce":
-                    endDialogue.lines.Add(errorFeedbackLines[7]);
-                    break;
+        //         case "detergentAndProduce":
+        //             endDialogue.lines.Add(errorFeedbackLines[7]);
+        //             break;
 
-                case "ajinomotoAndMagicSarap":
-                    endDialogue.lines.Add(errorFeedbackLines[8]);
-                    break;
+        //         case "ajinomotoAndMagicSarap":
+        //             endDialogue.lines.Add(errorFeedbackLines[8]);
+        //             break;
 
-                case "notSameCount":
-                    endDialogue.lines.Add(errorFeedbackLines[9]);
-                    break;
+        //         case "notSameCount":
+        //             endDialogue.lines.Add(errorFeedbackLines[9]);
+        //             break;
 
-                case "wrongPlasticBag":
-                    endDialogue.lines.Add(errorFeedbackLines[10]);
-                    break;
-            }
+        //         case "wrongPlasticBag":
+        //             endDialogue.lines.Add(errorFeedbackLines[10]);
+        //             break;
+        //     }
 
-            endDialogue.lines.Add("...");       // transition
+        //     endDialogue.lines.Add("...");       // transition
                 
-        }
+        // }
 
         // thank u line
         int index = Random.Range(0, 3);     // 3 options perfect/not perfect
-        if (errors.ContainsValue(true)) // has at least 1 mistake
+        if (TransactionController.Instance.mayKulang || TransactionController.Instance.maySobra)
         {
+            if (TransactionController.Instance.mayKulang)
+            {
+                endDialogue.lines.Add("Ay, nasan yung ano...?");
+            }
+            if (TransactionController.Instance.maySobra)
+            {
+                endDialogue.lines.Add("Uy, napasobra. Ibalik ko nalang at hindi ko naman kailangan 'to.");
+            }
             endDialogue.lines.Add(notPerfectScoreResponses[index]);
         }
         else

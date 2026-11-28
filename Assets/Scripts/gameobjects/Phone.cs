@@ -1,14 +1,16 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 
-public class Phone : MonoBehaviour
+public class Phone : MonoBehaviour, IPointerClickHandler
 {
     public static Phone Instance { get; private set; } // Singleton
     public GameObject shadow;
     public GameObject phoneUI;
     public GameObject homepage;
     public GameObject messagingApp;
+    public GameObject phoneGuide;
 
     public GameObject lucyConversation;     // creditor
     public GameObject lucyConvoToShow;
@@ -49,6 +51,11 @@ public class Phone : MonoBehaviour
         else Destroy(gameObject);   // make only 1 instance
     }
 
+    public void OnPointerClick(PointerEventData eventData)
+    {
+        OpenPhone();
+    }
+
     public void OpenPhone()
     {
         phoneIsActive = true;
@@ -59,6 +66,15 @@ public class Phone : MonoBehaviour
         messagingApp.SetActive(false);
         lucyConversation.SetActive(false);
         rogerConversation.SetActive(false);
+
+        if (GameStats.Instance.guidesAreOn)
+        {
+            phoneGuide.SetActive(true);    
+        }
+        else
+        {
+            phoneGuide.SetActive(false);    
+        }
     }
 
     public void OpenMessagingApp()
@@ -105,6 +121,7 @@ public class Phone : MonoBehaviour
         messagingApp.SetActive(false);
         lucyConversation.SetActive(false);
         rogerConversation.SetActive(false);
+        phoneGuide.SetActive(false);
     }
 
     public void ChangeLucyLastText()
@@ -137,5 +154,4 @@ public class Phone : MonoBehaviour
     {
         rogerConvoToShow = noDeliveryConversation;
     }
-
 }

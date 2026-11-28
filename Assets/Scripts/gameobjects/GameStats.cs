@@ -5,6 +5,8 @@ public class GameStats : MonoBehaviour
 {
     public static GameStats Instance { get; private set; }
 
+    public GameObject guidesUI;
+    public bool guidesAreOn;
     public bool hasDelivery;
     public bool hasLoan;
     public bool remainingLoanToPay;
@@ -41,6 +43,18 @@ public class GameStats : MonoBehaviour
     public void Withdraw(float amountToDeduct)
     {
         playerMoney -= amountToDeduct;
+    }
+
+    public void TurnOnGuides()
+    {
+        guidesAreOn = true;
+        guidesUI.SetActive(true);
+    }
+
+    public void TurnOffGuides()
+    {
+        guidesAreOn = false;
+        guidesUI.SetActive(false);
     }
 
 }

@@ -16,6 +16,7 @@ public class OrderForm : MonoBehaviour
     public Transform itemsContainer;
     public TMP_Text totalAmount;
 
+    public GameObject formGuide;
     public GameObject notEnoughMoneyPanel;
     public GameObject confirmationPanel;
 
@@ -34,6 +35,15 @@ public class OrderForm : MonoBehaviour
     private void Update()
     {
         if (!isActive) return;
+
+        if (GameStats.Instance.guidesAreOn)
+        {
+            formGuide.SetActive(true);    
+        }
+        else
+        {
+            formGuide.SetActive(false);    
+        }
 
         GetTotalAmountToPay();
         totalAmount.text = totalAmountToPay.ToString();
@@ -55,6 +65,7 @@ public class OrderForm : MonoBehaviour
     public void OnCancelClick()
     {
         orderForm.SetActive(false);
+        formGuide.SetActive(false);
         isActive = false;
     }
 
@@ -110,6 +121,7 @@ public class OrderForm : MonoBehaviour
     public void CloseOrderForm()
     {
         orderForm.SetActive(false);
+        formGuide.SetActive(false);
         isActive = false;
     }
 

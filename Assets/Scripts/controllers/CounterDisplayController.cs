@@ -14,6 +14,8 @@ public class CounterDisplayController : MonoBehaviour
     public TMP_Text changeGiven;
     public TMP_Text total;
     
+    public GameObject getMoneyGuide;
+    public GameObject changeGuide;
     public GameObject counterArea;
     private RectTransform counterRectTransform;
 
@@ -65,6 +67,15 @@ public class CounterDisplayController : MonoBehaviour
 
     public void DisplayMoney()
     {
+        if (GameStats.Instance.guidesAreOn)
+        {
+            getMoneyGuide.SetActive(true);    
+        }
+        else
+        {
+            getMoneyGuide.SetActive(false);    
+        }
+
         Customer customer = FindAnyObjectByType<Customer>();
 
         customerBudget = customer.budget;
@@ -85,8 +96,18 @@ public class CounterDisplayController : MonoBehaviour
 
     private IEnumerator WaitForChange(Customer customer)
     {
+        
         customer.waypointMover.isWaitingForChange = true;
         customerIsWaitingForChange = true;
+        
+        if (GameStats.Instance.guidesAreOn)
+        {
+            changeGuide.SetActive(true);    
+        }
+        else
+        {
+            changeGuide.SetActive(false);    
+        }
 
         while (givenChange != customerChange)
         {
@@ -99,6 +120,8 @@ public class CounterDisplayController : MonoBehaviour
         customer.waypointMover.isWaitingForChange = false;
         customerIsWaitingForChange = false;
         transactionInfoPanel.SetActive(false);
+        changeGuide.SetActive(false);
+        getMoneyGuide.SetActive(false);
     }
     
     // checks if given money will be too much
