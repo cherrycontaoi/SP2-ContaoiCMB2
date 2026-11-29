@@ -172,3 +172,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   stock: 0
+  ID: 0
+  itemPrefab: {fileID: 0}
+  displayType: 0
+  putBackIndicatorPrefab: {fileID: 5523871527898071975, guid: f607b3c05e82a47d9a018f20fbe0a8f3, type: 3}
+  infoPanel: {fileID: 0}
+  itemName: {fileID: 0}
+  itemPrice: {fileID: 0}
+  displayStock: {fileID: 0}
+  indicatorCanvas: {fileID: 0}

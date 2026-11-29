@@ -8,9 +8,6 @@ public class LevelController : MonoBehaviour
     public Level[] levels;
     public int[] levelsCompleted;      // Level.levelNo
     public Level currentLevel;
-    public GameObject notetakingSpace;
-    public GameObject resetBilinButton;
-    public GameObject resetBilihinButton;
     public GameObject createNewGamePanel;
     public GameObject guidesUI;
     public int currentLevelIndex;
@@ -94,25 +91,4 @@ public class LevelController : MonoBehaviour
         }
     }
 
-    // private void AllowAnnotation(LevelType levelType)
-    // {
-    //     if (levelType == LevelType.PreTest)
-    //     {
-    //         PlayerData.Instance.playerPuzzleLevels = Difficulty.Test;
-    //         // PlayerData.Instance.UpdatePlayerInfo();
-    //         // Pencil.Instance.gameObject.SetActive(false);
-    //         // Eraser.Instance.gameObject.SetActive(false);
-    //         notetakingSpace.SetActive(false);
-    //         resetBilihinButton.SetActive(false);
-    //         resetBilinButton.SetActive(false);
-    //     }
-    //     else
-    //     {
-    //         Pencil.Instance.gameObject.SetActive(true);
-    //         Eraser.Instance.gameObject.SetActive(true);
-    //         notetakingSpace.SetActive(true);
-    //         resetBilihinButton.SetActive(true);
-    //         resetBilinButton.SetActive(true);
-    //     }
-    // }
 }

@@ -3,6 +3,8 @@ using UnityEngine;
 
 public class BagController : MonoBehaviour
 {
+
+    public static BagController Instance { get; private set; } // Singleton    
     public int numOfItemsInBag;
 
     [SerializeField] private GameObject bagPanel;
@@ -35,6 +37,12 @@ public class BagController : MonoBehaviour
                 slot.currentItem = item;
             }
         }
+    }
+
+    void Awake()
+    {
+        if (Instance == null) Instance = this;
+        else Destroy(gameObject);   // make only 1 instance
     }
 
     void Update()
@@ -141,11 +149,15 @@ public class BagController : MonoBehaviour
             }
         }
     }
-    
-    public void ResetBag()
+
+    public void HideBag()
     {
         bagPanel.SetActive(false);
         bagGuide.SetActive(true);
+    }
+    
+    public void ResetBag()
+    {
         Slot[] slots = bagPanel.GetComponentsInChildren<Slot>();
         
         for(int i=0; i<slotCount; i++)

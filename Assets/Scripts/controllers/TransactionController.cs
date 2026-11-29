@@ -15,7 +15,7 @@ public class TransactionController : MonoBehaviour
     public float actualTotalPrice;
 
     // items not in order but included in the bag -> return (sobra)
-    private List<GameObject> itemsNotInOrder = new List<GameObject>();
+    [SerializeField]private List<GameObject> itemsNotInOrder = new List<GameObject>();
     // items in order not included in the bag -> deduct from price to pay (kulang)
     private List<GameObject> itemsNotInBag = new List<GameObject>();
     private List<GameObject> correctItems = new List<GameObject>();
@@ -142,8 +142,6 @@ public class TransactionController : MonoBehaviour
         // just make customer happy when walking away
         finalExpression = CustomerState.HappyExpression;
 
-
-        bagController.ResetBag();
         // scoreChecker.ResetScore();
 
         StartCoroutine(ByeCustomer());
@@ -169,7 +167,18 @@ public class TransactionController : MonoBehaviour
         yield return StartCoroutine(CounterDisplayController.Instance.WaitAndClearCoroutine());
 
         customer.StartEndingDialogue();
+        // GiveBackItems();
+        // bagController.ResetBag();
         // Destroy(customer.gameObject);i
+    }
+
+    public void GiveBackItems()
+    {
+        foreach(GameObject item in itemsNotInOrder)
+        {
+            Item itemComponent = item.GetComponent<Item>();
+            itemComponent.PutBack();
+        }
     }
 
     public CustomerState GetFinalExpression()

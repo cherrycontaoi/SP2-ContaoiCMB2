@@ -156,8 +156,6 @@ public class CounterDisplayController : MonoBehaviour
         }
     }
 
-
-
     private void DisplayCustomerPayment()
     {
         for(int i=0; i<countPerDenomination.Length; i++)    // denom
@@ -190,10 +188,10 @@ public class CounterDisplayController : MonoBehaviour
         SoundFXController.Play("Plastic");
         alreadyInBag = true;
         customerIsChecking = true;
+        RemovePBFromPlayerSpace();
 
         plasticBag.SetActive(true);
         givePanel.SetActive(false);
-        RemovePBFromPlayerSpace();
 
         Debug.Log("Bag already on the counter!");
         DialogueController.Instance.ShowDialogueUI(false);      // clear unnecessary lines
@@ -269,6 +267,7 @@ public class CounterDisplayController : MonoBehaviour
 
     public void RemovePBFromPlayerSpace()
     {
+        bagController.HideBag();
         plasticBagGreen.SetActive(false);
         plasticBagYellow.SetActive(false);
         plasticBagOrange.SetActive(false);

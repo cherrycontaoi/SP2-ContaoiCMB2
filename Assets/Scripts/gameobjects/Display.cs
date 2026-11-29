@@ -1,3 +1,4 @@
+using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -10,16 +11,31 @@ public class Display : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
     public GameObject itemPrefab;
     public DisplayType displayType;
 
+    [SerializeField] GameObject putBackIndicatorPrefab;
     [SerializeField] GameObject infoPanel;
     [SerializeField] TMP_Text itemName;
     [SerializeField] TMP_Text itemPrice;
     [SerializeField] TMP_Text displayStock;
+
+    private GameObject putbackIndicator;
+    private GameObject indicator;
+    [SerializeField] private GameObject indicatorCanvas;
 
     private void Start()
     {
         spriteRenderer = GetComponent<SpriteRenderer>();
         itemPrefab = gameObject.GetComponent<DisplayDragHandler>().itemPrefab;
         ID = itemPrefab.GetComponent<Item>().itemID;
+
+        // instantiate indicator for when customer returns an item
+        GameObject putbackIndicator = Instantiate(putBackIndicatorPrefab, indicatorCanvas.transform);
+        RectTransform indicatorRect =  putbackIndicator.GetComponentInChildren<RectTransform>();
+        
+        indicatorRect.position = gameObject.transform.position + new Vector3(0.5f, 0.5f, 0f);
+
+        indicator = putbackIndicator.transform.GetChild(0).gameObject;  // the actual sprite/element
+        indicator.SetActive(false);
+    
     }
 
     private void Update()
@@ -77,6 +93,19 @@ public class Display : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
     {
         if (displayType == DisplayType.Locked || eventData.button == PointerEventData.InputButton.Left) return;
         infoPanel.SetActive(false);
+    }
+
+    public void PutBack()
+    {
+        StartCoroutine(ShowIndicator());
+    }
+
+    private IEnumerator ShowIndicator()
+    {
+        Debug.Log("indicator is active!");
+        indicator.SetActive(true);
+        yield return new WaitForSeconds(1.5f);
+        indicator.SetActive(false);
     }
 }
 

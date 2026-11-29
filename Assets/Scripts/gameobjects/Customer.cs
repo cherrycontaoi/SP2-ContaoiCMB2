@@ -311,10 +311,13 @@ public class Customer : MonoBehaviour, IInteractable
 
         if (isEndingDialogue)
         {
+            TransactionController.Instance.GiveBackItems();
+            BagController.Instance.ResetBag();
             isEndingDialogue = false;
             dialogueData = null;
             isDone = true;
             waypointMover.isBuying = false;
+            // TransactionController.Instance.GiveBackItems();
             CounterDisplayController.Instance.DisplayMoney();
             
             // if (orderDialogue != null && endingDialogue != null)

@@ -147,6 +147,10 @@ PrefabInstance:
       propertyPath: displayStock
       value: 
       objectReference: {fileID: 1136381682}
+    - target: {fileID: 3289097793564017840, guid: ec9c9cb53ecba4d289a99996450b2531, type: 3}
+      propertyPath: indicatorCanvas
+      value: 
+      objectReference: {fileID: 1584537538}
     - target: {fileID: 5091717821323251467, guid: ec9c9cb53ecba4d289a99996450b2531, type: 3}
       propertyPath: m_Size.x
       value: 0.38337612
@@ -467,6 +471,10 @@ PrefabInstance:
       propertyPath: displayStock
       value: 
       objectReference: {fileID: 1136381682}
+    - target: {fileID: 4346928158950267489, guid: 1c33dfd7ea5cd4403b75d9517c9ee84a, type: 3}
+      propertyPath: indicatorCanvas
+      value: 
+      objectReference: {fileID: 1584537538}
     - target: {fileID: 6295811573022167514, guid: 1c33dfd7ea5cd4403b75d9517c9ee84a, type: 3}
       propertyPath: m_Size.x
       value: 0.41476572
@@ -721,6 +729,10 @@ PrefabInstance:
       propertyPath: displayStock
       value: 
       objectReference: {fileID: 1136381682}
+    - target: {fileID: 7863621613652407919, guid: e266635f9b8ee4302b5e011954267f5a, type: 3}
+      propertyPath: indicatorCanvas
+      value: 
+      objectReference: {fileID: 1584537538}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3998,6 +4010,10 @@ PrefabInstance:
       propertyPath: displayStock
       value: 
       objectReference: {fileID: 1136381682}
+    - target: {fileID: 3584984493105031031, guid: 45b60e550104e413bbcaba0997166ec5, type: 3}
+      propertyPath: indicatorCanvas
+      value: 
+      objectReference: {fileID: 1584537538}
     - target: {fileID: 5889281107610628463, guid: 45b60e550104e413bbcaba0997166ec5, type: 3}
       propertyPath: m_SortingOrder
       value: 4
@@ -4747,6 +4763,10 @@ PrefabInstance:
       propertyPath: displayStock
       value: 
       objectReference: {fileID: 1136381682}
+    - target: {fileID: 4036922041480816061, guid: 2d3a45d42cc914325bdd173e1fbb5bb0, type: 3}
+      propertyPath: indicatorCanvas
+      value: 
+      objectReference: {fileID: 1584537538}
     - target: {fileID: 5983687760592023046, guid: 2d3a45d42cc914325bdd173e1fbb5bb0, type: 3}
       propertyPath: m_Size.y
       value: 0.91006494
@@ -6881,6 +6901,10 @@ PrefabInstance:
       propertyPath: displayStock
       value: 
       objectReference: {fileID: 1136381682}
+    - target: {fileID: 8256117915439538282, guid: 2d9c6312559514d329d219c6cb263486, type: 3}
+      propertyPath: indicatorCanvas
+      value: 
+      objectReference: {fileID: 1584537538}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -7216,6 +7240,10 @@ PrefabInstance:
       propertyPath: displayStock
       value: 
       objectReference: {fileID: 1136381682}
+    - target: {fileID: 5889025643037955322, guid: af2860f3ef2994ba1824b5a75421f788, type: 3}
+      propertyPath: indicatorCanvas
+      value: 
+      objectReference: {fileID: 1584537538}
     - target: {fileID: 8369322936772422514, guid: af2860f3ef2994ba1824b5a75421f788, type: 3}
       propertyPath: m_Name
       value: Tang_Display Variant
@@ -8636,6 +8664,10 @@ PrefabInstance:
       propertyPath: displayStock
       value: 
       objectReference: {fileID: 1136381682}
+    - target: {fileID: 3815382676525194218, guid: 72127c917a601461f91e1086d96d25ce, type: 3}
+      propertyPath: indicatorCanvas
+      value: 
+      objectReference: {fileID: 1584537538}
     - target: {fileID: 6091250186849701362, guid: 72127c917a601461f91e1086d96d25ce, type: 3}
       propertyPath: m_SortingOrder
       value: 3
@@ -9282,6 +9314,10 @@ PrefabInstance:
       propertyPath: displayStock
       value: 
       objectReference: {fileID: 1136381682}
+    - target: {fileID: 2432512005030445545, guid: c5957c4851b1d478e8971c9cd31cf2a9, type: 3}
+      propertyPath: indicatorCanvas
+      value: 
+      objectReference: {fileID: 1584537538}
     - target: {fileID: 4735681613247371249, guid: c5957c4851b1d478e8971c9cd31cf2a9, type: 3}
       propertyPath: m_SortingOrder
       value: 3
@@ -9692,6 +9728,10 @@ PrefabInstance:
       propertyPath: displayStock
       value: 
       objectReference: {fileID: 1136381682}
+    - target: {fileID: 6497160817651885552, guid: eb9e92b127bd24190a3e3c78d6311e92, type: 3}
+      propertyPath: indicatorCanvas
+      value: 
+      objectReference: {fileID: 1584537538}
     - target: {fileID: 9202338481388575352, guid: eb9e92b127bd24190a3e3c78d6311e92, type: 3}
       propertyPath: m_Name
       value: KopikoBrown_Display Variant
@@ -9838,6 +9878,10 @@ PrefabInstance:
       propertyPath: displayStock
       value: 
       objectReference: {fileID: 1136381682}
+    - target: {fileID: 5631531262863495262, guid: e90304a01beee4a789c0c1ece957359c, type: 3}
+      propertyPath: indicatorCanvas
+      value: 
+      objectReference: {fileID: 1584537538}
     - target: {fileID: 7762231687921315798, guid: e90304a01beee4a789c0c1ece957359c, type: 3}
       propertyPath: m_Name
       value: Sibuyas_Display Variant
@@ -10166,6 +10210,10 @@ PrefabInstance:
       propertyPath: displayStock
       value: 
       objectReference: {fileID: 1136381682}
+    - target: {fileID: 4590374944212865274, guid: 0a9cfe8cdc3f3414ba0e900335198482, type: 3}
+      propertyPath: indicatorCanvas
+      value: 
+      objectReference: {fileID: 1584537538}
     - target: {fileID: 6104658797755718465, guid: 0a9cfe8cdc3f3414ba0e900335198482, type: 3}
       propertyPath: m_Size.x
       value: 0.7461462
@@ -10390,6 +10438,10 @@ PrefabInstance:
       propertyPath: displayStock
       value: 
       objectReference: {fileID: 1136381682}
+    - target: {fileID: 1807523842724335084, guid: 18b66a7d4762f4878a8856585f4fb871, type: 3}
+      propertyPath: indicatorCanvas
+      value: 
+      objectReference: {fileID: 1584537538}
     - target: {fileID: 4362393863529886308, guid: 18b66a7d4762f4878a8856585f4fb871, type: 3}
       propertyPath: m_Name
       value: CenturyTuna_Display Variant
@@ -10843,6 +10895,10 @@ PrefabInstance:
       propertyPath: displayStock
       value: 
       objectReference: {fileID: 1136381682}
+    - target: {fileID: 2585705305007195363, guid: f7a99ceb83aa84204ae751c9a0dd96d2, type: 3}
+      propertyPath: indicatorCanvas
+      value: 
+      objectReference: {fileID: 1584537538}
     - target: {fileID: 4870859426905445115, guid: f7a99ceb83aa84204ae751c9a0dd96d2, type: 3}
       propertyPath: m_SortingOrder
       value: 3
@@ -11416,6 +11472,10 @@ PrefabInstance:
       propertyPath: displayStock
       value: 
       objectReference: {fileID: 1136381682}
+    - target: {fileID: 3327638195936568676, guid: 2b098d36d26d14146ae85b74f778bb07, type: 3}
+      propertyPath: indicatorCanvas
+      value: 
+      objectReference: {fileID: 1584537538}
     - target: {fileID: 4981674064701173471, guid: 2b098d36d26d14146ae85b74f778bb07, type: 3}
       propertyPath: m_Size.x
       value: 0.9265493
@@ -11558,6 +11618,10 @@ PrefabInstance:
       propertyPath: displayStock
       value: 
       objectReference: {fileID: 1136381682}
+    - target: {fileID: 2164087909719948794, guid: 228380279873c4e8485b7d5ab5322934, type: 3}
+      propertyPath: indicatorCanvas
+      value: 
+      objectReference: {fileID: 1584537538}
     - target: {fileID: 4294086846347723378, guid: 228380279873c4e8485b7d5ab5322934, type: 3}
       propertyPath: m_Name
       value: Patis_Display Variant
@@ -13399,6 +13463,10 @@ PrefabInstance:
       propertyPath: displayStock
       value: 
       objectReference: {fileID: 1136381682}
+    - target: {fileID: 5123033787934293913, guid: 8796bb961c20c416a899826e208cdcb2, type: 3}
+      propertyPath: indicatorCanvas
+      value: 
+      objectReference: {fileID: 1584537538}
     - target: {fileID: 7099756960539295761, guid: 8796bb961c20c416a899826e208cdcb2, type: 3}
       propertyPath: m_Name
       value: Mantika_Display Variant
@@ -14490,6 +14558,10 @@ PrefabInstance:
       propertyPath: displayStock
       value: 
       objectReference: {fileID: 1136381682}
+    - target: {fileID: 8432883076741766161, guid: eeda70c23b52a4971aef93d9f5e958a0, type: 3}
+      propertyPath: indicatorCanvas
+      value: 
+      objectReference: {fileID: 1584537538}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -14697,6 +14769,10 @@ PrefabInstance:
       propertyPath: displayStock
       value: 
       objectReference: {fileID: 1136381682}
+    - target: {fileID: 108250961853633756, guid: a12a1225ba90e471ebad32edaf9de152, type: 3}
+      propertyPath: indicatorCanvas
+      value: 
+      objectReference: {fileID: 1584537538}
     - target: {fileID: 2602903484752309076, guid: a12a1225ba90e471ebad32edaf9de152, type: 3}
       propertyPath: m_Name
       value: SanMarino_Display Variant
@@ -16571,6 +16647,10 @@ PrefabInstance:
       propertyPath: displayStock
       value: 
       objectReference: {fileID: 1136381682}
+    - target: {fileID: 755851864589025411, guid: 01656d36fd21047c794e360479d93a0b, type: 3}
+      propertyPath: indicatorCanvas
+      value: 
+      objectReference: {fileID: 1584537538}
     - target: {fileID: 3450487409698782987, guid: 01656d36fd21047c794e360479d93a0b, type: 3}
       propertyPath: m_Name
       value: CSPink_Display Variant
@@ -17101,6 +17181,10 @@ PrefabInstance:
       propertyPath: displayStock
       value: 
       objectReference: {fileID: 1136381682}
+    - target: {fileID: 6860143750681958269, guid: c9d0ba8eade144cf6902f5a5c882598c, type: 3}
+      propertyPath: indicatorCanvas
+      value: 
+      objectReference: {fileID: 1584537538}
     - target: {fileID: 8839417240495024373, guid: c9d0ba8eade144cf6902f5a5c882598c, type: 3}
       propertyPath: m_Name
       value: Toyo_Display Variant
@@ -18597,6 +18681,10 @@ PrefabInstance:
       propertyPath: displayStock
       value: 
       objectReference: {fileID: 1136381682}
+    - target: {fileID: 3376236084699433790, guid: 206b1ba1ce81b4e9dad871f6f5c28485, type: 3}
+      propertyPath: indicatorCanvas
+      value: 
+      objectReference: {fileID: 1584537538}
     - target: {fileID: 5032385217512702085, guid: 206b1ba1ce81b4e9dad871f6f5c28485, type: 3}
       propertyPath: m_Size.x
       value: 0.75082326
@@ -19571,6 +19659,10 @@ PrefabInstance:
       propertyPath: displayStock
       value: 
       objectReference: {fileID: 1136381682}
+    - target: {fileID: 2454812146165632355, guid: 77ab7c409a8ba4d4c8fa94f558c71793, type: 3}
+      propertyPath: indicatorCanvas
+      value: 
+      objectReference: {fileID: 1584537538}
     - target: {fileID: 4786129267656727419, guid: 77ab7c409a8ba4d4c8fa94f558c71793, type: 3}
       propertyPath: m_SortingOrder
       value: 6
@@ -20475,6 +20567,10 @@ PrefabInstance:
       propertyPath: displayStock
       value: 
       objectReference: {fileID: 1136381682}
+    - target: {fileID: 4861615046079665130, guid: 034318474b4794390bf961370fccd6e8, type: 3}
+      propertyPath: indicatorCanvas
+      value: 
+      objectReference: {fileID: 1584537538}
     - target: {fileID: 7415218983561669730, guid: 034318474b4794390bf961370fccd6e8, type: 3}
       propertyPath: m_Name
       value: Lollipop_Display Variant
@@ -21265,6 +21361,10 @@ PrefabInstance:
       propertyPath: displayStock
       value: 
       objectReference: {fileID: 1136381682}
+    - target: {fileID: 6603853226559218617, guid: 1b7bcb8d70d134adb888b642ba08491c, type: 3}
+      propertyPath: indicatorCanvas
+      value: 
+      objectReference: {fileID: 1584537538}
     - target: {fileID: 9095673407571876913, guid: 1b7bcb8d70d134adb888b642ba08491c, type: 3}
       propertyPath: m_Name
       value: MagicSarap_Display Variant
@@ -22120,6 +22220,10 @@ PrefabInstance:
       propertyPath: displayStock
       value: 
       objectReference: {fileID: 1136381682}
+    - target: {fileID: 2210000695315711080, guid: 4abf97b74e5d74bc694a9d0cce53fc4a, type: 3}
+      propertyPath: indicatorCanvas
+      value: 
+      objectReference: {fileID: 1584537538}
     - target: {fileID: 4266233402065173472, guid: 4abf97b74e5d74bc694a9d0cce53fc4a, type: 3}
       propertyPath: m_Name
       value: Tomi_Display Variant
@@ -23586,6 +23690,10 @@ PrefabInstance:
       propertyPath: displayStock
       value: 
       objectReference: {fileID: 1136381682}
+    - target: {fileID: 8032628439994155830, guid: 1e8e537ef2df44affab3cd505b23639c, type: 3}
+      propertyPath: indicatorCanvas
+      value: 
+      objectReference: {fileID: 1584537538}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -24877,6 +24985,10 @@ PrefabInstance:
       propertyPath: displayStock
       value: 
       objectReference: {fileID: 1136381682}
+    - target: {fileID: 8282610474704197314, guid: c37b4235c3f834556a99de7261230508, type: 3}
+      propertyPath: indicatorCanvas
+      value: 
+      objectReference: {fileID: 1584537538}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -28230,6 +28342,10 @@ PrefabInstance:
       propertyPath: displayStock
       value: 
       objectReference: {fileID: 1136381682}
+    - target: {fileID: 6443402794969756495, guid: 2d60a1a0f59204dc5bf1b8fd942981ed, type: 3}
+      propertyPath: indicatorCanvas
+      value: 
+      objectReference: {fileID: 1584537538}
     - target: {fileID: 9003922661575134407, guid: 2d60a1a0f59204dc5bf1b8fd942981ed, type: 3}
       propertyPath: m_Name
       value: Sprite_Display Variant
@@ -33321,6 +33437,10 @@ PrefabInstance:
       propertyPath: displayStock
       value: 
       objectReference: {fileID: 1136381682}
+    - target: {fileID: 6716782266210213687, guid: 78401f65cc99a4c138b24758e161db20, type: 3}
+      propertyPath: indicatorCanvas
+      value: 
+      objectReference: {fileID: 1584537538}
     - target: {fileID: 8694487852592046271, guid: 78401f65cc99a4c138b24758e161db20, type: 3}
       propertyPath: m_Name
       value: Beer_Display Variant
@@ -33466,6 +33586,10 @@ PrefabInstance:
       propertyPath: displayStock
       value: 
       objectReference: {fileID: 1136381682}
+    - target: {fileID: 7435911274209476865, guid: d73a41d2df9a545db83546855159d1cd, type: 3}
+      propertyPath: indicatorCanvas
+      value: 
+      objectReference: {fileID: 1584537538}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -33504,6 +33628,10 @@ PrefabInstance:
       propertyPath: displayStock
       value: 
       objectReference: {fileID: 1136381682}
+    - target: {fileID: 3825121395276376760, guid: 2d774004858b541198eea7de245b6284, type: 3}
+      propertyPath: indicatorCanvas
+      value: 
+      objectReference: {fileID: 1584537538}
     - target: {fileID: 6156154838338124960, guid: 2d774004858b541198eea7de245b6284, type: 3}
       propertyPath: m_SortingOrder
       value: 3
@@ -33996,6 +34124,10 @@ PrefabInstance:
       propertyPath: displayStock
       value: 
       objectReference: {fileID: 1136381682}
+    - target: {fileID: 771362232660704308, guid: be4beed8dc0b24af2a559bce5992ee23, type: 3}
+      propertyPath: indicatorCanvas
+      value: 
+      objectReference: {fileID: 1584537538}
     - target: {fileID: 3398993540113253308, guid: be4beed8dc0b24af2a559bce5992ee23, type: 3}
       propertyPath: m_Name
       value: SardinesRed_Display Variant
@@ -35495,6 +35627,10 @@ PrefabInstance:
       propertyPath: displayStock
       value: 
       objectReference: {fileID: 1136381682}
+    - target: {fileID: 1743523897741377799, guid: be146cb6d41f54a67ba97d6bcbaaaaf9, type: 3}
+      propertyPath: indicatorCanvas
+      value: 
+      objectReference: {fileID: 1584537538}
     - target: {fileID: 4444479986403868303, guid: be146cb6d41f54a67ba97d6bcbaaaaf9, type: 3}
       propertyPath: m_Name
       value: Itlog_Display Variant
@@ -35924,6 +36060,10 @@ PrefabInstance:
       propertyPath: displayStock
       value: 
       objectReference: {fileID: 1136381682}
+    - target: {fileID: 9068049666749616660, guid: b720e853d27d0486a82be23300503ef0, type: 3}
+      propertyPath: indicatorCanvas
+      value: 
+      objectReference: {fileID: 1584537538}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -36062,6 +36202,10 @@ PrefabInstance:
       propertyPath: displayStock
       value: 
       objectReference: {fileID: 1136381682}
+    - target: {fileID: 7477651148413481079, guid: 8f738498cf51b40fd8934a76b3d4f1ca, type: 3}
+      propertyPath: indicatorCanvas
+      value: 
+      objectReference: {fileID: 1584537538}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -36345,6 +36489,10 @@ PrefabInstance:
       propertyPath: displayStock
       value: 
       objectReference: {fileID: 1136381682}
+    - target: {fileID: 6541862241730142025, guid: 1a942f73809f542138baca6c33f27ee9, type: 3}
+      propertyPath: indicatorCanvas
+      value: 
+      objectReference: {fileID: 1584537538}
     - target: {fileID: 9175686547355558081, guid: 1a942f73809f542138baca6c33f27ee9, type: 3}
       propertyPath: m_Name
       value: LMChicken_Display Variant
@@ -37820,6 +37968,10 @@ PrefabInstance:
       propertyPath: displayStock
       value: 
       objectReference: {fileID: 1136381682}
+    - target: {fileID: 1529319776474110521, guid: 57cf867533dab4129973781cf078624a, type: 3}
+      propertyPath: indicatorCanvas
+      value: 
+      objectReference: {fileID: 1584537538}
     - target: {fileID: 3505761468917278129, guid: 57cf867533dab4129973781cf078624a, type: 3}
       propertyPath: m_Name
       value: Colgate_Display Variant
@@ -38107,6 +38259,10 @@ PrefabInstance:
       propertyPath: displayStock
       value: 
       objectReference: {fileID: 1136381682}
+    - target: {fileID: 1569647401063265441, guid: a35052558bf3248ebad9b0ef92848538, type: 3}
+      propertyPath: indicatorCanvas
+      value: 
+      objectReference: {fileID: 1584537538}
     - target: {fileID: 3483335017039743785, guid: a35052558bf3248ebad9b0ef92848538, type: 3}
       propertyPath: m_Name
       value: CornedBeef_Display Variant
@@ -38645,6 +38801,10 @@ PrefabInstance:
       propertyPath: displayStock
       value: 
       objectReference: {fileID: 1136381682}
+    - target: {fileID: 1323388950186338958, guid: 8de1ee3fd11294e50aa181c74b463729, type: 3}
+      propertyPath: indicatorCanvas
+      value: 
+      objectReference: {fileID: 1584537538}
     - target: {fileID: 4017866716454343942, guid: 8de1ee3fd11294e50aa181c74b463729, type: 3}
       propertyPath: m_Name
       value: Suka_Display Variant
@@ -39061,6 +39221,10 @@ PrefabInstance:
       propertyPath: displayStock
       value: 
       objectReference: {fileID: 1136381682}
+    - target: {fileID: 2110769580662094989, guid: 2da373051d0d440a3ac7aa7cac1dad93, type: 3}
+      propertyPath: indicatorCanvas
+      value: 
+      objectReference: {fileID: 1584537538}
     - target: {fileID: 4095248158672061189, guid: 2da373051d0d440a3ac7aa7cac1dad93, type: 3}
       propertyPath: m_Name
       value: BearBrand_Display Variant
@@ -40771,6 +40935,10 @@ PrefabInstance:
       propertyPath: displayStock
       value: 
       objectReference: {fileID: 1136381682}
+    - target: {fileID: 5149247056880952119, guid: fd658f659712f41cc8c66f25e6397729, type: 3}
+      propertyPath: indicatorCanvas
+      value: 
+      objectReference: {fileID: 1584537538}
     - target: {fileID: 7127517787810274495, guid: fd658f659712f41cc8c66f25e6397729, type: 3}
       propertyPath: m_Name
       value: Milo_Display Variant
@@ -41594,6 +41762,10 @@ PrefabInstance:
       propertyPath: displayStock
       value: 
       objectReference: {fileID: 1136381682}
+    - target: {fileID: 8185215970461279790, guid: 92838c7a0f8b543b4abb6f8e2223de4d, type: 3}
+      propertyPath: indicatorCanvas
+      value: 
+      objectReference: {fileID: 1584537538}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -41693,6 +41865,10 @@ PrefabInstance:
       propertyPath: displayStock
       value: 
       objectReference: {fileID: 1136381682}
+    - target: {fileID: 2860539025977521073, guid: 20289c7f1f3a6462cb5ae32c86d13ca7, type: 3}
+      propertyPath: indicatorCanvas
+      value: 
+      objectReference: {fileID: 1584537538}
     - target: {fileID: 5172433132125414825, guid: 20289c7f1f3a6462cb5ae32c86d13ca7, type: 3}
       propertyPath: m_SortingOrder
       value: 3
@@ -41839,6 +42015,10 @@ PrefabInstance:
       propertyPath: displayStock
       value: 
       objectReference: {fileID: 1136381682}
+    - target: {fileID: 2811257859441849874, guid: 51a7285ef722445e1ac2d89d9a866dbe, type: 3}
+      propertyPath: indicatorCanvas
+      value: 
+      objectReference: {fileID: 1584537538}
     - target: {fileID: 5150175897165078538, guid: 51a7285ef722445e1ac2d89d9a866dbe, type: 3}
       propertyPath: m_SortingOrder
       value: 5
@@ -42517,6 +42697,10 @@ PrefabInstance:
       propertyPath: displayStock
       value: 
       objectReference: {fileID: 1136381682}
+    - target: {fileID: 9046610424304676833, guid: a9331ffd2752345c0af1db1992d14928, type: 3}
+      propertyPath: indicatorCanvas
+      value: 
+      objectReference: {fileID: 1584537538}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -42664,6 +42848,108 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1570429014}
   m_CullTransparentMesh: 1
+--- !u!1 &1584537538
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1584537542}
+  - component: {fileID: 1584537541}
+  - component: {fileID: 1584537540}
+  - component: {fileID: 1584537539}
+  m_Layer: 5
+  m_Name: PutBackIndicators
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1584537539
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1584537538}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.GraphicRaycaster
+  m_IgnoreReversedGraphics: 1
+  m_BlockingObjects: 0
+  m_BlockingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+--- !u!114 &1584537540
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1584537538}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.CanvasScaler
+  m_UiScaleMode: 0
+  m_ReferencePixelsPerUnit: 100
+  m_ScaleFactor: 1
+  m_ReferenceResolution: {x: 800, y: 600}
+  m_ScreenMatchMode: 0
+  m_MatchWidthOrHeight: 0
+  m_PhysicalUnit: 3
+  m_FallbackScreenDPI: 96
+  m_DefaultSpriteDPI: 96
+  m_DynamicPixelsPerUnit: 1
+  m_PresetInfoIsWorld: 1
+--- !u!223 &1584537541
+Canvas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1584537538}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_RenderMode: 2
+  m_Camera: {fileID: 519420031}
+  m_PlaneDistance: 100
+  m_PixelPerfect: 0
+  m_ReceivesEvents: 1
+  m_OverrideSorting: 0
+  m_OverridePixelPerfect: 0
+  m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
+  m_UseReflectionProbes: 0
+  m_AdditionalShaderChannelsFlag: 25
+  m_UpdateRectTransformForStandalone: 0
+  m_SortingLayerID: 0
+  m_SortingOrder: 100
+  m_TargetDisplay: 0
+--- !u!224 &1584537542
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1584537538}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0.0196, y: 2.0156}
+  m_SizeDelta: {x: 17.7576, y: 10.0238}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1592867817
 GameObject:
   m_ObjectHideFlags: 0
@@ -42880,6 +43166,10 @@ PrefabInstance:
       propertyPath: displayStock
       value: 
       objectReference: {fileID: 1136381682}
+    - target: {fileID: 3685030490394761330, guid: dccaa9671dbc34b3f8e6ac466c744ad8, type: 3}
+      propertyPath: indicatorCanvas
+      value: 
+      objectReference: {fileID: 1584537538}
     - target: {fileID: 6005930693089381994, guid: dccaa9671dbc34b3f8e6ac466c744ad8, type: 3}
       propertyPath: m_SortingOrder
       value: 6
@@ -45114,6 +45404,10 @@ PrefabInstance:
       propertyPath: displayStock
       value: 
       objectReference: {fileID: 1136381682}
+    - target: {fileID: 426436042044696394, guid: f52a7acf28db543e1ab38f8572fa45a6, type: 3}
+      propertyPath: indicatorCanvas
+      value: 
+      objectReference: {fileID: 1584537538}
     - target: {fileID: 2338716287382296770, guid: f52a7acf28db543e1ab38f8572fa45a6, type: 3}
       propertyPath: m_Name
       value: RebiscoChoco_Display Variant
@@ -45395,9 +45689,6 @@ MonoBehaviour:
   - {fileID: 49457681}
   levelsCompleted: 
   currentLevel: {fileID: 0}
-  notetakingSpace: {fileID: 49023609}
-  resetBilinButton: {fileID: 0}
-  resetBilihinButton: {fileID: 0}
   createNewGamePanel: {fileID: 552345754}
   guidesUI: {fileID: 310661977}
   currentLevelIndex: 0
@@ -46446,6 +46737,10 @@ PrefabInstance:
       propertyPath: displayStock
       value: 
       objectReference: {fileID: 1136381682}
+    - target: {fileID: 4350620968140553581, guid: 93a55ebb817c44c04a2f58de8c0eac88, type: 3}
+      propertyPath: indicatorCanvas
+      value: 
+      objectReference: {fileID: 1584537538}
     - target: {fileID: 6299640729039419094, guid: 93a55ebb817c44c04a2f58de8c0eac88, type: 3}
       propertyPath: m_Size.x
       value: 0.12882996
@@ -47167,6 +47462,10 @@ PrefabInstance:
       propertyPath: displayStock
       value: 
       objectReference: {fileID: 1136381682}
+    - target: {fileID: 6627203818906812642, guid: 3ca034104c53d40408619989daae5e3c, type: 3}
+      propertyPath: indicatorCanvas
+      value: 
+      objectReference: {fileID: 1584537538}
     - target: {fileID: 9108325197884522346, guid: 3ca034104c53d40408619989daae5e3c, type: 3}
       propertyPath: m_Name
       value: KnorrSinigang_Display Variant
@@ -47209,6 +47508,10 @@ PrefabInstance:
       propertyPath: displayStock
       value: 
       objectReference: {fileID: 1136381682}
+    - target: {fileID: 1524065204431496892, guid: d1c5367b6477f4c1f876bb1002636534, type: 3}
+      propertyPath: indicatorCanvas
+      value: 
+      objectReference: {fileID: 1584537538}
     - target: {fileID: 3510936865115265332, guid: d1c5367b6477f4c1f876bb1002636534, type: 3}
       propertyPath: m_Name
       value: Gin_Display Variant
@@ -50553,6 +50856,10 @@ PrefabInstance:
       propertyPath: displayStock
       value: 
       objectReference: {fileID: 1136381682}
+    - target: {fileID: 1149960015142122742, guid: 49a2374a9db464522a23b8b5161e248c, type: 3}
+      propertyPath: indicatorCanvas
+      value: 
+      objectReference: {fileID: 1584537538}
     - target: {fileID: 3056450778917636990, guid: 49a2374a9db464522a23b8b5161e248c, type: 3}
       propertyPath: m_Name
       value: FlatTops_Display Variant
@@ -52594,6 +52901,10 @@ PrefabInstance:
       propertyPath: displayStock
       value: 
       objectReference: {fileID: 1136381682}
+    - target: {fileID: 736191048968562896, guid: b5718d4a794fc4907850491249d8ef1d, type: 3}
+      propertyPath: indicatorCanvas
+      value: 
+      objectReference: {fileID: 1584537538}
     - target: {fileID: 3434191096509306712, guid: b5718d4a794fc4907850491249d8ef1d, type: 3}
       propertyPath: m_Name
       value: LMBeef_Display Variant
@@ -55008,6 +55319,10 @@ PrefabInstance:
       propertyPath: displayStock
       value: 
       objectReference: {fileID: 1136381682}
+    - target: {fileID: 3917418794058708785, guid: adc5d800d569c4b0aaae47583932dc93, type: 3}
+      propertyPath: indicatorCanvas
+      value: 
+      objectReference: {fileID: 1584537538}
     - target: {fileID: 6208201309134070057, guid: adc5d800d569c4b0aaae47583932dc93, type: 3}
       propertyPath: m_SortingOrder
       value: 3
@@ -55561,6 +55876,10 @@ PrefabInstance:
       propertyPath: displayStock
       value: 
       objectReference: {fileID: 1136381682}
+    - target: {fileID: 3888772586827802405, guid: 1a9e914d2661540958ea783e870571ad, type: 3}
+      propertyPath: indicatorCanvas
+      value: 
+      objectReference: {fileID: 1584537538}
     - target: {fileID: 6164640096758149437, guid: 1a9e914d2661540958ea783e870571ad, type: 3}
       propertyPath: m_SortingOrder
       value: 3
@@ -56435,3 +56754,4 @@ SceneRoots:
   - {fileID: 376136801}
   - {fileID: 1016028341}
   - {fileID: 1069203866}
+  - {fileID: 1584537542}

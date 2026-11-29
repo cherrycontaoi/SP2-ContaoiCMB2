@@ -10,6 +10,7 @@ public class Item : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
     [SerializeField] private GameObject gameController;
     [SerializeField] private string soundName;
     private BagController bagController;
+    private Display display;
 
     private bool isInBasket;
     private bool isBeingDragged;
@@ -41,6 +42,7 @@ public class Item : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
         holdObject = bagController.holdObject;
         holdIndicator = holdObject.GetComponent<Image>();
         holdObject.SetActive(false);
+        display = InventoryController.Instance.GetDisplay(itemID);
         
     }
 
@@ -99,6 +101,11 @@ public class Item : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
         isInBasket = true;
         slotID = gameObject.GetComponentInParent<Slot>().slotID;
         Debug.Log(gameObject.name + " is dropped in the basket");
+    }
+
+    public void PutBack()
+    {
+        display.PutBack();
     }
 
     public void BeingDragged()
