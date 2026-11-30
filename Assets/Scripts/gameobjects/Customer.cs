@@ -34,6 +34,7 @@ public class Customer : MonoBehaviour, IInteractable
     public bool hasSmallTalk, willBuy, willBuyAfterSmallTalk, currentlyBuying;     
 
     public bool deliveryGuy;  
+    public bool moneyLender;
 
     public Dictionary<string, bool> orderErrors = new Dictionary<string, bool>()
     {
@@ -263,13 +264,32 @@ public class Customer : MonoBehaviour, IInteractable
         
         PlayerController.Instance.choosingDialogueOption = true;
 
-
-        for(int i=0; i<choice.choices.Length; i++)
+        if (moneyLender)
         {
-            int nextIndex = choice.nextDialogueIndices[i];
-            dialogueController.CreateChoiceButton(choice.choices[i], () => ChooseOption(nextIndex));
+            if (GameStats.Instance.playerMoney >= GameStats.Instance.amountToPayPerDay)
+            {
+                // first choice -> pay loan
+                dialogueController.CreateChoiceButton(choice.choices[0], () =>
+                {
+                    ChooseOption(choice.nextDialogueIndices[0]);
+                    GameStats.Instance.PayLoan();
+                });
+            }
+            // second choice -> skip payment
+            dialogueController.CreateChoiceButton(choice.choices[1], () =>
+            {
+                ChooseOption(choice.nextDialogueIndices[1]);
+                GameStats.Instance.SkipLoanPayment();
+            });
         }
-        
+        else
+        {
+            for(int i=0; i<choice.choices.Length; i++)
+            {
+                int nextIndex = choice.nextDialogueIndices[i];
+                dialogueController.CreateChoiceButton(choice.choices[i], () => ChooseOption(nextIndex));
+            }
+        }
     }
 
     private void ChooseOption(int nextIndex)

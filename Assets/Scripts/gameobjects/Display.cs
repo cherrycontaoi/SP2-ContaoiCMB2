@@ -15,6 +15,7 @@ public class Display : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
     [SerializeField] GameObject infoPanel;
     [SerializeField] TMP_Text itemName;
     [SerializeField] TMP_Text itemPrice;
+    [SerializeField] TMP_Text profit;
     [SerializeField] TMP_Text displayStock;
 
     private GameObject putbackIndicator;
@@ -75,6 +76,7 @@ public class Display : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
         // right click on the display to show info
         if (displayType == DisplayType.Locked || eventData.button == PointerEventData.InputButton.Left) return;
         
+        // adjust position (to prevent info panel from being cropped)
         if (eventData.position.x >= Screen.width * 0.7f)
         {
             infoPanel.transform.position = eventData.position + new Vector2(-150f, -50f);
@@ -86,6 +88,7 @@ public class Display : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
         
         itemName.text = itemPrefab.GetComponent<Item>().displayName;
         itemPrice.text = itemPrefab.GetComponent<Item>().sellingPrice.ToString("F2");
+        profit.text = itemPrefab.GetComponent<Item>().profit.ToString("F2");
         displayStock.text = stock.ToString();
         
         infoPanel.SetActive(true);   
@@ -104,7 +107,7 @@ public class Display : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
 
     private IEnumerator ShowIndicator(int qty)
     {
-        Debug.Log("indicator is active!");
+        // Debug.Log("indicator is active!");
         indicatorText.text = qty.ToString();
         indicator.SetActive(true);
         yield return new WaitForSeconds(1.5f);

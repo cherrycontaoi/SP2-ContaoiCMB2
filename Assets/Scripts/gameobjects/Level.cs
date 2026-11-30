@@ -15,12 +15,16 @@ public class Level : MonoBehaviour
     public Customer rogerPrefab;
     public Dialogue rogerDialogue;
 
+    public Customer lucyPrefab;
+    public Dialogue lucyDialogue;
+
 
     public void StartLevel()
     {   
         // FadeTransition();
         CounterDisplayController.Instance.RemoveMoneyFromCounter();
         Calculator.Instance.ResetCalculator();
+        GameStats.Instance.ItIsANewDay();
         StartCoroutine(StartLevelTransition());
         
         // if (SceneManager.GetActiveScene().name == "TutorialScene")
@@ -76,6 +80,11 @@ public class Level : MonoBehaviour
             AddRogerToCustomers();
         }
 
+        if (GameStats.Instance.hasLoan)
+        {
+            AddLucyToCustomers();
+        }
+
         StartCoroutine(RunCustomers());
         
     }
@@ -95,6 +104,24 @@ public class Level : MonoBehaviour
         bool[] newBuyingCustomers = new bool[buyingCustomers.Length+1];
         newBuyingCustomers[0] = false;
         Array.Copy(buyingCustomers, 0, newBuyingCustomers, 1, buyingCustomers.Length);
+        buyingCustomers = newBuyingCustomers;
+    }
+
+    private void AddLucyToCustomers()
+    {   // she will appear at the end of the level
+        Customer[] newCustomers = new Customer[customers.Length+1];
+        Array.Copy(customers, 0, newCustomers, 0, customers.Length);
+        newCustomers[customers.Length] = lucyPrefab;
+        customers = newCustomers;
+
+        Dialogue[] newSmallTalkDialogues = new Dialogue[smallTalkDialogues.Length+1];
+        Array.Copy(smallTalkDialogues, 0, newSmallTalkDialogues, 0, smallTalkDialogues.Length);
+        newSmallTalkDialogues[smallTalkDialogues.Length] = lucyDialogue;
+        smallTalkDialogues = newSmallTalkDialogues;
+
+        bool[] newBuyingCustomers = new bool[buyingCustomers.Length+1];
+        Array.Copy(buyingCustomers, 0, newBuyingCustomers, 0, buyingCustomers.Length);
+        newBuyingCustomers[buyingCustomers.Length] = false;
         buyingCustomers = newBuyingCustomers;
     }
 

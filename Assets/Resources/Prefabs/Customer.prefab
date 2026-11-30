@@ -125,6 +125,7 @@ MonoBehaviour:
   willBuyAfterSmallTalk: 0
   currentlyBuying: 0
   deliveryGuy: 0
+  moneyLender: 0
 --- !u!114 &8074537183658833258
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -138,7 +139,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   waypointParent: {fileID: 0}
-  moveSpeed: 2
+  moveSpeed: 4
   loopWaypoints: 0
   isBuying: 0
   isWaitingForChange: 0

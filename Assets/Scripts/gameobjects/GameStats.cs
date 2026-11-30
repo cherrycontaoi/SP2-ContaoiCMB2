@@ -9,15 +9,16 @@ public class GameStats : MonoBehaviour
     public bool guidesAreOn;
     public bool hasDelivery;
     public bool hasLoan;
-    public bool remainingLoanToPay;
+    public int remainingDaysToPay;  // 5 days to pay
+    public float remainingLoanToPay;
+    public float amountToPayPerDay;
     public float playerMoney = 500; // initial value
+    public bool newDay;
 
-    public TMP_Text moneyText;
+    public TMP_Text playerMoneyText;
+    public TMP_Text playerLoanText;
+    public GameObject playerLoanPanel;
 
-    private void Update()
-    {
-        moneyText.text = playerMoney.ToString();
-    }
 
     private void Awake()
     {
@@ -26,8 +27,34 @@ public class GameStats : MonoBehaviour
     }
 
     public void PlayerTookLoan()
-    {
+    {   // initially 5 days to pay, 107 per day
         hasLoan = true;
+        remainingDaysToPay = 5;
+        remainingLoanToPay = 535;   // initial amount, 500 * 7% interest
+        amountToPayPerDay = 107;
+        Deposit(500);
+        playerLoanPanel.SetActive(true);
+        playerLoanText.text = remainingLoanToPay.ToString();
+    }
+
+    public void PayLoan()
+    {
+        Withdraw(amountToPayPerDay);
+        remainingDaysToPay -= 1;
+        remainingLoanToPay -= amountToPayPerDay;
+        playerLoanText.text = remainingLoanToPay.ToString();
+        if (remainingLoanToPay == 0)
+        {
+            hasLoan = false;
+            playerLoanPanel.SetActive(false); 
+        }
+    }
+
+    public void SkipLoanPayment()
+    {
+        amountToPayPerDay += 3;   // add 3 for all remaining payments
+        remainingLoanToPay = amountToPayPerDay * remainingDaysToPay;
+        playerLoanText.text = remainingLoanToPay.ToString();
     }
 
     public void PlayerHasDelivery()
@@ -40,14 +67,24 @@ public class GameStats : MonoBehaviour
         hasDelivery = false;
     }
 
+    public void ItIsANewDay()
+    {
+        newDay = true;
+        if (!hasLoan) Phone.Instance.NewDayNoLoan();
+        if (!hasDelivery) Phone.Instance.NewDayNoDelivery();
+        newDay = false;
+    }
+
     public void Deposit(float amountToAdd)
     {
         playerMoney += amountToAdd;
+        playerMoneyText.text = playerMoney.ToString();
     }
 
     public void Withdraw(float amountToDeduct)
     {
         playerMoney -= amountToDeduct;
+        playerMoneyText.text = playerMoney.ToString();
     }
 
     public void TurnOnGuides()

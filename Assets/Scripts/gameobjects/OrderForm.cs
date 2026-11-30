@@ -164,8 +164,7 @@ public class OrderForm : MonoBehaviour
 
         foreach(OrderFormItem formField in formFields)
         {
-            int qty = int.Parse(formField.quantity.text);
-            if (qty > 0)
+            if (int.TryParse(formField.quantity.text, out int qty) && qty > 0)
             {
                 float price = InventoryController.Instance.GetItemWholesalePrice(formField.itemID);
                 totalAmountToPay += price * qty;  

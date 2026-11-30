@@ -12,10 +12,15 @@ public class Phone : MonoBehaviour, IPointerClickHandler
     public GameObject messagingApp;
     public GameObject phoneGuide;
 
+    
     public GameObject lucyConversation;     // creditor
     public GameObject lucyConvoToShow;
     public GameObject noLoanConversation;
     public GameObject hasLoanConversation;
+    public GameObject noLoanBranch;
+    public GameObject hasLoanBranch;
+    public TMP_Text lucyPreview;
+    public GameObject lastShownPanelLucy;
 
     // DELIVERY CONVERSATION
     public GameObject rogerConversation;    // supplier
@@ -24,9 +29,11 @@ public class Phone : MonoBehaviour, IPointerClickHandler
     public GameObject hasDeliveryConversation;
     public GameObject noDeliveryBranch; // parent gameobject
     public GameObject hasDeliveryBranch;
-
-    public TMP_Text lucyPreview;
     public TMP_Text rogerPreview;
+    private GameObject lastShownPanelRoger;
+
+    
+    
     public bool phoneIsActive;
 
     private RectTransform phoneUIRectTransform;
@@ -51,6 +58,11 @@ public class Phone : MonoBehaviour, IPointerClickHandler
         {
             ChangeRogerLastText();
         }
+
+        if (GameStats.Instance.hasLoan)
+        {
+            ChangeLucyLastText();
+        }
     }
 
     private void Awake()
@@ -59,11 +71,12 @@ public class Phone : MonoBehaviour, IPointerClickHandler
         else Destroy(gameObject);   // make only 1 instance
     }
 
+    // GENERAL FUNCTIONS -------------------------------------------------------
     public void OnPointerClick(PointerEventData eventData)
     {
         OpenPhone();
     }
-
+    
     public void OpenPhone()
     {
         phoneIsActive = true;
@@ -85,6 +98,18 @@ public class Phone : MonoBehaviour, IPointerClickHandler
         }
     }
 
+    public void ClosePhone()
+    {
+        phoneIsActive = false;
+        phoneUI.SetActive(false);
+        shadow.SetActive(false);
+        homepage.SetActive(false);
+        messagingApp.SetActive(false);
+        lucyConversation.SetActive(false);
+        rogerConversation.SetActive(false);
+        phoneGuide.SetActive(false);
+    }
+
     public void OpenMessagingApp()
     {
         messagingApp.SetActive(true);
@@ -94,16 +119,40 @@ public class Phone : MonoBehaviour, IPointerClickHandler
 
     }
 
+    public void ShowNextPanel(GameObject nextPanel)
+    {
+        nextPanel.SetActive(true);
+    }
+
+    public void HidePreviousPanel(GameObject previousPanel)
+    {
+        previousPanel.SetActive(false);
+    }
+
+    public void ResetConversationBranch(GameObject branch)  // noDeliveryBranch (parent GO)
+    {
+        // disable all
+        int count = branch.transform.childCount;
+        for (int i=0; i<count; i++)
+        {
+            branch.transform.GetChild(i).gameObject.SetActive(false);
+        }
+    }
+
+    // LUCY (MONEY LENDING) ------------------------------------------------------
     public void OpenLucyConversation()
     {
+        lucyConversation.SetActive(false);
+        lucyConversation.SetActive(false);
+
         if (GameStats.Instance.hasLoan)
         {
             lucyConvoToShow = hasLoanConversation;  // has loan
-            ChangeLucyLastText();
         }
-        else
+        else if (!GameStats.Instance.newDay)
         {
-            lucyConvoToShow = noLoanConversation;
+            // NewDayNoLoan();
+            lucyConvoToShow = lastShownPanelLucy;
         }
         lucyConversation.SetActive(true);
         lucyConvoToShow.SetActive(true);
@@ -111,6 +160,32 @@ public class Phone : MonoBehaviour, IPointerClickHandler
         messagingApp.SetActive(false);
     }
 
+    public void NewDayNoLoan()
+    {
+        ResetConversationBranch(noLoanBranch);
+        hasLoanConversation.SetActive(false);
+        noLoanConversation.SetActive(true);
+        lucyConvoToShow = noLoanConversation;
+        lastShownPanelLucy = noLoanConversation;
+    }
+
+    public void ChangeLucyLastText()
+    {
+        lucyPreview.text = "Maraming salamat, Lucy";
+    }
+
+    public void SetLastShownTextLucy(GameObject currentPanel)
+    {
+        lastShownPanelLucy = currentPanel;
+    }
+
+    public void TakeLoan()
+    {
+        GameStats.Instance.PlayerTookLoan();
+    }
+
+
+    // ROGER (DELIVERY) ------------------------------------------------------------
     public void OpenRogerConversation()
     {
         rogerConversation.SetActive(false);
@@ -129,21 +204,12 @@ public class Phone : MonoBehaviour, IPointerClickHandler
         messagingApp.SetActive(false);
     }
 
-    public void ClosePhone()
+    public void NewDayNoDelivery()
     {
-        phoneIsActive = false;
-        phoneUI.SetActive(false);
-        shadow.SetActive(false);
-        homepage.SetActive(false);
-        messagingApp.SetActive(false);
-        lucyConversation.SetActive(false);
-        rogerConversation.SetActive(false);
-        phoneGuide.SetActive(false);
-    }
-
-    public void ChangeLucyLastText()
-    {
-        lucyPreview.text = "Maraming salamat, Lucy";
+        ResetConversationBranch(noDeliveryBranch);
+        hasDeliveryConversation.SetActive(false);
+        noDeliveryConversation.SetActive(true);
+        rogerConvoToShow = noDeliveryConversation;
     }
 
     public void ChangeRogerLastText()
@@ -151,43 +217,9 @@ public class Phone : MonoBehaviour, IPointerClickHandler
         rogerPreview.text = "Okay po. Bukas ko po i-dedeliver.";
     }
 
-    public void ShowNextPanel(GameObject nextPanel)
-    {
-        nextPanel.SetActive(true);
-        lucyConvoToShow = nextPanel;
-    }
 
-    public void HidePreviousPanel(GameObject previousPanel)
-    {
-        previousPanel.SetActive(false);
-    }
 
-    public void NewDayNoLoan()
-    {
-        lucyConvoToShow = noLoanConversation;
-    }
 
-    public void NewDayNoDelivery()
-    {
-
-        ResetNoDeliveryConversation();
-        hasDeliveryConversation.SetActive(false);
-        noDeliveryConversation.SetActive(true);
-        rogerConvoToShow = noDeliveryConversation;
-    }
-
-    public void ResetNoDeliveryConversation()
-    {
-        // disable all
-        int count = noDeliveryBranch.transform.childCount;
-        for (int i=0; i<count; i++)
-        {
-            noDeliveryBranch.transform.GetChild(i).gameObject.SetActive(false);
-        }
-
-        // activate first panel (start)
-        // noDeliveryConversation.transform.GetChild(0).gameObject.SetActive(true);
-    }
 
 
 }
