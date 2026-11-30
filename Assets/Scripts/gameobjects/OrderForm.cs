@@ -99,7 +99,7 @@ public class OrderForm : MonoBehaviour
             Debug.Log($"ID: {order.Key}, Qty: {order.Value}");
         }
         
-        GameStats.Instance.hasDelivery = true;
+        GameStats.Instance.PlayerHasDelivery();
         GameStats.Instance.Withdraw(totalAmountToPay);
         InventoryController.Instance.ConfirmDelivery(itemsToDeliver);
         confirmationPanel.SetActive(false);

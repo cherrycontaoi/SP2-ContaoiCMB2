@@ -116,7 +116,7 @@ public class InventoryController : MonoBehaviour
     // to happen at the start of each level (if player bought stuff)
     public void AddDeliveredItems()
     {
-        foreach(KeyValuePair<int, int> item in itemsToDeliver)
+        foreach(KeyValuePair<int, int> item in itemsToDeliver)  // <id, qty>
         {
             Display display = GetDisplay(item.Key);
             display.IncreaseStock(item.Value);
@@ -126,8 +126,10 @@ public class InventoryController : MonoBehaviour
                 display.displayType = DisplayType.Unlocked;
                 UnlockDisplay(display.ID);
             }
+
+            display.PutBack(item.Value);
         }
-        GameStats.Instance.hasDelivery = false;
+        GameStats.Instance.NoDelivery();
         itemsToDeliver.Clear();
     }
 

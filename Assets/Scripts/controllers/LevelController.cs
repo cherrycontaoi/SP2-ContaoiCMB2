@@ -53,7 +53,7 @@ public class LevelController : MonoBehaviour
         {
             GameStats.Instance.TurnOffGuides();
         }
-        Calculator.Instance.ResetCalculator();
+    
         OtherScreensController.Instance.HideScreen();
         currentLevel = levels[currentLevelIndex];
 
@@ -74,7 +74,6 @@ public class LevelController : MonoBehaviour
         {
             GameStats.Instance.TurnOffGuides();
         }
-        Calculator.Instance.ResetCalculator();
 
         if (currentLevelIndex < levels.Length)
         {

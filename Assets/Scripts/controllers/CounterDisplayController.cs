@@ -191,7 +191,6 @@ public class CounterDisplayController : MonoBehaviour
         RemovePBFromPlayerSpace();
 
         plasticBag.SetActive(true);
-        givePanel.SetActive(false);
 
         Debug.Log("Bag already on the counter!");
         DialogueController.Instance.ShowDialogueUI(false);      // clear unnecessary lines
@@ -203,6 +202,7 @@ public class CounterDisplayController : MonoBehaviour
 
     public void ChoosePlasticBag(string PBColor)
     {
+        alreadyInBag = false;
         Customer customer = FindAnyObjectByType<Customer>();
         // can't choose pb if game is paused or if there are no customers
         // if(PauseController.IsGamePaused || customerIsChecking || customer == null || !customer.willBuy || !customer.currentlyBuying || !customer.GetComponent<WaypointMover>().hasStoppedAtStore || Pencil.Instance.isActive) return;
@@ -257,7 +257,6 @@ public class CounterDisplayController : MonoBehaviour
 
     private void ClearCounter()
     {
-        alreadyInBag = false;
         plasticBag.SetActive(false);
         userCanStartDragging = false;
 
@@ -268,6 +267,7 @@ public class CounterDisplayController : MonoBehaviour
     public void RemovePBFromPlayerSpace()
     {
         bagController.HideBag();
+        givePanel.SetActive(false);
         plasticBagGreen.SetActive(false);
         plasticBagYellow.SetActive(false);
         plasticBagOrange.SetActive(false);
@@ -286,6 +286,16 @@ public class CounterDisplayController : MonoBehaviour
     public string GetUserChosenPB()
     {
         return colorChosen;
+    }
+
+    public void RemoveMoneyFromCounter()
+    {
+        int count = counterArea.transform.childCount;
+
+        for (int i=0; i<count; i++)
+        {
+            Destroy(counterArea.transform.GetChild(i).gameObject);
+        }
     }
     
 }

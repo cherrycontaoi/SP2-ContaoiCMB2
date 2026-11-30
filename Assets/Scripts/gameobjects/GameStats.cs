@@ -35,6 +35,11 @@ public class GameStats : MonoBehaviour
         hasDelivery = true;
     }
 
+    public void NoDelivery()
+    {
+        hasDelivery = false;
+    }
+
     public void Deposit(float amountToAdd)
     {
         playerMoney += amountToAdd;

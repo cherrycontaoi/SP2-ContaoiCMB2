@@ -103,9 +103,9 @@ public class Item : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
         Debug.Log(gameObject.name + " is dropped in the basket");
     }
 
-    public void PutBack()
+    public void PutBack(int qty)
     {
-        display.PutBack();
+        display.PutBack(qty);
     }
 
     public void BeingDragged()

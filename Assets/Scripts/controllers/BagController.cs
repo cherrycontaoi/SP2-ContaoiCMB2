@@ -47,16 +47,36 @@ public class BagController : MonoBehaviour
 
     void Update()
     {
-        if (numOfItemsInBag >= 1)
-        {
-            givePanel.SetActive(true);
-            bagGuide.SetActive(false);
-        }
-        else
+        if (CounterDisplayController.Instance.IsBagged())
         {
             givePanel.SetActive(false);
             bagGuide.SetActive(true);
         }
+        else
+        {
+            if (numOfItemsInBag >= 1)
+            {
+                givePanel.SetActive(true);
+                bagGuide.SetActive(false);
+            }
+            else
+            {
+                givePanel.SetActive(false);
+                bagGuide.SetActive(true);
+            }
+            
+        }
+
+        // if (numOfItemsInBag >= 1)
+        // {
+        //     givePanel.SetActive(true);
+        //     bagGuide.SetActive(false);
+        // }
+        // else
+        // {
+        //     givePanel.SetActive(false);
+        //     bagGuide.SetActive(true);
+        // }
     }
 
     public Slot GetSlotWithID(int ID)

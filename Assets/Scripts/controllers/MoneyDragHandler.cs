@@ -19,12 +19,16 @@ public class MoneyDragHandler : MonoBehaviour, IBeginDragHandler, IDragHandler, 
         mainCamera = Camera.main;
         canvasGroup = GetComponent<CanvasGroup>();
         moneyComponent = GetComponent<Money>();
-
-        customer = FindAnyObjectByType<Customer>();
         
         counterArea = GameObject.FindGameObjectWithTag("Counter Area").GetComponent<RectTransform>();
         moneyDisplayArea = moneyComponent.moneyDisplay.GetComponent<RectTransform>();
     }
+
+    void Update()
+    {
+        customer = FindAnyObjectByType<Customer>();
+    }
+
 
     // to add: player can't drag if dialogue is active
     // player can drag anytime except when dialogue is active, 

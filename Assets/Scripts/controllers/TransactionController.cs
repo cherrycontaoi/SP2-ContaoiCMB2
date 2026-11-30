@@ -177,7 +177,7 @@ public class TransactionController : MonoBehaviour
         foreach(GameObject item in itemsNotInOrder)
         {
             Item itemComponent = item.GetComponent<Item>();
-            itemComponent.PutBack();
+            itemComponent.PutBack(1);
         }
     }
 

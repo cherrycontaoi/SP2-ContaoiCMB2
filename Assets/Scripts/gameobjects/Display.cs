@@ -19,6 +19,7 @@ public class Display : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
 
     private GameObject putbackIndicator;
     private GameObject indicator;
+    private TMP_Text indicatorText;
     [SerializeField] private GameObject indicatorCanvas;
 
     private void Start()
@@ -28,12 +29,13 @@ public class Display : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
         ID = itemPrefab.GetComponent<Item>().itemID;
 
         // instantiate indicator for when customer returns an item
-        GameObject putbackIndicator = Instantiate(putBackIndicatorPrefab, indicatorCanvas.transform);
+        putbackIndicator = Instantiate(putBackIndicatorPrefab, indicatorCanvas.transform);
         RectTransform indicatorRect =  putbackIndicator.GetComponentInChildren<RectTransform>();
         
         indicatorRect.position = gameObject.transform.position + new Vector3(0.5f, 0.5f, 0f);
 
         indicator = putbackIndicator.transform.GetChild(0).gameObject;  // the actual sprite/element
+        indicatorText = indicator.GetComponentInChildren<TMP_Text>();
         indicator.SetActive(false);
     
     }
@@ -95,14 +97,15 @@ public class Display : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
         infoPanel.SetActive(false);
     }
 
-    public void PutBack()
+    public void PutBack(int qty)
     {
-        StartCoroutine(ShowIndicator());
+        StartCoroutine(ShowIndicator(qty));
     }
 
-    private IEnumerator ShowIndicator()
+    private IEnumerator ShowIndicator(int qty)
     {
         Debug.Log("indicator is active!");
+        indicatorText.text = qty.ToString();
         indicator.SetActive(true);
         yield return new WaitForSeconds(1.5f);
         indicator.SetActive(false);

@@ -19,7 +19,8 @@ public class Level : MonoBehaviour
     public void StartLevel()
     {   
         // FadeTransition();
-
+        CounterDisplayController.Instance.RemoveMoneyFromCounter();
+        Calculator.Instance.ResetCalculator();
         StartCoroutine(StartLevelTransition());
         
         // if (SceneManager.GetActiveScene().name == "TutorialScene")
