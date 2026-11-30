@@ -24,12 +24,6 @@ public class MoneyDragHandler : MonoBehaviour, IBeginDragHandler, IDragHandler, 
         moneyDisplayArea = moneyComponent.moneyDisplay.GetComponent<RectTransform>();
     }
 
-    void Update()
-    {
-        customer = FindAnyObjectByType<Customer>();
-    }
-
-
     // to add: player can't drag if dialogue is active
     // player can drag anytime except when dialogue is active, 
     // if player is not giving change, money won't stay on the counter
@@ -58,6 +52,8 @@ public class MoneyDragHandler : MonoBehaviour, IBeginDragHandler, IDragHandler, 
     public void OnEndDrag(PointerEventData eventData)
     {
         if (PauseController.IsGamePaused) return;
+
+        customer = FindAnyObjectByType<Customer>();
         
         canvasGroup.blocksRaycasts = true;
         canvasGroup.alpha = 1f;
@@ -79,17 +75,21 @@ public class MoneyDragHandler : MonoBehaviour, IBeginDragHandler, IDragHandler, 
         if (hit.collider != null)
         {
             Debug.Log("Raycast hit: " + hit.collider.name);
-            if (hit.transform == customer.transform)
+            if (customer != null)
             {
-                if (!CounterDisplayController.Instance.IsItTooMuch(moneyComponent.value))
+                if (hit.transform == customer.transform)
                 {
-                    givenToCustomer = true;
-                }
-                else
-                {
-                    Debug.Log("Too much");
+                    if (!CounterDisplayController.Instance.IsItTooMuch(moneyComponent.value))
+                    {
+                        givenToCustomer = true;
+                    }
+                    else
+                    {
+                        Debug.Log("Too much");
+                    }
                 }
             }
+
         }
 
         if (givenToCustomer && CounterDisplayController.Instance.customerIsWaitingForChange)

@@ -74,6 +74,7 @@ public class OtherScreensController : MonoBehaviour
 
     public void ShowScreen()
     {
+        CounterDisplayController.Instance.RemoveMoneyFromCounter();
         SoundFXController.Play("LevelComplete");
         levelCompleteScreen.SetActive(true);
 
