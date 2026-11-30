@@ -17,10 +17,13 @@ public class Phone : MonoBehaviour, IPointerClickHandler
     public GameObject noLoanConversation;
     public GameObject hasLoanConversation;
 
+    // DELIVERY CONVERSATION
     public GameObject rogerConversation;    // supplier
     public GameObject rogerConvoToShow;
     public GameObject noDeliveryConversation;
     public GameObject hasDeliveryConversation;
+    public GameObject noDeliveryBranch; // parent gameobject
+    public GameObject hasDeliveryBranch;
 
     public TMP_Text lucyPreview;
     public TMP_Text rogerPreview;
@@ -42,6 +45,11 @@ public class Phone : MonoBehaviour, IPointerClickHandler
                     ClosePhone();
                 }
             }
+        }
+
+        if (GameStats.Instance.hasDelivery)
+        {
+            ChangeRogerLastText();
         }
     }
 
@@ -93,6 +101,10 @@ public class Phone : MonoBehaviour, IPointerClickHandler
             lucyConvoToShow = hasLoanConversation;  // has loan
             ChangeLucyLastText();
         }
+        else
+        {
+            lucyConvoToShow = noLoanConversation;
+        }
         lucyConversation.SetActive(true);
         lucyConvoToShow.SetActive(true);
         rogerConversation.SetActive(false);
@@ -101,10 +113,15 @@ public class Phone : MonoBehaviour, IPointerClickHandler
 
     public void OpenRogerConversation()
     {
+        rogerConversation.SetActive(false);
+        rogerConvoToShow.SetActive(false);
         if (GameStats.Instance.hasDelivery)
         {
             rogerConvoToShow = hasDeliveryConversation;
-            ChangeRogerLastText();
+        }
+        else
+        {
+            NewDayNoDelivery();
         }
         rogerConversation.SetActive(true);
         rogerConvoToShow.SetActive(true);
@@ -152,6 +169,25 @@ public class Phone : MonoBehaviour, IPointerClickHandler
 
     public void NewDayNoDelivery()
     {
+
+        ResetNoDeliveryConversation();
+        hasDeliveryConversation.SetActive(false);
+        noDeliveryConversation.SetActive(true);
         rogerConvoToShow = noDeliveryConversation;
     }
+
+    public void ResetNoDeliveryConversation()
+    {
+        // disable all
+        int count = noDeliveryBranch.transform.childCount;
+        for (int i=0; i<count; i++)
+        {
+            noDeliveryBranch.transform.GetChild(i).gameObject.SetActive(false);
+        }
+
+        // activate first panel (start)
+        // noDeliveryConversation.transform.GetChild(0).gameObject.SetActive(true);
+    }
+
+
 }
