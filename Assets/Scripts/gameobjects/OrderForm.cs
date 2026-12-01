@@ -79,9 +79,14 @@ public class OrderForm : MonoBehaviour
             int qty = int.Parse(formField.quantity.text);
             if (qty > 0)
             {
-                // add checker: if key already exists in the dictionary, just update the qty
-                itemsToDeliver.Add(formField.itemID, qty);   
-                
+                if (itemsToDeliver.ContainsKey(formField.itemID))
+                {
+                    itemsToDeliver[formField.itemID] = qty;
+                }
+                else
+                {
+                    itemsToDeliver.Add(formField.itemID, qty);      
+                }
             }  
         }
 
@@ -89,15 +94,21 @@ public class OrderForm : MonoBehaviour
         {
             if (lockedFormField.unlockItem.isOn)
             {
-                itemsToDeliver.Add(lockedFormField.itemID, 3);   // add 3 initially
-                // InventoryController.Instance.UnlockDisplay(lockedFormField.itemID); // unlock the display
+                if (itemsToDeliver.ContainsKey(lockedFormField.itemID))
+                {
+                    itemsToDeliver[lockedFormField.itemID] = 3;
+                }
+                else
+                {
+                    itemsToDeliver.Add(lockedFormField.itemID, 3);   // add 3 initially   
+                }
             }
         }
 
-        foreach(KeyValuePair<int, int> order in itemsToDeliver)
-        {
-            Debug.Log($"ID: {order.Key}, Qty: {order.Value}");
-        }
+        // foreach(KeyValuePair<int, int> order in itemsToDeliver)
+        // {
+        //     Debug.Log($"ID: {order.Key}, Qty: {order.Value}");
+        // }
         
         GameStats.Instance.PlayerHasDelivery();
         GameStats.Instance.Withdraw(totalAmountToPay);
@@ -131,6 +142,7 @@ public class OrderForm : MonoBehaviour
         {
             Destroy(child.gameObject);
         }
+        itemsToDeliver.Clear();
     }
     
     private void FillOrderForm()

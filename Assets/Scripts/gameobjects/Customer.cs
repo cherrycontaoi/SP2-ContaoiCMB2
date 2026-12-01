@@ -82,7 +82,19 @@ public class Customer : MonoBehaviour, IInteractable
 
             SetCustomerBudget();
             
-            orderDialogue = DialogueBuilder.BuildOrderDialogue(order, hasSmallTalk);
+            if (order.orderType == OrderType.Random)
+            {
+                orderDialogue = DialogueBuilder.BuildRandomOrderDialogue(order, hasSmallTalk);    
+            }
+            else if (order.orderType == OrderType.Budgeted)
+            {
+                orderDialogue = DialogueBuilder.BuildBudgetedOrderDialogue(order, hasSmallTalk);
+            }
+            else    // random-optional
+            {
+                orderDialogue = DialogueBuilder.BuildRandomOptionalDialogue(order, hasSmallTalk, budget);
+            }
+            
             // SaveNewDialogue(orderDialogue);        // for tracking purposes maybe, jic
 
             if (hasSmallTalk)
@@ -138,8 +150,29 @@ public class Customer : MonoBehaviour, IInteractable
     // round up to nearest tenth (buo ang pera)
     private void SetCustomerBudget()
     {
-        float roundedUp = Mathf.Ceil(order.totalPrice / 10) * 10;
+        float roundedUp = 0;
+        if (order.orderType == OrderType.RandomOptional)
+        {
+            float totalWithOptional = order.GetTotalPriceRO() + order.GetOptionalItemPrice();
+            float totalWithout = order.GetTotalPriceRO();
+            
+            int index = Random.Range(0,2);
+            
+            if (index == 0)     // can't buy the optional item
+            {
+                roundedUp = Mathf.Ceil(totalWithout / 10) * 10;
+            }
+            else    // can buy the optional item
+            {
+                roundedUp = Mathf.Ceil(totalWithOptional / 10) * 10;
+            }
+        }
+        else
+        {
+            roundedUp = Mathf.Ceil(order.totalPrice / 10) * 10;
+        }
         budget = roundedUp;
+
     }
 
     private IEnumerator StartTalking()

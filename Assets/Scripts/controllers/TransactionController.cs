@@ -140,7 +140,7 @@ public class TransactionController : MonoBehaviour
     private void CompleteTransaction()
     {
         // just make customer happy when walking away
-        finalExpression = CustomerState.HappyExpression;
+        // finalExpression = CustomerState.HappyExpression;
 
         // scoreChecker.ResetScore();
 
@@ -184,6 +184,11 @@ public class TransactionController : MonoBehaviour
     public CustomerState GetFinalExpression()
     {
         return finalExpression;
+    }
+
+    public void SetFinalExpression(CustomerState customerState)
+    {
+        finalExpression = customerState;
     }
 
 }
