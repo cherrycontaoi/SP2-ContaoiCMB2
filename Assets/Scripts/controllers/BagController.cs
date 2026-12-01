@@ -9,6 +9,7 @@ public class BagController : MonoBehaviour
 
     [SerializeField] private GameObject bagPanel;
     [SerializeField] private GameObject givePanel;
+    [SerializeField] private GameObject notEnoughBudgetPanel;
     [SerializeField] private GameObject bagGuide;
     [SerializeField] private GameObject slotPrefab;
     [SerializeField] private int slotCount;
@@ -56,12 +57,22 @@ public class BagController : MonoBehaviour
         {
             if (numOfItemsInBag >= 1)
             {
-                givePanel.SetActive(true);
+                if (TransactionController.Instance.customer.budget < TotalAmountInBasket())
+                {
+                    givePanel.SetActive(false);
+                    notEnoughBudgetPanel.SetActive(true);
+                }
+                else
+                {
+                    givePanel.SetActive(true);
+                    notEnoughBudgetPanel.SetActive(false);
+                }
                 bagGuide.SetActive(false);
             }
             else
             {
                 givePanel.SetActive(false);
+                notEnoughBudgetPanel.SetActive(false);
                 bagGuide.SetActive(true);
             }
             
@@ -77,6 +88,17 @@ public class BagController : MonoBehaviour
         //     givePanel.SetActive(false);
         //     bagGuide.SetActive(true);
         // }
+    }
+
+    private float TotalAmountInBasket()
+    {
+        float totalAmount = 0;
+        foreach(GameObject item in GetActualItemsInBag())
+        {
+            Item itemComponent = item.GetComponent<Item>();
+            totalAmount += itemComponent.sellingPrice;
+        }
+        return totalAmount;
     }
 
     public Slot GetSlotWithID(int ID)

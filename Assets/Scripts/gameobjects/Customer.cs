@@ -81,6 +81,7 @@ public class Customer : MonoBehaviour, IInteractable
             order.GenerateOrder();      // create order;
 
             SetCustomerBudget();
+            TransactionController.Instance.ShowBudget();
             
             if (order.orderType == OrderType.Random)
             {

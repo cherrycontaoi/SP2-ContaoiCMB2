@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 
 public class TransactionController : MonoBehaviour
@@ -21,6 +22,9 @@ public class TransactionController : MonoBehaviour
     private List<GameObject> correctItems = new List<GameObject>();
 
     public bool maySobra, mayKulang;
+
+    public GameObject customerBudgetPanel;
+    public TMP_Text customerBudgetText;
     
     // TO DO IN TRANSACTION CONTROLLER
     // - remove every rule checking
@@ -47,6 +51,17 @@ public class TransactionController : MonoBehaviour
     public void SetCustomer(Customer newCustomer)
     {
         customer = newCustomer;
+    }
+
+    public void ShowBudget()
+    {
+        customerBudgetText.text = customer.budget.ToString();
+        customerBudgetPanel.SetActive(true);
+    }
+
+    public void HideBudget()
+    {
+        customerBudgetPanel.SetActive(false);
     }
 
 

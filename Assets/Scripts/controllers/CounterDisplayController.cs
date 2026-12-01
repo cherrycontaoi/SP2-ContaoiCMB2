@@ -83,6 +83,7 @@ public class CounterDisplayController : MonoBehaviour
 
         GetMoneyDenominations();
 
+        TransactionController.Instance.HideBudget();
         transactionInfoPanel.SetActive(true);
         amountGiven.text = customerBudget.ToString();
         total.text = TransactionController.Instance.actualTotalPrice.ToString();

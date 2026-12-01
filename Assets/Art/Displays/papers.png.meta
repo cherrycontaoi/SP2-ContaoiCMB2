@@ -115,7 +115,7 @@ TextureImporter:
         height: 54
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
+      border: {x: 3, y: 3, z: 3, w: 14}
       customData: 
       outline: []
       physicsShape: []
@@ -188,6 +188,7 @@ TextureImporter:
       papers_0: -1118617894314826988
       papers_1: -2949171513506443766
       papers_2: -1220693116288040978
+      papers_3: -926287538
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

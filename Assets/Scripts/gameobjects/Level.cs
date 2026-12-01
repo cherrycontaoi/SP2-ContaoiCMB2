@@ -189,6 +189,7 @@ public class Level : MonoBehaviour
             // }
             // TransactionController.Instance.ResetTransactionScore();
 
+            TransactionController.Instance.HideBudget();
             Destroy(customer.gameObject);
             
             // wait for 5 seconds before next customer appears
