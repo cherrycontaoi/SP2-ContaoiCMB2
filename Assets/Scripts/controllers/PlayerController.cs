@@ -7,7 +7,6 @@ public class PlayerController : MonoBehaviour
 {
     public static PlayerController Instance { get; private set; } // Singleton
     private Camera mainCamera;
-    private CursorController cursorController;
     public GameObject dialoguePanel;
     public GameObject notesPanel;
     public bool choosingDialogueOption;
