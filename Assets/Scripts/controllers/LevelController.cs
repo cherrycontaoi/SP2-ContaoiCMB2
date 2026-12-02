@@ -25,6 +25,7 @@ public class LevelController : MonoBehaviour
         if (currentLevelIndex == 0)
         {
             InventoryController.Instance.InitializeDisplays();
+            TutorialBook.Instance.ShowBook();
         }
 
         if (currentLevelIndex < levels.Length)

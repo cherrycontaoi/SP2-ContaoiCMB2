@@ -4,6 +4,9 @@ using UnityEngine.InputSystem;
 
 public class BudgetedOrderList : MonoBehaviour, IPointerClickHandler
 {
+
+    public static BudgetedOrderList Instance { get; private set; } // Singleton
+
     public GameObject notesPanel;
     public GameObject[] pages;
     public GameObject currentPage;
@@ -26,8 +29,18 @@ public class BudgetedOrderList : MonoBehaviour, IPointerClickHandler
         }
     }
 
+    private void Awake()
+    {
+        if (Instance == null) Instance = this;
+        else Destroy(gameObject);   // make only 1 instance
+    }
+
     public void ShowNotes()
     {
+        if (TutorialBook.Instance.bookIsOpen)
+        {
+            TutorialBook.Instance.CloseBook();
+        }
         notesPanel.SetActive(true);
         pageIndex = 0;
         pages[0].SetActive(true);
@@ -38,6 +51,7 @@ public class BudgetedOrderList : MonoBehaviour, IPointerClickHandler
     {
         notesPanel.SetActive(false);
         currentPage.SetActive(false);
+        notesIsOpen = false;
     }
 
     public void ShowNextPage()
