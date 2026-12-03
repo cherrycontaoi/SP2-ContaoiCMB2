@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Data;
+using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -19,6 +20,7 @@ public class Level : MonoBehaviour
     public Dialogue lucyDialogue;
 
     public bool isLastLevel;
+    public string day;
 
 
     public void StartLevel()
@@ -33,6 +35,9 @@ public class Level : MonoBehaviour
 
         isDone = false;
 
+        MenuController.Instance.UpdateMenuDay(day);
+        OtherScreensController.Instance.SetCalendarDay(day);
+        
         OtherScreensController.Instance.ShowStartAnimation();
         OtherScreensController.Instance.CloseStore();
 

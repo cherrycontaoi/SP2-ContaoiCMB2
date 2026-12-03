@@ -56,7 +56,7 @@ public class MenuController : MonoBehaviour
 
     public void InitializeMenu()
     {
-        dayText.text = "MON";
+        dayText.text = "SUN";
         profitText.text = 0.ToString();
     }
 }

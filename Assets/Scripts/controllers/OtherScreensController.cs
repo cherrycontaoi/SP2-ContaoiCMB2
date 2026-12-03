@@ -31,11 +31,18 @@ public class OtherScreensController : MonoBehaviour
     public GameObject storeTakip;
     public bool storeIsOpen;
 
+    public TMP_Text calendarDay;
+
     
     void Awake()
     {
         if (Instance == null) Instance = this;
         else Destroy(gameObject);   // make only 1 instance
+    }
+
+    public void SetCalendarDay(string day)
+    {
+        calendarDay.text = day;
     }
 
     // FOR TRANSITION TO END ---------------------------------------------------
@@ -119,6 +126,7 @@ public class OtherScreensController : MonoBehaviour
 
     public void ShowStartAnimation()
     {
+        
         storeIsOpen = false;
         blockageTileset.SetActive(true);
         startPanel.SetActive(true);
@@ -135,7 +143,6 @@ public class OtherScreensController : MonoBehaviour
 
     public void OpenStore()
     {
-
         SoundFXController.Play("OpenStore");
         storeIsOpen = true;
         blockageTileset.SetActive(false);
