@@ -18,6 +18,8 @@ public class Level : MonoBehaviour
     public Customer lucyPrefab;
     public Dialogue lucyDialogue;
 
+    public bool isLastLevel;
+
 
     public void StartLevel()
     {   

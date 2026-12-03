@@ -14,6 +14,7 @@ public class GameStats : MonoBehaviour
     public float amountToPayPerDay;
     public float playerMoney = 500; // initial value
     public bool newDay;
+    public bool goalsAchieved;
 
     public TMP_Text playerMoneyText;
     public TMP_Text playerLoanText;
@@ -106,6 +107,19 @@ public class GameStats : MonoBehaviour
     {
         guidesAreOn = false;
         guidesUI.SetActive(false);
+    }
+
+    
+    public void CheckPlayerStat()
+    {
+        if (!hasLoan && playerMoney >= 500)
+        {
+            goalsAchieved = true;
+        }
+        else
+        {
+            goalsAchieved = false;
+        }
     }
 
 }

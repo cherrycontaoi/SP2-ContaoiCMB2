@@ -21580,7 +21580,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &603564327
 RectTransform:
   m_ObjectHideFlags: 0
@@ -28807,7 +28807,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &814040749
 RectTransform:
   m_ObjectHideFlags: 0
@@ -35556,6 +35556,7 @@ MonoBehaviour:
   amountToPayPerDay: 0
   playerMoney: 500
   newDay: 0
+  goalsAchieved: 0
   playerMoneyText: {fileID: 1168119679}
   playerLoanText: {fileID: 1508720749}
   playerLoanPanel: {fileID: 1558082575}
@@ -37809,6 +37810,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9156795950460660100, guid: c6b2851e9bfac42e0a4936c41532267a, type: 3}
+      propertyPath: isLastLevel
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9156795950460660100, guid: c6b2851e9bfac42e0a4936c41532267a, type: 3}
       propertyPath: customers.Array.size
       value: 3
       objectReference: {fileID: 0}
@@ -38457,6 +38462,10 @@ PrefabInstance:
     - target: {fileID: 9025628344073190455, guid: c6b2851e9bfac42e0a4936c41532267a, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9156795950460660100, guid: c6b2851e9bfac42e0a4936c41532267a, type: 3}
+      propertyPath: isLastLevel
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 9156795950460660100, guid: c6b2851e9bfac42e0a4936c41532267a, type: 3}
       propertyPath: customers.Array.size
@@ -58569,7 +58578,7 @@ MonoBehaviour:
   - {fileID: 174041807}
   - {fileID: 1193207160}
   - {fileID: 984601119}
-  currentPage: {fileID: 0}
+  currentPage: {fileID: 1979632743}
   pageIndex: 0
   bookIsOpen: 0
 --- !u!61 &1439514929
@@ -71982,7 +71991,7 @@ MonoBehaviour:
   - {fileID: 382415518}
   - {fileID: 1600940551}
   - {fileID: 913293720}
-  currentPage: {fileID: 0}
+  currentPage: {fileID: 1996480410}
   pageIndex: 0
   notesIsOpen: 0
 --- !u!61 &1820761162

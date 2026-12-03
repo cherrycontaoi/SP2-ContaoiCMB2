@@ -75,6 +75,8 @@ public class OtherScreensController : MonoBehaviour
     public void ShowScreen()
     {
         CounterDisplayController.Instance.RemoveMoneyFromCounter();
+        TutorialBook.Instance.CloseBook();
+        BudgetedOrderList.Instance.CloseNotes();
         SoundFXController.Play("LevelComplete");
         levelCompleteScreen.SetActive(true);
 

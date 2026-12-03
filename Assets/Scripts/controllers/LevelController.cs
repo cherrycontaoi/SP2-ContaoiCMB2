@@ -76,7 +76,18 @@ public class LevelController : MonoBehaviour
         }
         else
         {
-            SceneManager.LoadScene("EndCutscene");
+            if (currentLevel.isLastLevel)
+            {
+                GameStats.Instance.CheckPlayerStat();
+                if (GameStats.Instance.goalsAchieved)   // success
+                {
+                    SceneManager.LoadScene("EndCutscene");
+                }
+                else
+                {
+                    SceneManager.LoadScene("FailCutscene");
+                }
+            }
             Debug.Log("No more levels left!");
         }
     }
