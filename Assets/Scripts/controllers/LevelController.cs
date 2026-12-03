@@ -22,6 +22,8 @@ public class LevelController : MonoBehaviour
         if (currentLevelIndex == 0)
         {
             InventoryController.Instance.InitializeDisplays();
+            PlayerStats.ResetProfit();
+            MenuController.Instance.InitializeMenu();
             TutorialBook.Instance.ShowBook();
         }
         if (currentLevelIndex < levels.Length)

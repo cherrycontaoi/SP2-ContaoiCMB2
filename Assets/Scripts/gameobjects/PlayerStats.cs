@@ -7,4 +7,9 @@ public static class PlayerStats
     {
         totalProfitEarned += amount;
     }
+
+    public static void ResetProfit()
+    {
+        totalProfitEarned = 0;
+    }
 }

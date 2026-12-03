@@ -8,7 +8,6 @@ public class PlayerController : MonoBehaviour
     public static PlayerController Instance { get; private set; } // Singleton
     private Camera mainCamera;
     public GameObject dialoguePanel;
-    public GameObject notesPanel;
     public bool choosingDialogueOption;
 
     // private void Start()

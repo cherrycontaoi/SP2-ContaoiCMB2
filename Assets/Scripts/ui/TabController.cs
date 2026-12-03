@@ -23,6 +23,4 @@ public class TabController : MonoBehaviour
         pages[tabNum].SetActive(true);
         tabImages[tabNum].color = Color.white;
     }
-
-
 }

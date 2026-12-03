@@ -11,7 +11,6 @@ public class OtherScreensController : MonoBehaviour
     // level complete screen
     public GameObject levelCompleteScreen;
     public GameObject nextLevelButton;
-    public GameObject[] starsContainer;
 
     // end of level transition to level complete screen
     public GameObject transitionPanel;
