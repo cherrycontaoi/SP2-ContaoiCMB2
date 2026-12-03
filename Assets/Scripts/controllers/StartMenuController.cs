@@ -4,32 +4,16 @@ using UnityEngine.SceneManagement;
 
 public class StartMenuController : MonoBehaviour
 {
-    private string saveLocation;
-    public GameObject startOptionsPanel;
-
-    private void Start()
-    {
-        saveLocation = Path.Combine(Application.persistentDataPath, "saveData.json");
-    }
 
     public void OnStartClick()
     {
         SoundFXController.Play("ThudSound");
-        if (File.Exists(saveLocation))
-        {
-            startOptionsPanel.SetActive(true);
-        }
-        else
-        {   // new
-            startOptionsPanel.SetActive(false);
-            SceneManager.LoadScene("StartCutscene");
-        }
+        SceneManager.LoadScene("StartCutscene");
     }
 
     public void OnNewGameClick()
     {
         SoundFXController.Play("ThudSound");
-        File.Delete(saveLocation);
         SceneManager.LoadScene("StartCutscene");
         
     }

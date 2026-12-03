@@ -8,7 +8,6 @@ public class LevelController : MonoBehaviour
     public Level[] levels;
     public int[] levelsCompleted;      // Level.levelNo
     public Level currentLevel;
-    public GameObject createNewGamePanel;
     public GameObject guidesUI;
     public int currentLevelIndex;
 
@@ -20,14 +19,11 @@ public class LevelController : MonoBehaviour
 
     void Start()
     {
-        currentLevelIndex = PlayerData.Instance.lastFinishedLevel+1;    // move to the next level
-
         if (currentLevelIndex == 0)
         {
             InventoryController.Instance.InitializeDisplays();
             TutorialBook.Instance.ShowBook();
         }
-
         if (currentLevelIndex < levels.Length)
         {
             StartCurrentLevel();
@@ -36,11 +32,6 @@ public class LevelController : MonoBehaviour
         {
             currentLevelIndex = 0;
             StartCurrentLevel();
-        }
-        else
-        {
-            createNewGamePanel.SetActive(true);
-            Debug.Log("No more levels left!");
         }
     }
 
@@ -85,7 +76,6 @@ public class LevelController : MonoBehaviour
         }
         else
         {
-            SaveController.Instance.SaveGame();
             SceneManager.LoadScene("EndCutscene");
             Debug.Log("No more levels left!");
         }

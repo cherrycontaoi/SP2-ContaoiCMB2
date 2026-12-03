@@ -267,8 +267,6 @@ public class Level : MonoBehaviour
         //     PlayerData.Instance.UpdatePlayerLevel();
         // }
 
-
-        PlayerData.Instance.lastFinishedLevel = LevelController.Instance.currentLevelIndex;
         OtherScreensController.Instance.ShowTransitionDialogue(true);
         // OtherScreensController.Instance.SetStars(levelScore);
 

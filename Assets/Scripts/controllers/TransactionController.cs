@@ -174,6 +174,7 @@ public class TransactionController : MonoBehaviour
         }
 
         GameStats.Instance.Deposit(totalProfit);
+        PlayerStats.AddProfit(totalProfit);
         SoundFXController.Play("GetMoney");
     }
 
