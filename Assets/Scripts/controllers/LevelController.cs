@@ -1,4 +1,3 @@
-using Unity.VectorGraphics;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -6,10 +5,10 @@ public class LevelController : MonoBehaviour
 {
     public static LevelController Instance { get; private set; }
     public Level[] levels;
-    public int[] levelsCompleted;      // Level.levelNo
     public Level currentLevel;
     public GameObject guidesUI;
     public int currentLevelIndex;
+    public int levelsLeft;
 
     void Awake()
     {
@@ -19,6 +18,7 @@ public class LevelController : MonoBehaviour
 
     void Start()
     {
+        levelsLeft = levels.Length;
         if (currentLevelIndex == 0)
         {
             InventoryController.Instance.InitializeDisplays();
@@ -26,11 +26,6 @@ public class LevelController : MonoBehaviour
         }
         if (currentLevelIndex < levels.Length)
         {
-            StartCurrentLevel();
-        }
-        else if (SceneManager.GetActiveScene().name == "TutorialScene")
-        {
-            currentLevelIndex = 0;
             StartCurrentLevel();
         }
     }
@@ -57,6 +52,11 @@ public class LevelController : MonoBehaviour
     public void StartNextLevel()
     {
         currentLevelIndex++;
+
+        if (currentLevelIndex == levels.Length-1 && GameStats.Instance.hasLoan)
+        {
+            GameStats.Instance.LastDayOfPayment();
+        }
 
         if (currentLevelIndex == 0)
         {

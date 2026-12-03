@@ -27,53 +27,12 @@ public class Level : MonoBehaviour
         GameStats.Instance.ItIsANewDay();
         StartCoroutine(StartLevelTransition());
         
-        // if (SceneManager.GetActiveScene().name == "TutorialScene")
-        // {
-        //     levelScore = 300;
-        // }
-        // else
-        // {
-        //     levelScore = 0;
-        // }
-
         SoundFXController.Play("StartOfLevel");
 
         isDone = false;
-        // NotesController.Instance.ClearNotes();
-        // CounterDisplayController.Instance.RemovePBFromPlayerSpace();
-        
-        // set text content based on difficulty
-        // switch (PlayerData.Instance.playerPuzzleLevels)
-        // {
-        //     case Difficulty.Easy:
-        //         OtherScreensController.Instance.SetInstructions(instructionsFileNames[0]);
-        //         break;
 
-        //     case Difficulty.Medium:
-        //         OtherScreensController.Instance.SetInstructions(instructionsFileNames[1]);
-        //         break;
-            
-        //     case Difficulty.Hard:
-        //         OtherScreensController.Instance.SetInstructions(instructionsFileNames[2]);
-        //         break;
-
-        //     // only 1 text for tests
-        //     case Difficulty.Test:
-        //         OtherScreensController.Instance.SetInstructions(instructionsFileNames[0]);
-        //         break;
-        // }
-        // OtherScreensController.Instance.SetInstructions(instructionsFileName);
         OtherScreensController.Instance.ShowStartAnimation();
         OtherScreensController.Instance.CloseStore();
-
-        // SetRulesDictionary();
-        // RulesTracker.Instance.SetRules(activeRules);
-
-        // if (SceneManager.GetActiveScene().name != "TutorialScene")
-        // {
-        //     PlayerData.Instance.UpdatePlayerLevel();
-        //     PlayerData.Instance.UpdatePlayerInfo();
-        // }
 
         if (GameStats.Instance.hasDelivery)
         {
@@ -182,13 +141,6 @@ public class Level : MonoBehaviour
                 yield return null;
             }
 
-            // if (SceneManager.GetActiveScene().name != "TutorialScene")
-            // {
-            //     levelScores.Add(TransactionController.Instance.GetPlayerScore());
-            //     levelScore += TransactionController.Instance.GetPlayerScore();
-            // }
-            // TransactionController.Instance.ResetTransactionScore();
-
             TransactionController.Instance.HideBudget();
             Destroy(customer.gameObject);
             
@@ -199,35 +151,6 @@ public class Level : MonoBehaviour
 
         yield return StartCoroutine(LevelCompleted());
 
-        // foreach(Customer customerPrefab in customers)
-        // {
-
-        //     Customer customer = Instantiate(customerPrefab);
-        //     WaypointMover customerMover = customer.GetComponent<WaypointMover>();
-
-        //     customer.isDone = false;
-        //     customer.gameObject.SetActive(true);
-
-        //     TransactionController.Instance.SetCustomer(customer);
-
-        //     while (!customerMover.hasExited)
-        //     {
-        //         yield return null;
-        //     }
-
-        //     while (CounterDisplayController.Instance.MoneyIsStillOnCounter())
-        //     {
-        //         yield return null;
-        //     }
-
-        //     levelScore += TransactionController.Instance.GetPlayerScore();
-        //     TransactionController.Instance.ResetTransactionScore();
-
-        //     Destroy(customer.gameObject);
-            
-        //     // wait for 5 seconds before next customer appears
-        //     yield return new WaitForSeconds(5f);
-        // }
     }
 
     public void ResetCustomers()
@@ -259,40 +182,16 @@ public class Level : MonoBehaviour
     public IEnumerator LevelCompleted()
     {
         isDone = true;
-
-        // if (SceneManager.GetActiveScene().name != "TutorialScene")
-        // {
-        //     PlayerData.Instance.AddCompletedLevel(levelScore, levelScores, levelType);
-        //     SaveController.Instance.SaveGame();
-        //     PlayerData.Instance.UpdatePlayerLevel();
-        // }
+        LevelController.Instance.levelsLeft -= 1; 
 
         OtherScreensController.Instance.ShowTransitionDialogue(true);
-        // OtherScreensController.Instance.SetStars(levelScore);
 
         yield return new WaitForSeconds(3f);
 
         OtherScreensController.Instance.ShowTransitionDialogue(false);
         OtherScreensController.Instance.ShowScreen();
-        // ResetCustomers(); 
-
-        // LevelController.Instance.StartNextLevel();
+        
     }
-
-    // private void SetRulesDictionary()
-    // {
-    //     activeRules[Rule.ItlogLast] = activeRulesArr[0];
-    //     activeRules[Rule.ItlogAndBottle] = activeRulesArr[1];
-    //     activeRules[Rule.ItlogInCornerSlot] = activeRulesArr[2];
-    //     activeRules[Rule.CannedFirst] = activeRulesArr[3];
-    //     activeRules[Rule.GlassBottles] = activeRulesArr[4];
-    //     activeRules[Rule.DetergentProduce] = activeRulesArr[5];
-    //     activeRules[Rule.TooMuchUmami] = activeRulesArr[6];
-    //     activeRules[Rule.ProperPlasticBag] = activeRulesArr[7];
-    //     activeRules[Rule.Pairings] = activeRulesArr[8];
-    //     activeRules[Rule.ContentRules] = activeRulesArr[9];
-    // }
-    
 }
 
 public enum LevelType

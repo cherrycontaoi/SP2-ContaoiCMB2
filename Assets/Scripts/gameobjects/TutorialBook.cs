@@ -15,19 +15,19 @@ public class TutorialBook : MonoBehaviour, IPointerClickHandler
 
     private RectTransform bookTransform;
 
-    private void Update()
-    {
-        bookTransform = bookPanel.GetComponent<RectTransform>();
-        if (Mouse.current.leftButton.wasPressedThisFrame && bookIsOpen)
-        {
-            Vector2 mousePosition = Mouse.current.position.ReadValue();
+    // private void Update()
+    // {
+    //     bookTransform = bookPanel.GetComponent<RectTransform>();
+    //     if (Mouse.current.leftButton.wasPressedThisFrame && bookIsOpen)
+    //     {
+    //         Vector2 mousePosition = Mouse.current.position.ReadValue();
 
-            if (!RectTransformUtility.RectangleContainsScreenPoint(bookTransform, mousePosition, null))
-            {
-                CloseBook();
-            }
-        }
-    }
+    //         if (!RectTransformUtility.RectangleContainsScreenPoint(bookTransform, mousePosition, null))
+    //         {
+    //             CloseBook();
+    //         }
+    //     }
+    // }
 
     private void Awake()
     {
@@ -73,7 +73,14 @@ public class TutorialBook : MonoBehaviour, IPointerClickHandler
 
     public void OnPointerClick(PointerEventData eventData)
     {
-        ShowBook();
+        if (!bookIsOpen)
+        {
+            ShowBook();
+        }
+        else
+        {
+            CloseBook();
+        }
     }
 
 }

@@ -19,7 +19,10 @@ public class GameStats : MonoBehaviour
     public TMP_Text playerLoanText;
     public GameObject playerLoanPanel;
 
-
+    private void Start()
+    {
+        playerMoneyText.text = playerMoney.ToString();
+    }
     private void Awake()
     {
         if (Instance == null) Instance = this;
@@ -48,6 +51,12 @@ public class GameStats : MonoBehaviour
             hasLoan = false;
             playerLoanPanel.SetActive(false); 
         }
+    }
+
+    public void LastDayOfPayment()
+    {
+        amountToPayPerDay = remainingLoanToPay;
+        remainingDaysToPay = 1;
     }
 
     public void SkipLoanPayment()

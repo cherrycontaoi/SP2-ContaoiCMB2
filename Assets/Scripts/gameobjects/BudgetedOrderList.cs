@@ -15,19 +15,19 @@ public class BudgetedOrderList : MonoBehaviour, IPointerClickHandler
 
     private RectTransform notesTransform;
 
-    private void Update()
-    {
-        notesTransform = notesPanel.GetComponent<RectTransform>();
-        if (Mouse.current.leftButton.wasPressedThisFrame && notesIsOpen)
-        {
-            Vector2 mousePosition = Mouse.current.position.ReadValue();
+    // private void Update()
+    // {
+    //     notesTransform = notesPanel.GetComponent<RectTransform>();
+    //     if (Mouse.current.leftButton.wasPressedThisFrame && notesIsOpen)
+    //     {
+    //         Vector2 mousePosition = Mouse.current.position.ReadValue();
 
-            if (!RectTransformUtility.RectangleContainsScreenPoint(notesTransform, mousePosition, null))
-            {
-                CloseNotes();
-            }
-        }
-    }
+    //         if (!RectTransformUtility.RectangleContainsScreenPoint(notesTransform, mousePosition, null))
+    //         {
+    //             CloseNotes();
+    //         }
+    //     }
+    // }
 
     private void Awake()
     {
@@ -41,6 +41,7 @@ public class BudgetedOrderList : MonoBehaviour, IPointerClickHandler
         {
             TutorialBook.Instance.CloseBook();
         }
+        notesIsOpen = true;
         notesPanel.SetActive(true);
         pageIndex = 0;
         pages[0].SetActive(true);
@@ -72,7 +73,14 @@ public class BudgetedOrderList : MonoBehaviour, IPointerClickHandler
 
     public void OnPointerClick(PointerEventData eventData)
     {
-        ShowNotes();
-        notesIsOpen = true;
+        if (!notesIsOpen)
+        {
+            ShowNotes();
+        }
+        else
+        {
+            CloseNotes();
+        }
+        
     }
 }
