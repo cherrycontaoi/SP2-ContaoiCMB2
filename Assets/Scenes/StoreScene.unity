@@ -1441,6 +1441,14 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1136381682}
     - target: {fileID: 7863621613652407919, guid: e266635f9b8ee4302b5e011954267f5a, type: 3}
+      propertyPath: emptyDisplay
+      value: 
+      objectReference: {fileID: 294478979493727227, guid: 3debadf2dcb0644cf9e00cb47ea6710d, type: 3}
+    - target: {fileID: 7863621613652407919, guid: e266635f9b8ee4302b5e011954267f5a, type: 3}
+      propertyPath: hasStockDisplay
+      value: 
+      objectReference: {fileID: -5236143410778871516, guid: 7d2ec1b242b3a4299852b49122c53142, type: 3}
+    - target: {fileID: 7863621613652407919, guid: e266635f9b8ee4302b5e011954267f5a, type: 3}
       propertyPath: indicatorCanvas
       value: 
       objectReference: {fileID: 1584537538}
@@ -2604,7 +2612,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Mare, kamusta?
+  m_text: 'Anak, kamusta?
 
     Baka kailangan mo ng extra?'
   m_isRightToLeft: 0
@@ -3847,7 +3855,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Maraming salamat, Lucy
+  m_text: Maraming salamat po.
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -5542,7 +5550,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: sabihan mo lang ako mare
+  m_text: sabihan mo lang ako.
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -5923,6 +5931,14 @@ PrefabInstance:
       propertyPath: displayStock
       value: 
       objectReference: {fileID: 1136381682}
+    - target: {fileID: 3584984493105031031, guid: 45b60e550104e413bbcaba0997166ec5, type: 3}
+      propertyPath: emptyDisplay
+      value: 
+      objectReference: {fileID: -682721425153538451, guid: 8754c396b05214aabbfe0e2b44273101, type: 3}
+    - target: {fileID: 3584984493105031031, guid: 45b60e550104e413bbcaba0997166ec5, type: 3}
+      propertyPath: hasStockDisplay
+      value: 
+      objectReference: {fileID: 750844493220579144, guid: 7d2ec1b242b3a4299852b49122c53142, type: 3}
     - target: {fileID: 3584984493105031031, guid: 45b60e550104e413bbcaba0997166ec5, type: 3}
       propertyPath: indicatorCanvas
       value: 
@@ -6710,7 +6726,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Mare, kamusta?
+  m_text: 'Anak, kamusta?
 
     Baka kailangan mo ng extra?'
   m_isRightToLeft: 0
@@ -7436,6 +7452,14 @@ PrefabInstance:
       propertyPath: displayStock
       value: 
       objectReference: {fileID: 1136381682}
+    - target: {fileID: 4036922041480816061, guid: 2d3a45d42cc914325bdd173e1fbb5bb0, type: 3}
+      propertyPath: emptyDisplay
+      value: 
+      objectReference: {fileID: -682721425153538451, guid: 8754c396b05214aabbfe0e2b44273101, type: 3}
+    - target: {fileID: 4036922041480816061, guid: 2d3a45d42cc914325bdd173e1fbb5bb0, type: 3}
+      propertyPath: hasStockDisplay
+      value: 
+      objectReference: {fileID: 5985101832813494063, guid: 7d2ec1b242b3a4299852b49122c53142, type: 3}
     - target: {fileID: 4036922041480816061, guid: 2d3a45d42cc914325bdd173e1fbb5bb0, type: 3}
       propertyPath: indicatorCanvas
       value: 
@@ -12165,6 +12189,14 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1136381682}
     - target: {fileID: 8256117915439538282, guid: 2d9c6312559514d329d219c6cb263486, type: 3}
+      propertyPath: emptyDisplay
+      value: 
+      objectReference: {fileID: -982698936, guid: 45876d1cf7d4c498084b7aa031292679, type: 3}
+    - target: {fileID: 8256117915439538282, guid: 2d9c6312559514d329d219c6cb263486, type: 3}
+      propertyPath: hasStockDisplay
+      value: 
+      objectReference: {fileID: 555874044, guid: 7d2ec1b242b3a4299852b49122c53142, type: 3}
+    - target: {fileID: 8256117915439538282, guid: 2d9c6312559514d329d219c6cb263486, type: 3}
       propertyPath: indicatorCanvas
       value: 
       objectReference: {fileID: 1584537538}
@@ -12876,11 +12908,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 326137593}
   m_CullTransparentMesh: 1
---- !u!4 &328777139 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 9025628344073190455, guid: c6b2851e9bfac42e0a4936c41532267a, type: 3}
-  m_PrefabInstance: {fileID: 1355120255}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &331502575
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -15148,7 +15175,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Sige, mare, kung ok lang
+  m_text: Sige po, kung ok lang
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -16408,7 +16435,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Roger, pa-deliver naman.
+  m_text: Kuya, pa-deliver naman.
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -16946,6 +16973,14 @@ PrefabInstance:
       propertyPath: displayStock
       value: 
       objectReference: {fileID: 1136381682}
+    - target: {fileID: 2432512005030445545, guid: c5957c4851b1d478e8971c9cd31cf2a9, type: 3}
+      propertyPath: emptyDisplay
+      value: 
+      objectReference: {fileID: -5384692254778711667, guid: ffb62f4c297c14ddcbcb7737bb5589d5, type: 3}
+    - target: {fileID: 2432512005030445545, guid: c5957c4851b1d478e8971c9cd31cf2a9, type: 3}
+      propertyPath: hasStockDisplay
+      value: 
+      objectReference: {fileID: 372082310, guid: 7d2ec1b242b3a4299852b49122c53142, type: 3}
     - target: {fileID: 2432512005030445545, guid: c5957c4851b1d478e8971c9cd31cf2a9, type: 3}
       propertyPath: indicatorCanvas
       value: 
@@ -17776,6 +17811,14 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1136381682}
     - target: {fileID: 5631531262863495262, guid: e90304a01beee4a789c0c1ece957359c, type: 3}
+      propertyPath: emptyDisplay
+      value: 
+      objectReference: {fileID: 2190107071056091683, guid: b2d2441f0e02e4023b2975e20cb45bbb, type: 3}
+    - target: {fileID: 5631531262863495262, guid: e90304a01beee4a789c0c1ece957359c, type: 3}
+      propertyPath: hasStockDisplay
+      value: 
+      objectReference: {fileID: -8576365301243952283, guid: 7d2ec1b242b3a4299852b49122c53142, type: 3}
+    - target: {fileID: 5631531262863495262, guid: e90304a01beee4a789c0c1ece957359c, type: 3}
       propertyPath: indicatorCanvas
       value: 
       objectReference: {fileID: 1584537538}
@@ -18111,6 +18154,14 @@ PrefabInstance:
       propertyPath: displayStock
       value: 
       objectReference: {fileID: 1136381682}
+    - target: {fileID: 4590374944212865274, guid: 0a9cfe8cdc3f3414ba0e900335198482, type: 3}
+      propertyPath: emptyDisplay
+      value: 
+      objectReference: {fileID: -5786829559371422575, guid: 45876d1cf7d4c498084b7aa031292679, type: 3}
+    - target: {fileID: 4590374944212865274, guid: 0a9cfe8cdc3f3414ba0e900335198482, type: 3}
+      propertyPath: hasStockDisplay
+      value: 
+      objectReference: {fileID: 3773059628406308083, guid: 7d2ec1b242b3a4299852b49122c53142, type: 3}
     - target: {fileID: 4590374944212865274, guid: 0a9cfe8cdc3f3414ba0e900335198482, type: 3}
       propertyPath: indicatorCanvas
       value: 
@@ -19905,8 +19956,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -49.7, y: 19.1}
-  m_SizeDelta: {x: 86.304, y: 42.4562}
+  m_AnchoredPosition: {x: -21.325, y: 19.1}
+  m_SizeDelta: {x: 143.054, y: 42.4562}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &584814590
 MonoBehaviour:
@@ -19928,7 +19979,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Anak ko
+  m_text: Mother Dear <3
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 442a989d971c14ae59b27ceef2721c9f, type: 2}
   m_sharedMaterial: {fileID: 6937103893974486909, guid: 442a989d971c14ae59b27ceef2721c9f, type: 2}
@@ -20178,6 +20229,14 @@ PrefabInstance:
       propertyPath: displayStock
       value: 
       objectReference: {fileID: 1136381682}
+    - target: {fileID: 3327638195936568676, guid: 2b098d36d26d14146ae85b74f778bb07, type: 3}
+      propertyPath: emptyDisplay
+      value: 
+      objectReference: {fileID: 2190107071056091683, guid: b2d2441f0e02e4023b2975e20cb45bbb, type: 3}
+    - target: {fileID: 3327638195936568676, guid: 2b098d36d26d14146ae85b74f778bb07, type: 3}
+      propertyPath: hasStockDisplay
+      value: 
+      objectReference: {fileID: -8380280054567544919, guid: 7d2ec1b242b3a4299852b49122c53142, type: 3}
     - target: {fileID: 3327638195936568676, guid: 2b098d36d26d14146ae85b74f778bb07, type: 3}
       propertyPath: indicatorCanvas
       value: 
@@ -20459,17 +20518,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 9025628344073190455, guid: c6b2851e9bfac42e0a4936c41532267a, type: 3}
   m_PrefabInstance: {fileID: 2045082439}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &600312604 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 9156795950460660100, guid: c6b2851e9bfac42e0a4936c41532267a, type: 3}
-  m_PrefabInstance: {fileID: 2045082439}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e797175296cd5409baf6f23591b1ab78, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
 --- !u!1 &602262193
 GameObject:
   m_ObjectHideFlags: 0
@@ -20527,7 +20575,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Send ko nalang sa account mo mars
+  m_text: Send ko nalang sa account mo 'nak.
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -21023,7 +21071,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Saka na, mare
+  m_text: Saka na po, tita
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -21823,7 +21871,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Sige, mare, kung ok lang
+  m_text: Sige po, kung ok lang
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -21960,7 +22008,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Maraming salamat, Lucy
+  m_text: Maraming salamat po.
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -22837,6 +22885,14 @@ PrefabInstance:
       propertyPath: displayStock
       value: 
       objectReference: {fileID: 1136381682}
+    - target: {fileID: 8432883076741766161, guid: eeda70c23b52a4971aef93d9f5e958a0, type: 3}
+      propertyPath: emptyDisplay
+      value: 
+      objectReference: {fileID: -6731795453422866101, guid: 80270d2f0223e4c9892db7197bcb46d9, type: 3}
+    - target: {fileID: 8432883076741766161, guid: eeda70c23b52a4971aef93d9f5e958a0, type: 3}
+      propertyPath: hasStockDisplay
+      value: 
+      objectReference: {fileID: -2551314611926139953, guid: 4f1b83f365bcb427ab39a5c3230279d7, type: 3}
     - target: {fileID: 8432883076741766161, guid: eeda70c23b52a4971aef93d9f5e958a0, type: 3}
       propertyPath: indicatorCanvas
       value: 
@@ -25567,7 +25623,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Mare, kamusta?
+  m_text: 'Anak, kamusta?
 
     Baka kailangan mo ng extra?'
   m_isRightToLeft: 0
@@ -26850,7 +26906,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Send ko nalang sa account mo mars
+  m_text: Send ko nalang sa account mo 'nak
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -28897,6 +28953,14 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1136381682}
     - target: {fileID: 3376236084699433790, guid: 206b1ba1ce81b4e9dad871f6f5c28485, type: 3}
+      propertyPath: emptyDisplay
+      value: 
+      objectReference: {fileID: 789154998, guid: 45876d1cf7d4c498084b7aa031292679, type: 3}
+    - target: {fileID: 3376236084699433790, guid: 206b1ba1ce81b4e9dad871f6f5c28485, type: 3}
+      propertyPath: hasStockDisplay
+      value: 
+      objectReference: {fileID: -1090512829, guid: 7d2ec1b242b3a4299852b49122c53142, type: 3}
+    - target: {fileID: 3376236084699433790, guid: 206b1ba1ce81b4e9dad871f6f5c28485, type: 3}
       propertyPath: indicatorCanvas
       value: 
       objectReference: {fileID: 1584537538}
@@ -30169,6 +30233,14 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1136381682}
     - target: {fileID: 2454812146165632355, guid: 77ab7c409a8ba4d4c8fa94f558c71793, type: 3}
+      propertyPath: emptyDisplay
+      value: 
+      objectReference: {fileID: 2190107071056091683, guid: b2d2441f0e02e4023b2975e20cb45bbb, type: 3}
+    - target: {fileID: 2454812146165632355, guid: 77ab7c409a8ba4d4c8fa94f558c71793, type: 3}
+      propertyPath: hasStockDisplay
+      value: 
+      objectReference: {fileID: -2296442074550555707, guid: 7d2ec1b242b3a4299852b49122c53142, type: 3}
+    - target: {fileID: 2454812146165632355, guid: 77ab7c409a8ba4d4c8fa94f558c71793, type: 3}
       propertyPath: indicatorCanvas
       value: 
       objectReference: {fileID: 1584537538}
@@ -30500,6 +30572,17 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 866127564}
   m_CullTransparentMesh: 1
+--- !u!114 &867424274 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 9156795950460660100, guid: c6b2851e9bfac42e0a4936c41532267a, type: 3}
+  m_PrefabInstance: {fileID: 846127265}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e797175296cd5409baf6f23591b1ab78, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
 --- !u!1 &875218330
 GameObject:
   m_ObjectHideFlags: 0
@@ -31298,6 +31381,14 @@ PrefabInstance:
       propertyPath: displayStock
       value: 
       objectReference: {fileID: 1136381682}
+    - target: {fileID: 4861615046079665130, guid: 034318474b4794390bf961370fccd6e8, type: 3}
+      propertyPath: emptyDisplay
+      value: 
+      objectReference: {fileID: 957239844, guid: 893aafb56ae8c4d489ac979f8ac513c6, type: 3}
+    - target: {fileID: 4861615046079665130, guid: 034318474b4794390bf961370fccd6e8, type: 3}
+      propertyPath: hasStockDisplay
+      value: 
+      objectReference: {fileID: -1536688439, guid: 7d2ec1b242b3a4299852b49122c53142, type: 3}
     - target: {fileID: 4861615046079665130, guid: 034318474b4794390bf961370fccd6e8, type: 3}
       propertyPath: indicatorCanvas
       value: 
@@ -33554,9 +33645,9 @@ RectTransform:
   - {fileID: 2094531245}
   - {fileID: 1623211405}
   - {fileID: 1846251663}
-  - {fileID: 1320267998}
   - {fileID: 885561538}
   - {fileID: 836641489}
+  - {fileID: 1320267998}
   - {fileID: 459980454}
   - {fileID: 849663275}
   - {fileID: 1333823566}
@@ -34910,6 +35001,17 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1024715428}
   m_CullTransparentMesh: 1
+--- !u!114 &1025789757 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 9156795950460660100, guid: c6b2851e9bfac42e0a4936c41532267a, type: 3}
+  m_PrefabInstance: {fileID: 205301187}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e797175296cd5409baf6f23591b1ab78, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
 --- !u!1 &1031242753
 GameObject:
   m_ObjectHideFlags: 0
@@ -38063,6 +38165,14 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1136381682}
     - target: {fileID: 8282610474704197314, guid: c37b4235c3f834556a99de7261230508, type: 3}
+      propertyPath: emptyDisplay
+      value: 
+      objectReference: {fileID: -682721425153538451, guid: 8754c396b05214aabbfe0e2b44273101, type: 3}
+    - target: {fileID: 8282610474704197314, guid: c37b4235c3f834556a99de7261230508, type: 3}
+      propertyPath: hasStockDisplay
+      value: 
+      objectReference: {fileID: 4751776694255162385, guid: 7d2ec1b242b3a4299852b49122c53142, type: 3}
+    - target: {fileID: 8282610474704197314, guid: c37b4235c3f834556a99de7261230508, type: 3}
       propertyPath: indicatorCanvas
       value: 
       objectReference: {fileID: 1584537538}
@@ -38639,7 +38749,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Sige, mare, kung ok lang
+  m_text: Sige po, kung ok lang
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -40730,7 +40840,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Mare, kamusta?
+  m_text: 'Anak, kamusta?
 
     Baka kailangan mo ng extra?'
   m_isRightToLeft: 0
@@ -49809,6 +49919,14 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1136381682}
     - target: {fileID: 7477651148413481079, guid: 8f738498cf51b40fd8934a76b3d4f1ca, type: 3}
+      propertyPath: emptyDisplay
+      value: 
+      objectReference: {fileID: -682721425153538451, guid: 8754c396b05214aabbfe0e2b44273101, type: 3}
+    - target: {fileID: 7477651148413481079, guid: 8f738498cf51b40fd8934a76b3d4f1ca, type: 3}
+      propertyPath: hasStockDisplay
+      value: 
+      objectReference: {fileID: -1238867825601166494, guid: 7d2ec1b242b3a4299852b49122c53142, type: 3}
+    - target: {fileID: 7477651148413481079, guid: 8f738498cf51b40fd8934a76b3d4f1ca, type: 3}
       propertyPath: indicatorCanvas
       value: 
       objectReference: {fileID: 1584537538}
@@ -50103,6 +50221,14 @@ PrefabInstance:
       propertyPath: displayStock
       value: 
       objectReference: {fileID: 1136381682}
+    - target: {fileID: 6541862241730142025, guid: 1a942f73809f542138baca6c33f27ee9, type: 3}
+      propertyPath: emptyDisplay
+      value: 
+      objectReference: {fileID: 775061519, guid: 80270d2f0223e4c9892db7197bcb46d9, type: 3}
+    - target: {fileID: 6541862241730142025, guid: 1a942f73809f542138baca6c33f27ee9, type: 3}
+      propertyPath: hasStockDisplay
+      value: 
+      objectReference: {fileID: -1195558702, guid: 4f1b83f365bcb427ab39a5c3230279d7, type: 3}
     - target: {fileID: 6541862241730142025, guid: 1a942f73809f542138baca6c33f27ee9, type: 3}
       propertyPath: indicatorCanvas
       value: 
@@ -51599,203 +51725,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1354985695}
   m_CullTransparentMesh: 1
---- !u!1001 &1355120255
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 1601166038}
-    m_Modifications:
-    - target: {fileID: 51941327178692977, guid: c6b2851e9bfac42e0a4936c41532267a, type: 3}
-      propertyPath: m_Name
-      value: Level1
-      objectReference: {fileID: 0}
-    - target: {fileID: 9025628344073190455, guid: c6b2851e9bfac42e0a4936c41532267a, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 1202.2511
-      objectReference: {fileID: 0}
-    - target: {fileID: 9025628344073190455, guid: c6b2851e9bfac42e0a4936c41532267a, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 453.62552
-      objectReference: {fileID: 0}
-    - target: {fileID: 9025628344073190455, guid: c6b2851e9bfac42e0a4936c41532267a, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 9025628344073190455, guid: c6b2851e9bfac42e0a4936c41532267a, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 9025628344073190455, guid: c6b2851e9bfac42e0a4936c41532267a, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 9025628344073190455, guid: c6b2851e9bfac42e0a4936c41532267a, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 9025628344073190455, guid: c6b2851e9bfac42e0a4936c41532267a, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 9025628344073190455, guid: c6b2851e9bfac42e0a4936c41532267a, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 9025628344073190455, guid: c6b2851e9bfac42e0a4936c41532267a, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 9025628344073190455, guid: c6b2851e9bfac42e0a4936c41532267a, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 9156795950460660100, guid: c6b2851e9bfac42e0a4936c41532267a, type: 3}
-      propertyPath: day
-      value: SUN
-      objectReference: {fileID: 0}
-    - target: {fileID: 9156795950460660100, guid: c6b2851e9bfac42e0a4936c41532267a, type: 3}
-      propertyPath: calendarDay
-      value: 
-      objectReference: {fileID: 1831951622}
-    - target: {fileID: 9156795950460660100, guid: c6b2851e9bfac42e0a4936c41532267a, type: 3}
-      propertyPath: rogerPrefab
-      value: 
-      objectReference: {fileID: 4919274474112658422, guid: c6396a1cd1f8b4b9ba6cff808b1ad89d, type: 3}
-    - target: {fileID: 9156795950460660100, guid: c6b2851e9bfac42e0a4936c41532267a, type: 3}
-      propertyPath: customers.Array.size
-      value: 5
-      objectReference: {fileID: 0}
-    - target: {fileID: 9156795950460660100, guid: c6b2851e9bfac42e0a4936c41532267a, type: 3}
-      propertyPath: instructionsFileName
-      value: level1.txt
-      objectReference: {fileID: 0}
-    - target: {fileID: 9156795950460660100, guid: c6b2851e9bfac42e0a4936c41532267a, type: 3}
-      propertyPath: 'customers.Array.data[0]'
-      value: 
-      objectReference: {fileID: 7945190532077029376, guid: f3170d619cf6d4835869c7201bd960de, type: 3}
-    - target: {fileID: 9156795950460660100, guid: c6b2851e9bfac42e0a4936c41532267a, type: 3}
-      propertyPath: 'customers.Array.data[1]'
-      value: 
-      objectReference: {fileID: 7128141591626689863, guid: 94965e9a06f4a4d8191d1a71e91cc873, type: 3}
-    - target: {fileID: 9156795950460660100, guid: c6b2851e9bfac42e0a4936c41532267a, type: 3}
-      propertyPath: 'customers.Array.data[2]'
-      value: 
-      objectReference: {fileID: 664811110499953340, guid: 58435aed84cdb498b9cf134c1f1fe8af, type: 3}
-    - target: {fileID: 9156795950460660100, guid: c6b2851e9bfac42e0a4936c41532267a, type: 3}
-      propertyPath: 'customers.Array.data[3]'
-      value: 
-      objectReference: {fileID: 4963900819919912115, guid: 3643c84206a5444d09b4d44904d1f5a9, type: 3}
-    - target: {fileID: 9156795950460660100, guid: c6b2851e9bfac42e0a4936c41532267a, type: 3}
-      propertyPath: 'customers.Array.data[4]'
-      value: 
-      objectReference: {fileID: 75675274278783043, guid: 98e6499a8ec0946c28b3aa8c818627b8, type: 3}
-    - target: {fileID: 9156795950460660100, guid: c6b2851e9bfac42e0a4936c41532267a, type: 3}
-      propertyPath: 'customers.Array.data[5]'
-      value: 
-      objectReference: {fileID: 7945190532077029376, guid: f3170d619cf6d4835869c7201bd960de, type: 3}
-    - target: {fileID: 9156795950460660100, guid: c6b2851e9bfac42e0a4936c41532267a, type: 3}
-      propertyPath: 'customers.Array.data[6]'
-      value: 
-      objectReference: {fileID: 7945190532077029376, guid: f3170d619cf6d4835869c7201bd960de, type: 3}
-    - target: {fileID: 9156795950460660100, guid: c6b2851e9bfac42e0a4936c41532267a, type: 3}
-      propertyPath: 'customers.Array.data[7]'
-      value: 
-      objectReference: {fileID: 7945190532077029376, guid: f3170d619cf6d4835869c7201bd960de, type: 3}
-    - target: {fileID: 9156795950460660100, guid: c6b2851e9bfac42e0a4936c41532267a, type: 3}
-      propertyPath: activeRulesArr.Array.size
-      value: 10
-      objectReference: {fileID: 0}
-    - target: {fileID: 9156795950460660100, guid: c6b2851e9bfac42e0a4936c41532267a, type: 3}
-      propertyPath: buyingCustomers.Array.size
-      value: 5
-      objectReference: {fileID: 0}
-    - target: {fileID: 9156795950460660100, guid: c6b2851e9bfac42e0a4936c41532267a, type: 3}
-      propertyPath: 'activeRulesArr.Array.data[0]'
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 9156795950460660100, guid: c6b2851e9bfac42e0a4936c41532267a, type: 3}
-      propertyPath: 'activeRulesArr.Array.data[1]'
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 9156795950460660100, guid: c6b2851e9bfac42e0a4936c41532267a, type: 3}
-      propertyPath: 'activeRulesArr.Array.data[2]'
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 9156795950460660100, guid: c6b2851e9bfac42e0a4936c41532267a, type: 3}
-      propertyPath: 'activeRulesArr.Array.data[3]'
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 9156795950460660100, guid: c6b2851e9bfac42e0a4936c41532267a, type: 3}
-      propertyPath: 'activeRulesArr.Array.data[4]'
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 9156795950460660100, guid: c6b2851e9bfac42e0a4936c41532267a, type: 3}
-      propertyPath: 'activeRulesArr.Array.data[5]'
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 9156795950460660100, guid: c6b2851e9bfac42e0a4936c41532267a, type: 3}
-      propertyPath: 'activeRulesArr.Array.data[6]'
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 9156795950460660100, guid: c6b2851e9bfac42e0a4936c41532267a, type: 3}
-      propertyPath: 'activeRulesArr.Array.data[7]'
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 9156795950460660100, guid: c6b2851e9bfac42e0a4936c41532267a, type: 3}
-      propertyPath: 'activeRulesArr.Array.data[8]'
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 9156795950460660100, guid: c6b2851e9bfac42e0a4936c41532267a, type: 3}
-      propertyPath: 'activeRulesArr.Array.data[9]'
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 9156795950460660100, guid: c6b2851e9bfac42e0a4936c41532267a, type: 3}
-      propertyPath: 'buyingCustomers.Array.data[0]'
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 9156795950460660100, guid: c6b2851e9bfac42e0a4936c41532267a, type: 3}
-      propertyPath: 'buyingCustomers.Array.data[1]'
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 9156795950460660100, guid: c6b2851e9bfac42e0a4936c41532267a, type: 3}
-      propertyPath: 'buyingCustomers.Array.data[2]'
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 9156795950460660100, guid: c6b2851e9bfac42e0a4936c41532267a, type: 3}
-      propertyPath: 'buyingCustomers.Array.data[3]'
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 9156795950460660100, guid: c6b2851e9bfac42e0a4936c41532267a, type: 3}
-      propertyPath: 'buyingCustomers.Array.data[4]'
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 9156795950460660100, guid: c6b2851e9bfac42e0a4936c41532267a, type: 3}
-      propertyPath: smallTalkDialogues.Array.size
-      value: 5
-      objectReference: {fileID: 0}
-    - target: {fileID: 9156795950460660100, guid: c6b2851e9bfac42e0a4936c41532267a, type: 3}
-      propertyPath: 'smallTalkDialogues.Array.data[0]'
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 9156795950460660100, guid: c6b2851e9bfac42e0a4936c41532267a, type: 3}
-      propertyPath: 'smallTalkDialogues.Array.data[1]'
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 9156795950460660100, guid: c6b2851e9bfac42e0a4936c41532267a, type: 3}
-      propertyPath: 'smallTalkDialogues.Array.data[3]'
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 9156795950460660100, guid: c6b2851e9bfac42e0a4936c41532267a, type: 3}
-      propertyPath: 'instructionsFileNames.Array.data[0]'
-      value: pre1
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: c6b2851e9bfac42e0a4936c41532267a, type: 3}
 --- !u!1 &1357171161
 GameObject:
   m_ObjectHideFlags: 0
@@ -57777,6 +57706,14 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1136381682}
     - target: {fileID: 2860539025977521073, guid: 20289c7f1f3a6462cb5ae32c86d13ca7, type: 3}
+      propertyPath: emptyDisplay
+      value: 
+      objectReference: {fileID: -1027619425, guid: ffb62f4c297c14ddcbcb7737bb5589d5, type: 3}
+    - target: {fileID: 2860539025977521073, guid: 20289c7f1f3a6462cb5ae32c86d13ca7, type: 3}
+      propertyPath: hasStockDisplay
+      value: 
+      objectReference: {fileID: -886872292, guid: 7d2ec1b242b3a4299852b49122c53142, type: 3}
+    - target: {fileID: 2860539025977521073, guid: 20289c7f1f3a6462cb5ae32c86d13ca7, type: 3}
       propertyPath: indicatorCanvas
       value: 
       objectReference: {fileID: 1584537538}
@@ -58067,6 +58004,14 @@ PrefabInstance:
       propertyPath: displayStock
       value: 
       objectReference: {fileID: 1136381682}
+    - target: {fileID: 2811257859441849874, guid: 51a7285ef722445e1ac2d89d9a866dbe, type: 3}
+      propertyPath: emptyDisplay
+      value: 
+      objectReference: {fileID: 2216325523094521381, guid: 893aafb56ae8c4d489ac979f8ac513c6, type: 3}
+    - target: {fileID: 2811257859441849874, guid: 51a7285ef722445e1ac2d89d9a866dbe, type: 3}
+      propertyPath: hasStockDisplay
+      value: 
+      objectReference: {fileID: 6740472393418719420, guid: 7d2ec1b242b3a4299852b49122c53142, type: 3}
     - target: {fileID: 2811257859441849874, guid: 51a7285ef722445e1ac2d89d9a866dbe, type: 3}
       propertyPath: indicatorCanvas
       value: 
@@ -58580,6 +58525,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 9025628344073190455, guid: c6b2851e9bfac42e0a4936c41532267a, type: 3}
   m_PrefabInstance: {fileID: 1536513197}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1536513199 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 9156795950460660100, guid: c6b2851e9bfac42e0a4936c41532267a, type: 3}
+  m_PrefabInstance: {fileID: 1536513197}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e797175296cd5409baf6f23591b1ab78, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
 --- !u!1 &1537247579
 GameObject:
   m_ObjectHideFlags: 0
@@ -59496,6 +59452,14 @@ PrefabInstance:
       propertyPath: displayStock
       value: 
       objectReference: {fileID: 1136381682}
+    - target: {fileID: 9046610424304676833, guid: a9331ffd2752345c0af1db1992d14928, type: 3}
+      propertyPath: emptyDisplay
+      value: 
+      objectReference: {fileID: -896914985, guid: 80270d2f0223e4c9892db7197bcb46d9, type: 3}
+    - target: {fileID: 9046610424304676833, guid: a9331ffd2752345c0af1db1992d14928, type: 3}
+      propertyPath: hasStockDisplay
+      value: 
+      objectReference: {fileID: -2017704088, guid: 4f1b83f365bcb427ab39a5c3230279d7, type: 3}
     - target: {fileID: 9046610424304676833, guid: a9331ffd2752345c0af1db1992d14928, type: 3}
       propertyPath: indicatorCanvas
       value: 
@@ -60586,6 +60550,17 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1596700923}
   m_CullTransparentMesh: 1
+--- !u!114 &1599921658 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 9156795950460660100, guid: c6b2851e9bfac42e0a4936c41532267a, type: 3}
+  m_PrefabInstance: {fileID: 49457680}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e797175296cd5409baf6f23591b1ab78, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
 --- !u!1 &1599945067
 GameObject:
   m_ObjectHideFlags: 0
@@ -60836,7 +60811,6 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 328777139}
   - {fileID: 49457682}
   - {fileID: 846127266}
   - {fileID: 1536513198}
@@ -61078,6 +61052,17 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1604050115}
   m_CullTransparentMesh: 1
+--- !u!114 &1610340758 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 9156795950460660100, guid: c6b2851e9bfac42e0a4936c41532267a, type: 3}
+  m_PrefabInstance: {fileID: 1102713471}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e797175296cd5409baf6f23591b1ab78, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
 --- !u!1 &1614615102
 GameObject:
   m_ObjectHideFlags: 0
@@ -61284,7 +61269,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Sige, mare, kung ok lang
+  m_text: Sige po, kung ok lang
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -62327,7 +62312,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Send ko nalang sa account mo mars
+  m_text: Send ko nalang sa account mo 'nak
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -63122,6 +63107,14 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1136381682}
     - target: {fileID: 426436042044696394, guid: f52a7acf28db543e1ab38f8572fa45a6, type: 3}
+      propertyPath: emptyDisplay
+      value: 
+      objectReference: {fileID: 1099940635, guid: 45876d1cf7d4c498084b7aa031292679, type: 3}
+    - target: {fileID: 426436042044696394, guid: f52a7acf28db543e1ab38f8572fa45a6, type: 3}
+      propertyPath: hasStockDisplay
+      value: 
+      objectReference: {fileID: -1313750461, guid: 7d2ec1b242b3a4299852b49122c53142, type: 3}
+    - target: {fileID: 426436042044696394, guid: f52a7acf28db543e1ab38f8572fa45a6, type: 3}
       propertyPath: indicatorCanvas
       value: 
       objectReference: {fileID: 1584537538}
@@ -63441,8 +63434,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   levels:
-  - {fileID: 600312604}
-  - {fileID: 1743826241}
+  - {fileID: 1599921658}
+  - {fileID: 867424274}
+  - {fileID: 1536513199}
+  - {fileID: 1937381002}
+  - {fileID: 1938022415}
+  - {fileID: 1025789757}
+  - {fileID: 1610340758}
   currentLevel: {fileID: 0}
   guidesUI: {fileID: 310661977}
   currentLevelIndex: 0
@@ -67047,17 +67045,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1739872233}
   m_CullTransparentMesh: 1
---- !u!114 &1743826241 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 9156795950460660100, guid: c6b2851e9bfac42e0a4936c41532267a, type: 3}
-  m_PrefabInstance: {fileID: 1082599697}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e797175296cd5409baf6f23591b1ab78, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
 --- !u!4 &1743826242 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 9025628344073190455, guid: c6b2851e9bfac42e0a4936c41532267a, type: 3}
@@ -69084,7 +69071,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Roger, pa-deliver naman.
+  m_text: Kuya, pa-deliver naman.
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -71648,6 +71635,14 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1136381682}
     - target: {fileID: 1149960015142122742, guid: 49a2374a9db464522a23b8b5161e248c, type: 3}
+      propertyPath: emptyDisplay
+      value: 
+      objectReference: {fileID: 2223217002236756591, guid: 893aafb56ae8c4d489ac979f8ac513c6, type: 3}
+    - target: {fileID: 1149960015142122742, guid: 49a2374a9db464522a23b8b5161e248c, type: 3}
+      propertyPath: hasStockDisplay
+      value: 
+      objectReference: {fileID: -3217792813906391966, guid: 7d2ec1b242b3a4299852b49122c53142, type: 3}
+    - target: {fileID: 1149960015142122742, guid: 49a2374a9db464522a23b8b5161e248c, type: 3}
       propertyPath: indicatorCanvas
       value: 
       objectReference: {fileID: 1584537538}
@@ -73381,6 +73376,28 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 9025628344073190455, guid: c6b2851e9bfac42e0a4936c41532267a, type: 3}
   m_PrefabInstance: {fileID: 1937381000}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1937381002 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 9156795950460660100, guid: c6b2851e9bfac42e0a4936c41532267a, type: 3}
+  m_PrefabInstance: {fileID: 1937381000}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e797175296cd5409baf6f23591b1ab78, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+--- !u!114 &1938022415 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 9156795950460660100, guid: c6b2851e9bfac42e0a4936c41532267a, type: 3}
+  m_PrefabInstance: {fileID: 498979648}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e797175296cd5409baf6f23591b1ab78, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
 --- !u!1 &1938960614
 GameObject:
   m_ObjectHideFlags: 0
@@ -74641,6 +74658,14 @@ PrefabInstance:
       propertyPath: displayStock
       value: 
       objectReference: {fileID: 1136381682}
+    - target: {fileID: 736191048968562896, guid: b5718d4a794fc4907850491249d8ef1d, type: 3}
+      propertyPath: emptyDisplay
+      value: 
+      objectReference: {fileID: 1681505872, guid: 80270d2f0223e4c9892db7197bcb46d9, type: 3}
+    - target: {fileID: 736191048968562896, guid: b5718d4a794fc4907850491249d8ef1d, type: 3}
+      propertyPath: hasStockDisplay
+      value: 
+      objectReference: {fileID: 1511322372, guid: 4f1b83f365bcb427ab39a5c3230279d7, type: 3}
     - target: {fileID: 736191048968562896, guid: b5718d4a794fc4907850491249d8ef1d, type: 3}
       propertyPath: indicatorCanvas
       value: 
@@ -78043,7 +78068,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Maraming salamat, Lucy
+  m_text: Maraming salamat po.
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}

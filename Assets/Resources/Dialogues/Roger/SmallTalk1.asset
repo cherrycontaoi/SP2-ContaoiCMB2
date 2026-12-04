@@ -25,10 +25,10 @@ MonoBehaviour:
   choices:
   - dialogueIndex: 0
     choices:
-    - Good morning, Roger!
+    - Good morning, Kuya!
     nextDialogueIndices: 01000000
   - dialogueIndex: 1
     choices:
-    - Uy thank you!
-    - Salamat!
+    - Uy thank you po!
+    - Salamat po!
     nextDialogueIndices: 0200000002000000

@@ -63,6 +63,7 @@ public class ItemDragHandler : MonoBehaviour, IBeginDragHandler, IDragHandler, I
             
             // dropSlot = basketController.GetFreshItemSlot(itemSlotID);
 
+
             if (dropSlot != null)
             {
                 if (dropSlot.currentItem != null)
@@ -74,6 +75,9 @@ public class ItemDragHandler : MonoBehaviour, IBeginDragHandler, IDragHandler, I
                 dropSlot.currentItem = gameObject;
                 bagController.AddToBag(gameObject, dropSlot.slotID);
                 itemComponent.PlacedInBasket();
+                
+                Display display = InventoryController.Instance.GetDisplay(itemComponent.itemID);
+                display.DecreaseStock();
 
                 GetComponent<RectTransform>().anchoredPosition = Vector2.zero;
                 GetComponent<RectTransform>().anchorMin = new Vector2(0.5f,0.5f);

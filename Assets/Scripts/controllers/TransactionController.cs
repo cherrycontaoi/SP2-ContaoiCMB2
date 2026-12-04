@@ -74,7 +74,7 @@ public class TransactionController : MonoBehaviour
         CheckItems(itemsInBasket, customerOrder);
         GetActualPriceToPay();
 
-        InventoryController.Instance.DeductCustomerOrderFromStock(correctItems);
+        // InventoryController.Instance.DeductCustomerOrderFromStock(correctItems);
         CounterDisplayController.Instance.DisplayPlasticBag();
         CompleteTransaction();
     }
@@ -195,7 +195,9 @@ public class TransactionController : MonoBehaviour
         {
             Item itemComponent = item.GetComponent<Item>();
             itemComponent.PutBack(1);
+            Debug.Log("Customer returned an item");
         }
+
     }
 
     public CustomerState GetFinalExpression()

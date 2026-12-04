@@ -17,6 +17,13 @@ public class Order : MonoBehaviour
   
     public void GenerateOrder()
     {
+        // reset
+        listToBuy.Clear();
+        orderDictionary.Clear();
+        totalItemsToBuy = 0;
+        totalPrice = 0f;
+        optionalItem = null;
+
         paninda = Resources.LoadAll<GameObject>("Prefabs/ItemPrefabs");     // get all paninda GameObjects 
 
         if (paninda.Length == 0)
@@ -114,15 +121,47 @@ public class Order : MonoBehaviour
 
     private void GenerateBudgetedOrder()
     {
-        GetBudgetedOrder(); // get first
-        while (!OrderInStock(orderDictionary))  // verify if in stock
+        bool foundValidBudgeted = false;
+        int maxFindAttempts = 15;
+
+        for (int i=0; i<maxFindAttempts; i++)
         {
             orderDictionary.Clear();
             GetBudgetedOrder();
+
+            if (OrderInStock(orderDictionary))
+            {
+                foundValidBudgeted = true;
+                CreateBudgetedOrderList();
+                break;
+            }
         }
 
-        // if valid 
-        CreateBudgetedOrderList();
+        if (!foundValidBudgeted)
+        {
+            Debug.Log("No available budgeted orders. ");
+            GenerateRandomOrder(); // generate random instead
+            orderType = OrderType.Random;
+        }
+
+
+        // GetBudgetedOrder(); // get first
+        // while (!OrderInStock(orderDictionary))  // verify if in stock
+        // {
+        //     orderDictionary.Clear();
+        //     GetBudgetedOrder();
+            
+        //     if (OrderInStock(orderDictionary))
+        //     {
+        //         foundValidBudgeted = true;
+        //         break;
+        //     }
+        // }
+
+        // if (!found)
+
+        // // if valid 
+        // CreateBudgetedOrderList();
     }
 
     private void GetBudgetedOrder()

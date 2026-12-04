@@ -1,5 +1,7 @@
 using System.Collections.Generic;
+using NUnit.Framework;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class InventoryController : MonoBehaviour
 {
@@ -131,7 +133,6 @@ public class InventoryController : MonoBehaviour
         foreach(KeyValuePair<int, int> item in itemsToDeliver)  // <id, qty>
         {
             Display display = GetDisplay(item.Key);
-            display.IncreaseStock(item.Value);
 
             if (display.ID == 3 || display.ID == 14)
             {
@@ -148,6 +149,25 @@ public class InventoryController : MonoBehaviour
     public void ActivateDeliveryBox()
     {
         deliveryBox.SetActive(true);
+    }
+
+    public void CheckIfStoreIsEmpty()
+    {
+        bool isEmpty = true;
+        foreach(Display display in displays)
+        {
+            if (DoesItHaveStock(display.ID))
+            {
+                isEmpty = false;
+                break;      // bankrupt na
+            }        
+        }
+
+        if (isEmpty)
+        {
+            Debug.Log("The store has no stock!");
+            SceneManager.LoadScene("FailCutscene");
+        }
     }
 
     public void DeductCustomerOrderFromStock(List<GameObject> itemsBought)

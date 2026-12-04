@@ -17,6 +17,8 @@ public class Display : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
     [SerializeField] TMP_Text itemPrice;
     [SerializeField] TMP_Text profit;
     [SerializeField] TMP_Text displayStock;
+    [SerializeField] Sprite emptyDisplay;
+    private Sprite hasStockDisplay;
 
     private GameObject putbackIndicator;
     private GameObject indicator;
@@ -26,6 +28,7 @@ public class Display : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
     private void Start()
     {
         spriteRenderer = GetComponent<SpriteRenderer>();
+        hasStockDisplay = spriteRenderer.sprite;    // save original
         itemPrefab = gameObject.GetComponent<DisplayDragHandler>().itemPrefab;
         ID = itemPrefab.GetComponent<Item>().itemID;
 
@@ -49,15 +52,27 @@ public class Display : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
             // if(ColorUtility.TryParseHtmlString("#393939", out newCol)){
             //     spriteRenderer.color = newCol;
             // }
-
-            Color color = spriteRenderer.color;
-            color.a = 0f;
-            spriteRenderer.color = color;
             
+            if (emptyDisplay != null)
+            {
+                spriteRenderer.sprite = emptyDisplay;
+            }
+            else
+            {
+                Color color = spriteRenderer.color;
+                color.a = 0f;
+                spriteRenderer.color = color;
+            }    
         }
         else
         {
-            spriteRenderer.color = Color.white;
+            if (emptyDisplay != null)
+            {
+                spriteRenderer.sprite = hasStockDisplay;
+            }
+                Color color = spriteRenderer.color;
+                color.a = 1f;
+                spriteRenderer.color = color;
         }
     }
 
@@ -102,6 +117,7 @@ public class Display : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
 
     public void PutBack(int qty)
     {
+        IncreaseStock(qty);
         StartCoroutine(ShowIndicator(qty));
     }
 

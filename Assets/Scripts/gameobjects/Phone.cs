@@ -167,11 +167,12 @@ public class Phone : MonoBehaviour, IPointerClickHandler
         noLoanConversation.SetActive(true);
         lucyConvoToShow = noLoanConversation;
         lastShownPanelLucy = noLoanConversation;
+        rogerPreview.text = "Sabihan mo lang ako.";
     }
 
     public void ChangeLucyLastText()
     {
-        lucyPreview.text = "Maraming salamat, Lucy";
+        lucyPreview.text = "Maraming salamat po.";
     }
 
     public void SetLastShownTextLucy(GameObject currentPanel)
@@ -210,6 +211,7 @@ public class Phone : MonoBehaviour, IPointerClickHandler
         hasDeliveryConversation.SetActive(false);
         noDeliveryConversation.SetActive(true);
         rogerConvoToShow = noDeliveryConversation;
+        rogerPreview.text = "Salamat po.";
     }
 
     public void ChangeRogerLastText()

@@ -90,6 +90,7 @@ public class Item : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
                 SoundFXController.Play("ThudSound");
                 Destroy(gameObject);        // remove from basket
                 bagController.RemoveFromBag(slotID);
+                display.PutBack(1);
             }
         }
     }

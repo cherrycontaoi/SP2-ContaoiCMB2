@@ -77,6 +77,8 @@ public class DisplayDragHandler : MonoBehaviour, IBeginDragHandler, IDragHandler
 
         canvasGroup.blocksRaycasts = true;
         canvasGroup.alpha = 1f;
+        
+        // display.DecreaseStock();
 
         itemDragHandler.OnEndDrag(eventData);
 
